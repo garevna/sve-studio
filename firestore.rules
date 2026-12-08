@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Firestore of the Pagewright demo (Firebase project pagewright-d9c8c).
+// Deploy: pnpm dlx firebase-tools deploy --only firestore:rules --project pagewright-d9c8c
+//
+// Only one collection is open to the browser: messages/{id}, a signed-in
+// visitor's message (site/src/services/messages/firebase.ts). A visitor
+// creates their own and reads their own, nothing else. Replies are written by
+// services/feedback-telegram with the service account, which skips these
+// rules. Everything not allowed here is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function shortString (value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    function validContact (contact) {
+      return contact == null || (
+        contact is map
+        && contact.keys().hasOnly(['via', 'value'])
+        && contact.via in ['telegram', 'viber', 'whatsapp', 'email']
+        && shortString(contact.value, 120)
+      );
+    }
+
+    match /messages/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'contact', 'kind', 'text', 'page', 'locale', 'createdAt', 'replies'])
+        && request.resource.data.keys().hasAll(['uid', 'text', 'createdAt', 'replies'])
+        && request.resource.data.uid == request.auth.uid
+        && shortString(request.resource.data.text, 3000)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.replies is list && request.resource.data.replies.size() == 0
+        && shortString(request.resource.data.get('name', ''), 100)
+        && (request.resource.data.get('email', null) == null || shortString(request.resource.data.email, 120))
+        && validContact(request.resource.data.get('contact', null))
+        && shortString(request.resource.data.get('kind', ''), 40)
+        && shortString(request.resource.data.get('page', ''), 500)
+        && shortString(request.resource.data.get('locale', ''), 10);
+
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+  }
+}

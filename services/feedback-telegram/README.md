@@ -33,24 +33,13 @@ After `TELEGRAM_WEBHOOK_SECRET` is set, register the webhook once by opening
 
 ## Firestore
 
-Build → Firestore Database → Create database (production mode). Rules:
+Build → Firestore Database → Create database (production mode). The rules are
+in [firestore.rules](../../firestore.rules) at the root of the repository: a
+visitor creates and reads only their own messages, the replies are written by
+this worker with the service account, which skips the rules. Deploy them with
 
 ```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // A visitor's messages: created and read only by the visitor. Replies are
-    // written by the worker with the service account, which skips the rules.
-    match /messages/{id} {
-      allow create: if request.auth != null
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'contact', 'kind', 'text', 'page', 'locale', 'createdAt', 'replies'])
-        && request.resource.data.text is string && request.resource.data.text.size() <= 3000
-        && request.resource.data.replies.size() == 0;
-      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
-    }
-  }
-}
+pnpm dlx firebase-tools deploy --only firestore:rules --project pagewright-d9c8c
 ```
 
 The service account key: Project settings → Service accounts → Generate new

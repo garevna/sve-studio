@@ -240,7 +240,7 @@
                       "Bestell-, Termin- und Buchungsformulare senden Daten über Ihre API an Ihr System. Funktioniert schon heute."
                     ]
                   },
-                  "size": 108,
+                  "size": 200,
                   "contentClass": "text-thin text-center small-text accent-font-2 text-light-green",
                   "titleClass": "text-medium text-center accent-font-2 text-white"
                 },
@@ -310,7 +310,7 @@
                       "Rechnung mit QR-Code, monobank, LiqPay. Auf der Helling."
                     ]
                   },
-                  "size": 108,
+                  "size": 200,
                   "titleClass": "text-medium text-center accent-font-2 text-black",
                   "contentClass": "default-text text-thin text-center text-dark accent-font-2"
                 },
@@ -380,7 +380,7 @@
                   "titleClass": "text-medium text-center text-bright-grey accent-font-2",
                   "contentClass": "default-text text-thin text-center text-available-date-fone-color accent-font-2",
                   "color": "white",
-                  "size": 108
+                  "size": 200
                 },
                 {
                   "type": "card",

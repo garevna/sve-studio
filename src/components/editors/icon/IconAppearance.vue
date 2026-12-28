@@ -72,7 +72,7 @@
         v-model="iconSize"
         class="icon-appearance-slider"
         hide-details
-        max="120"
+        max="240"
         min="16"
         step="2"
       />
@@ -95,7 +95,7 @@
           v-model="mobileSize"
           class="icon-appearance-slider"
           hide-details
-          max="120"
+          max="240"
           min="16"
           step="2"
         />

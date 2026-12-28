@@ -71,7 +71,15 @@
           {{ expanded ? 'mdi-chevron-up' : 'mdi-chevron-down' }}
         </v-icon>
       </div>
-      <v-menu v-model="expanded" activator="parent" content-class="site-dropdown" :content-props="dropdownProps">
+      <!-- scroll-strategy close: a dropdown left open stays where it opened
+           while the page scrolls under it, over whatever comes there -->
+      <v-menu
+        v-model="expanded"
+        activator="parent"
+        content-class="site-dropdown"
+        :content-props="dropdownProps"
+        scroll-strategy="close"
+      >
         <v-list class="main-menu-submenu">
           <v-list-item
             v-for="(item, index) in props.item.submenu"

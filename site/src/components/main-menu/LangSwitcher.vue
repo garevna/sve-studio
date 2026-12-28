@@ -36,7 +36,14 @@
       </v-icon>
     </div>
 
-    <v-menu v-model="opened" activator="parent" content-class="site-dropdown" :content-props="dropdownProps">
+    <!-- closes on scroll, like the menu's dropdowns (DesktopMenuItem.vue) -->
+    <v-menu
+      v-model="opened"
+      activator="parent"
+      content-class="site-dropdown"
+      :content-props="dropdownProps"
+      scroll-strategy="close"
+    >
       <v-list class="lang-switcher-menu-list">
         <v-list-item
           v-for="(item, index) in props.langs"

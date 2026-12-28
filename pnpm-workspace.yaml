@@ -7,3 +7,5 @@ allowBuilds:
   # опциональная зависимость @vueuse/shared; бинарник приезжает готовым из
   # @parcel/watcher-linux-*-musl, а вотчер в production-сборке не нужен вовсе
   "@parcel/watcher": false
+  '@firebase/util': false
+  protobufjs: false

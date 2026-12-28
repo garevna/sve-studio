@@ -62,7 +62,7 @@
     const color = props.item.color || props.defaults?.color
     if (color) return `var(--${color})`
     // the card style's (UI Kit), else the old defaults
-    return (props.item.background || props.defaults?.background) ? 'var(--card-icon-color, var(--white))' : 'var(--card-icon-color, var(--primary))'
+    return (props.item.background || props.defaults?.background) ? 'var(--card-icon-color, var(--white))' : 'var(--card-icon-color, var(--card-glow-icon, var(--primary)))'
   })
   const iconBackground = computed(() => {
     const background = props.item.background || props.defaults?.background

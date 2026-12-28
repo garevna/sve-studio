@@ -18,6 +18,7 @@
   import { defaultSiteLocale, isLocaleCode, localeDisplayName, setSiteLocales, siteLocales } from '@/utils/locale-text'
   import { readImageFile } from '@/utils/read-image-file'
   import { accentFontsOf, applyThemeFonts } from '@/utils/theme-fonts'
+  import { uploadImage } from '@/utils/upload-image'
 
   const ajaxStore = useAjaxStore()
   const feedback = useUiFeedbackStore()
@@ -137,8 +138,9 @@
   })
 
   // The pictures here are edited the way pictures are everywhere in the
-  // editor (ImageEditor: the picture itself, a camera button to replace it),
-  // but kept inside global.json rather than uploaded.
+  // editor (ImageEditor: the picture itself, a camera button to replace it).
+  // The logo is kept inside global.json (small); the banners are uploaded
+  // as files - see readBanner.
   provideEditorMode(computed(() => 'edit'))
   const logoBox = ref(120)
   const bannerBox = ref(200)
@@ -157,11 +159,14 @@
     if (settings.value) settings.value.legalName = { ...settings.value.legalName, [locale]: value }
   }
 
-  // Made no bigger than its screen needs (utils/fit-image.ts): a phone
-  // banner far smaller than a desktop one.
+  // Made no bigger than its screen needs and saved as WebP (utils/fit-image.ts):
+  // a phone banner far smaller than a desktop one. Uploaded as a file
+  // (content/images/banner/), not kept inside global.json: the site reads
+  // global.json before anything else, and both banners in it as text made it
+  // megabytes that every visitor waited for before the first picture.
   async function readBanner (file: File, variant: 'desktop' | 'mobile' = 'desktop'): Promise<string> {
     try {
-      return (await readImageFile(await fitImage(file, BANNER_MAX_WIDTH[variant]))).dataUrl
+      return await uploadImage(await fitImage(file, BANNER_MAX_WIDTH[variant]), { folder: 'banner' })
     } catch (error) {
       feedback.notifyError(t('popups.bannerUploadFailed'), error instanceof Error ? error.message : String(error))
       throw error
@@ -397,12 +402,12 @@
           <div v-for="(slide, index) of settings.banerSlides ?? []" :key="index" class="banner-slide">
             <div class="banner-slide-pictures">
               <label class="banner-slide-picture">
-                <img v-if="slide.desktop" alt="" :src="slide.desktop">
+                <img v-if="slide.desktop" alt="" :src="ajaxStore.getImageURL(slide.desktop)">
                 <span class="banner-slide-caption"><v-icon size="16">mdi-monitor</v-icon> {{ t('common.desktop') }}</span>
                 <input accept="image/*" hidden type="file" @change="replaceSlide(index, 'desktop', $event)">
               </label>
               <label class="banner-slide-picture banner-slide-picture--phone">
-                <img v-if="slide.mobile" alt="" :src="slide.mobile">
+                <img v-if="slide.mobile" alt="" :src="ajaxStore.getImageURL(slide.mobile)">
                 <span class="banner-slide-caption"><v-icon size="16">mdi-cellphone</v-icon> {{ slide.mobile ? t('generalSettings.slidePhone') : t('generalSettings.slidePhoneAdd') }}</span>
                 <input accept="image/*" hidden type="file" @change="replaceSlide(index, 'mobile', $event)">
               </label>

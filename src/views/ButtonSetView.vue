@@ -13,7 +13,7 @@
   import { useAjaxStore } from '@/stores/ajax'
   import { useUiFeedbackStore } from '@/stores/ui-feedback'
   import { BUTTON_SET_FILE, buttonSetCss, buttonSetFile, catalogSampleClass, newSetButton, parseButtonSet } from '@/utils/button-set'
-  import { FORCE_HOVER_CLASS, showLiveStyles } from '@/utils/forced-hover-css'
+  import { FORCE_DISABLED_CLASS, FORCE_HOVER_CLASS, showLiveStyles } from '@/utils/forced-hover-css'
 
   // UI Kit > Кнопки: the client's own buttons. Each one is a kind from our
   // catalogue (configs/button-catalog.ts), in the client's colours, under a
@@ -204,7 +204,7 @@
               <ButtonSample
                 :class-name="button.className"
                 :disabled="stateOf(button.className) === 'disabled'"
-                :extra-class="{ [FORCE_HOVER_CLASS]: stateOf(button.className) === 'hover' }"
+                :extra-class="{ [FORCE_HOVER_CLASS]: stateOf(button.className) === 'hover', [FORCE_DISABLED_CLASS]: stateOf(button.className) === 'disabled' }"
                 :template="button.template"
               />
             </div>
@@ -260,7 +260,7 @@
                   <ButtonSample
                     :class-name="button.className"
                     :disabled="stateOf(button.className) === 'disabled'"
-                    :extra-class="{ [FORCE_HOVER_CLASS]: stateOf(button.className) === 'hover' }"
+                    :extra-class="{ [FORCE_HOVER_CLASS]: stateOf(button.className) === 'hover', [FORCE_DISABLED_CLASS]: stateOf(button.className) === 'disabled' }"
                     :template="button.template"
                   />
                 </div>

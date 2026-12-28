@@ -2,6 +2,7 @@
   import { storeToRefs } from 'pinia'
   import { computed } from 'vue'
   import { TITLE_SIZES } from '../../configs/header-layout'
+  import { getImageURL } from '../../services/get-image-url'
   import { useCommonStore } from '../../stores/common'
 
   // Layout 3 of the top of the site: under the menu bar, the company name
@@ -11,7 +12,7 @@
   // `background-color:`, so a palette gradient works as the fill too.
   const { baners, company, headerSettings, locale, mobileMode } = storeToRefs(useCommonStore())
 
-  const src = computed(() => (mobileMode.value ? baners.value?.mobile : '') || baners.value?.desktop || '')
+  const src = computed(() => getImageURL((mobileMode.value ? baners.value?.mobile : '') || baners.value?.desktop))
   const fill = computed(() => `var(--${headerSettings.value.background})`)
   const tagline = computed(() => {
     const texts = headerSettings.value.tagline

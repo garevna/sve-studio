@@ -7,15 +7,27 @@ import { parseCss, serializeCss } from './css-rules'
 // sample gets the class instead.
 export const FORCE_HOVER_CLASS = 'ui-kit-force-hover'
 
+// ...and the DISABLED look the same way: the sample is a <v-btn tag="span">
+// (ButtonSample.vue - no button inside a clickable row), and :disabled only
+// ever matches a form element, so the state being edited never showed.
+export const FORCE_DISABLED_CLASS = 'ui-kit-force-disabled'
+
+const FORCED: [pseudo: string, className: string][] = [
+  [':hover', FORCE_HOVER_CLASS],
+  [':disabled', FORCE_DISABLED_CLASS],
+]
+
 export function forcedHoverRules (cssText: string): string {
   const rules: CssNode[] = []
   for (const node of parseCss(cssText)) {
     if (node.kind !== 'rule') {
       continue
     }
-    const selectors = node.selectors.filter(selector => selector.includes(':hover'))
-    if (selectors.length > 0) {
-      rules.push({ ...node, selectors: selectors.map(selector => selector.replaceAll(':hover', `.${FORCE_HOVER_CLASS}`)) })
+    for (const [pseudo, className] of FORCED) {
+      const selectors = node.selectors.filter(selector => selector.includes(pseudo))
+      if (selectors.length > 0) {
+        rules.push({ ...node, selectors: selectors.map(selector => selector.replaceAll(pseudo, `.${className}`)) })
+      }
     }
   }
   return serializeCss(rules)

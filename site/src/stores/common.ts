@@ -220,6 +220,8 @@ export const useCommonStore = defineStore('common', () => {
     feedbackEndpoint.value = response.feedback?.endpoint || ''
     aiEndpoint.value = response.ai?.endpoint || ''
     void useAuthStore().configure(response.auth)
+    // Stored addresses (/api/content/images/...): the hero components resolve
+    // them through getImageURL, which follows whether the API answers.
     baners.value = response.baner
     banerSlides.value = Array.isArray(response.banerSlides) ? response.banerSlides : []
     if (Array.isArray(response.locales) && response.locales.length > 0) {

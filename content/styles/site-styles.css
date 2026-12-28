@@ -153,6 +153,28 @@
   }
 }
 
+/* ---- The footer's buttons follow the footer's text ----
+   The footer is a coloured fill with white text in every scheme (App.vue
+   .v-footer, FooterEditor.vue), while a button of the set is drawn for
+   the page: its text and outline in --black, its hover in --light-grey-2.
+   Inside the footer «black» is the footer's own text colour, the hover a
+   tint of it - on a light-scheme site a black «Вийти в море» on the dark
+   footer read at all only up close. A glass button (button-kind-neon)
+   keeps the real black under its glass off the night. */
+:is(.app-footer, .footer-editor-root) {
+  --footer-ink: var(--black);
+}
+
+/* (not the white sign-in buttons: black on their own white) */
+:is(.app-footer, .footer-editor-root) .v-btn:not([class*="button-kind-sign-in"]) {
+  --black: currentColor;
+  --light-grey-2: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+html:not(.site-style-neon) :is(.app-footer, .footer-editor-root) .v-btn {
+  --neon-night: var(--footer-ink);
+}
+
 /* ---- A «Неон» site's footer, whatever style the footer itself wears ----
    On the night the footer's own colours (its fill, the coloured tiles of
    its columns - palette keys) would be slabs of the night palette's light
@@ -557,6 +579,90 @@
     0 0 6px color-mix(in srgb, var(--neon-glow, var(--warning)) 60%, transparent),
     0 0 26px color-mix(in srgb, var(--neon-glow, var(--warning)) 30%, transparent),
     inset 0 0 26px color-mix(in srgb, var(--neon-glow, var(--warning)) 14%, transparent);
+}
+
+/* ---- «Неон»: the texts follow the night ----
+   The texts' colours are the theme's, not the client's: on a «Неон» site
+   no text may be dark on the dark, nor light on a light fill. */
+
+/* What Vuetify carries out of the page - a popup, a menu, a field's list
+   or calendar - is an overlay at the end of <body>, outside #app, and would
+   take the browser's black: the night's text there too. The browser's own
+   parts of the fields (a date's icon, the scrollbars) dark as well. */
+.site-style-neon .v-overlay.v-theme--appTheme {
+  color: var(--black);
+}
+
+.site-style-neon :is(#app, .edited-app-scope, .v-overlay.v-theme--appTheme) {
+  color-scheme: dark;
+}
+
+/* A plain field (the phone's country code...) does not take the colour of
+   what it lies in - the browser gives it black. Without weight: a field
+   with a colour of its own keeps it. */
+.site-style-neon :where(#app, .edited-app-scope, .v-overlay.v-theme--appTheme) :where(input, textarea, select) {
+  color: inherit;
+}
+
+/* The palette's fills written as a text's colour: on a «Неон» site they
+   are the night's dark tones (configs/neon-palette.ts) - a coloured
+   section's indigo, what were light fills - and would vanish on it. The
+   light that stands for each instead. */
+.site-style-neon .text-secondary:not([class*="bg-"]) {
+  color: var(--primary) !important;
+}
+
+.site-style-neon .text-accent:not([class*="bg-"]) {
+  color: var(--neon-glow, var(--warning)) !important;
+}
+
+.site-style-neon :is(.text-bright-grey, .text-soft-grey, .text-light-grey-1, .text-light-grey-2):not([class*="bg-"]) {
+  color: var(--dark-grey) !important;
+}
+
+.site-style-neon :is(.text-available-date-fone-color, .text-selected-dates-fone-color):not([class*="bg-"]) {
+  color: var(--special) !important;
+}
+
+.site-style-neon .text-light-warning:not([class*="bg-"]) {
+  color: var(--yellow) !important;
+}
+
+/* What lies under the texts as paper - white on a light site: the search
+   and docking forms' bars, their panels and choice cards, the price
+   calculator, the account and sign-in pages. On a «Неон» site a pane of
+   the night, as the popups: white would carry the night's light text. */
+.site-style-neon :is(.pw-dock__bar, .pw-dock__stack, .pw-search__bar, .pw-search__calendar, .pw-search__guests, .pw-choice__card, .price-calculator, .price-calculator-limit, .destination-item, .pw-account__section, .pw-account__reply, .pw-auth) {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--white) 8%, transparent), transparent 45%),
+    var(--neon-night, var(--black)) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--neon-glow, var(--warning)) 45%, transparent),
+    0 0 18px color-mix(in srgb, var(--neon-glow, var(--warning)) 18%, transparent) !important;
+}
+
+.site-style-neon :is(.pw-choice__mark, .pw-auth__switch-item--on, .pw-auth__field:focus-within) {
+  background: var(--bright-grey) !important;
+}
+
+/* A docking form's look (UI Kit «Елементи форми») white: its opened
+   panel the night, its closed field a dark plate. */
+.site-style-neon .pw-dock__panel:not([style*="--pw-panel-bg"]),
+.site-style-neon [style*="--pw-panel-bg: var(--white)"] {
+  --pw-panel-bg: var(--neon-night, var(--black)) !important;
+}
+
+.site-style-neon [style*="--pw-field-bg: var(--white)"] {
+  --pw-field-bg: var(--light-grey-2) !important;
+}
+
+/* A «Неон» card given a fill of its own (a cards block's «Фон картки»):
+   glass, as every «Неон» card - its words are light. The fill stays
+   chosen for the other styles. */
+.site-style-neon .card-neon[style*="background"] {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--white) 12%, transparent), transparent 45%),
+    color-mix(in srgb, var(--neon-night, var(--black)) 62%, transparent) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

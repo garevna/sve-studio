@@ -3,6 +3,7 @@
 
   import { computed } from 'vue'
   import { useBannerHeight } from '../../../composables/useBannerHeight'
+  import { getImageURL } from '../../../services/get-image-url'
   import { useCommonStore } from '../../../stores/common'
   import { IMAGE_PLACEHOLDER_CLASS } from '../../../utils/image-fallback'
   import BannerTexts from '../BannerTexts.vue'
@@ -20,7 +21,7 @@
   // Each banner with its picture for this screen and the texts laid over it.
   const slides = computed(() => [baners.value, ...banerSlides.value]
     .map(banner => ({
-      src: (mobileMode.value ? banner?.mobile || banner?.desktop : banner?.desktop || banner?.mobile) || '',
+      src: getImageURL(mobileMode.value ? banner?.mobile || banner?.desktop : banner?.desktop || banner?.mobile),
       texts: banner?.texts ?? [],
     }))
     .filter(slide => slide.src))

@@ -535,6 +535,191 @@ async function followMovedServices (db: IDBDatabase): Promise<void> {
   await putRecord(db, 'settings', { ...record, content: { ...(record.content as object), feedback: { ...feedback, endpoint: moved } } })
 }
 
+// Pictures replaced in a release. A draft of the page - drafts are never
+// refreshed - kept showing the old ones: a card still holding an old
+// picture (by its fingerprint: the first 16 hex of the data URI's sha256)
+// takes the picture from the file's card at `from` (a path in the page),
+// with the fields listed in `also` - its size only while the draft still
+// has the old one. Anything else in the draft stays as it is.
+//   2026-12-28 «Причали», the three «Сходи в небо» cards: 108px -> 200px,
+//   then plain step numbers; their hover sides drawn by meaning.
+interface ReplacedPicture { pageId: string, from: (string | number)[], oldSize?: number, also?: string[] }
+const DOCKING_CARD = (index: number, side: number) => ['blocks', 6, 'children', index, 'props', 'card', 'children', side]
+const REPLACED_PICTURES: Record<string, ReplacedPicture> = {
+  // the fronts, first pictures (108px)
+  'fa9a58ad49ca6691': { pageId: 'docking', from: DOCKING_CARD(0, 0), oldSize: 108 },
+  'c7cf4239a6b634fb': { pageId: 'docking', from: DOCKING_CARD(1, 0), oldSize: 108 },
+  '9aeb4c60e63db99e': { pageId: 'docking', from: DOCKING_CARD(2, 0), oldSize: 108 },
+  // the fronts with the step numbers in white discs (200px)
+  '76615e21c1ed32e8': { pageId: 'docking', from: DOCKING_CARD(0, 0), oldSize: 108 },
+  '1c7818d76bebcabf': { pageId: 'docking', from: DOCKING_CARD(1, 0), oldSize: 108 },
+  '1981bfece8d58d27': { pageId: 'docking', from: DOCKING_CARD(2, 0), oldSize: 108 },
+  // the hover sides' stand-in pictures
+  '7fd8d55157cea98a': { pageId: 'docking', from: DOCKING_CARD(0, 1), also: ['size', 'iconHidden'] },
+  'd9c387eda9cb6113': { pageId: 'docking', from: DOCKING_CARD(1, 1), also: ['size', 'iconHidden'] },
+  '2b25657d147f123d': { pageId: 'docking', from: DOCKING_CARD(2, 1), also: ['size', 'iconHidden'] },
+}
+
+type PictureCard = Record<string, unknown> & { icon: string, size?: number }
+
+function pictureCards (node: unknown, found: PictureCard[] = []): PictureCard[] {
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      pictureCards(item, found)
+    }
+  } else if (node && typeof node === 'object') {
+    const card = node as Record<string, unknown>
+    if (card.type === 'card' && typeof card.icon === 'string') {
+      found.push(card as PictureCard)
+    }
+    for (const value of Object.values(node)) {
+      pictureCards(value, found)
+    }
+  }
+  return found
+}
+
+function atPath (node: unknown, path: (string | number)[]): PictureCard | undefined {
+  let current = node
+  for (const step of path) {
+    current = current && typeof current === 'object' ? (current as Record<string | number, unknown>)[step] : undefined
+  }
+  return current && typeof current === 'object' && typeof (current as PictureCard).icon === 'string' ? current as PictureCard : undefined
+}
+
+async function pictureFingerprint (icon: string): Promise<string> {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(icon)))
+  return Array.from(digest.subarray(0, 8), byte => byte.toString(16).padStart(2, '0')).join('')
+}
+
+async function followReplacedPictures (db: IDBDatabase): Promise<void> {
+  const pageIds = [...new Set(Object.values(REPLACED_PICTURES).map(entry => entry.pageId))]
+  for (const pageId of pageIds) {
+    const record = await getRecord<PageRecord>(db, 'pages', pageId)
+    if (!record?.updated) {
+      continue
+    }
+    const content = structuredClone(record.content)
+    const stale: { card: PictureCard, replaced: ReplacedPicture }[] = []
+    for (const card of pictureCards(content)) {
+      const replaced = REPLACED_PICTURES[await pictureFingerprint(card.icon)]
+      if (replaced?.pageId === pageId) {
+        stale.push({ card, replaced })
+      }
+    }
+    if (stale.length === 0) {
+      continue
+    }
+    const file: unknown = await fetch(fileUrl(`dynamic-pages/${pageId}.json`), { cache: 'no-store' }).then(response => response.json())
+    let changed = false
+    for (const { card, replaced } of stale) {
+      const fresh = atPath(file, replaced.from)
+      if (!fresh || fresh.icon === card.icon) {
+        continue
+      }
+      card.icon = fresh.icon
+      if (replaced.oldSize !== undefined && card.size === replaced.oldSize && fresh.size !== undefined) {
+        card.size = fresh.size
+      }
+      for (const field of replaced.also ?? []) {
+        if (field in fresh) {
+          card[field] = fresh[field]
+        }
+      }
+      changed = true
+    }
+    if (changed) {
+      await putRecord(db, 'pages', { ...record, content })
+    }
+  }
+}
+
+// Text formats changed in the content files so that a text reads in both
+// schemes (the light one and «Неон»). A draft of the page still holding
+// exactly the old format (the whole value of a `class`, `titleClass` or
+// `contentClass`) takes the new one; a format changed by hand stays.
+//   2026-12-28 «Причали»: the giga step numbers (accent - nearly white on
+//   a light site) and the «Оплата» card's text (dark on its light blue).
+const REPLACED_FORMATS: Record<string, Record<string, string>> = {
+  docking: {
+    'giga-text text-accent mt-n8': 'giga-text text-secondary mt-n8',
+    'default-text text-thin text-center text-dark accent-font-2': 'default-text text-thin text-center text-black accent-font-2',
+  },
+}
+const FORMAT_FIELDS = new Set(['class', 'titleClass', 'contentClass'])
+
+function replaceFormats (node: unknown, formats: Record<string, string>): boolean {
+  let changed = false
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      changed = replaceFormats(item, formats) || changed
+    }
+  } else if (node && typeof node === 'object') {
+    const record = node as Record<string, unknown>
+    for (const [key, value] of Object.entries(record)) {
+      if (FORMAT_FIELDS.has(key) && typeof value === 'string' && Object.hasOwn(formats, value)) {
+        record[key] = formats[value]
+        changed = true
+      } else {
+        changed = replaceFormats(value, formats) || changed
+      }
+    }
+  }
+  return changed
+}
+
+async function followReplacedFormats (db: IDBDatabase): Promise<void> {
+  for (const [pageId, formats] of Object.entries(REPLACED_FORMATS)) {
+    const record = await getRecord<PageRecord>(db, 'pages', pageId)
+    if (!record?.updated) {
+      continue
+    }
+    const content = structuredClone(record.content)
+    if (replaceFormats(content, formats)) {
+      await putRecord(db, 'pages', { ...record, content })
+    }
+  }
+}
+
+// The banner's pictures moved out of global.json into files
+// (content/images/banner/, 2026-12-28): the two of them inside it as text
+// made it 3 MB that the site read before anything else. A draft of the
+// global settings saved before still holds them inside; one still holding
+// exactly those pictures (by fingerprint, as above) takes the files'
+// addresses from global.json. A picture put there since stays.
+const MOVED_BANNER_PICTURES = new Set(['118350389ae8758c', '5629d3cf11c64ec4'])
+
+async function followBannerFiles (db: IDBDatabase): Promise<void> {
+  const record = await getRecord<SettingsRecord>(db, 'settings', 'global')
+  const baner = (record?.content as { baner?: Record<string, unknown> } | undefined)?.baner
+  if (!record?.updated || !baner) {
+    return
+  }
+  const stale: string[] = []
+  for (const variant of ['desktop', 'mobile']) {
+    const value = baner[variant]
+    if (typeof value === 'string' && value.startsWith('data:') && MOVED_BANNER_PICTURES.has(await pictureFingerprint(value))) {
+      stale.push(variant)
+    }
+  }
+  if (stale.length === 0) {
+    return
+  }
+  const file = await fetch(fileUrl(settingsFileName('global')), { cache: 'no-store' }).then(response => response.json()) as { baner?: Record<string, unknown> }
+  const content = structuredClone(record.content) as { baner: Record<string, unknown> }
+  let changed = false
+  for (const variant of stale) {
+    const fresh = file.baner?.[variant]
+    if (typeof fresh === 'string' && !fresh.startsWith('data:')) {
+      content.baner[variant] = fresh
+      changed = true
+    }
+  }
+  if (changed) {
+    await putRecord(db, 'settings', { ...record, content })
+  }
+}
+
 // --- Route handlers ---
 
 // data.published distinguishes a live in-progress edit (autosave, keeps
@@ -664,6 +849,9 @@ self.onmessage = async (event: MessageEvent<DbRequestMessage>) => {
         await takeNewRelease(db).catch(error => warn('takeNewRelease', error))
         await dropRetiredPaletteKeys(db).catch(error => warn('dropRetiredPaletteKeys', error))
         await followMovedServices(db).catch(error => warn('followMovedServices', error))
+        await followReplacedPictures(db).catch(error => warn('followReplacedPictures', error))
+        await followReplacedFormats(db).catch(error => warn('followReplacedFormats', error))
+        await followBannerFiles(db).catch(error => warn('followBannerFiles', error))
         return db
       })
       await dbPromise

@@ -485,10 +485,10 @@
   height: 44px;
   border-radius: 50%;
   background: var(--card-icon-disc, transparent);
-  color: var(--card-icon-color, var(--primary));
+  color: var(--card-icon-color, var(--card-glow-icon, var(--primary)));
 }
 .card-styles-sample-disc .v-icon {
-  color: var(--card-icon-color, var(--primary)) !important;
+  color: var(--card-icon-color, var(--card-glow-icon, var(--primary))) !important;
 }
 .card-styles-sample-title:not(#_) {
   margin: 0;

@@ -71,7 +71,11 @@ function glowVar (color: string): string {
 // the colour itself (the UI Kit's sample is inline style, which has no
 // custom properties to read).
 const GLOW_COLOR = '--card-glow-color'
-const GLOW_OWN = ['background', 'border', 'box-shadow', 'backdrop-filter', 'color', 'transition']
+// The icon's colour when nothing else gives it one (the style's «Іконка»,
+// the block's): the glow's, so the icon goes with the outline. Read by
+// TemplateCard.vue - var(--card-icon-color, var(--card-glow-icon, ...)).
+const GLOW_ICON = '--card-glow-icon'
+const GLOW_OWN = ['background', 'border', 'box-shadow', 'backdrop-filter', 'color', 'transition', GLOW_ICON]
 
 function glowShadow (color: string, strength: number): string {
   const c = (share: number) => `color-mix(in srgb, ${glowVar(color)} ${Math.min(100, Math.round(share * strength))}%, transparent)`
@@ -88,6 +92,7 @@ function glowDeclarations (glow: CardGlow): [string, string][] {
     ['box-shadow', glowShadow(glow.color, 1)],
     ['color', 'var(--white)'],
     ['transition', 'box-shadow 0.35s ease'],
+    [GLOW_ICON, glowVar(glow.color)],
   ]
 }
 
@@ -352,7 +357,7 @@ export function cardStyleInline (entry: CardStyleEntry): Record<string, string> 
   const style: Record<string, string> = {}
   for (const { property, value } of cardStyleDeclarations(entry)) {
     // the wave's edge too: utils/wave-edge.ts reads it off the sample
-    if (!property.startsWith('--') || property === WAVE_EDGE || Object.values(COLOR_PROPS).includes(property)) {
+    if (!property.startsWith('--') || property === WAVE_EDGE || property === GLOW_ICON || Object.values(COLOR_PROPS).includes(property)) {
       style[property] = value
     }
   }

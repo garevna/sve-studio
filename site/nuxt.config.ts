@@ -56,6 +56,12 @@ export default defineNuxtConfig({
     // is the root itself.
     // So is the demo ship on an address of its own (VITE_DOCK_ORIGIN).
     baseURL: process.env.VITE_SITE_PUBLISHED === '1' || process.env.VITE_DOCK_ORIGIN ? (process.env.SVE_ROOT || '/') : `${process.env.SVE_ROOT || '/'}site/`,
+    // The site's root is #app, as the theme's stylesheets know it
+    // (content/styles: main.css - the font, the page's colour; site-styles.css
+    // - «Неон»'s night and its text colour). Nuxt's own #__nuxt matched none
+    // of them, so a «Неон» site's texts with no colour of their own stayed
+    // the browser's black on the night.
+    rootId: 'app',
     head: {
       htmlAttrs: { lang: 'uk' },
       // GitHub Pages deep links: see the editor's nuxt.config.ts.

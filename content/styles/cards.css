@@ -78,7 +78,7 @@
 }
 
 .card-style-7 {
-  --card-style-label: "Yellow";
+  --card-style-label: "default";
   --card-glow-color: site;
   background: linear-gradient(160deg, color-mix(in srgb, var(--white) 12%, transparent), transparent 45%), color-mix(in srgb, var(--neon-night, var(--black)) 62%, transparent);
   backdrop-filter: blur(10px);
@@ -86,6 +86,7 @@
   box-shadow: 0 0 4px color-mix(in srgb, var(--neon-glow, var(--warning)) 70%, transparent), 0 0 18px color-mix(in srgb, var(--neon-glow, var(--warning)) 35%, transparent), inset 0 0 18px color-mix(in srgb, var(--neon-glow, var(--warning)) 18%, transparent);
   color: var(--white);
   transition: box-shadow 0.35s ease;
+  --card-glow-icon: var(--neon-glow, var(--warning));
   border-radius: var(--default-border-radius);
 }
 
@@ -107,6 +108,7 @@
   box-shadow: 0 0 4px color-mix(in srgb, var(--black) 70%, transparent), 0 0 18px color-mix(in srgb, var(--black) 35%, transparent), inset 0 0 18px color-mix(in srgb, var(--black) 18%, transparent);
   color: var(--white);
   transition: box-shadow 0.35s ease;
+  --card-glow-icon: var(--black);
   border-radius: var(--small-border-radius);
 }
 
@@ -128,6 +130,7 @@
   box-shadow: 0 0 4px color-mix(in srgb, var(--primary) 70%, transparent), 0 0 18px color-mix(in srgb, var(--primary) 35%, transparent), inset 0 0 18px color-mix(in srgb, var(--primary) 18%, transparent);
   color: var(--white);
   transition: box-shadow 0.35s ease;
+  --card-glow-icon: var(--primary);
   border-radius: var(--default-border-radius);
 }
 
@@ -149,7 +152,10 @@
   box-shadow: 0 0 4px color-mix(in srgb, var(--green) 70%, transparent), 0 0 18px color-mix(in srgb, var(--green) 35%, transparent), inset 0 0 18px color-mix(in srgb, var(--green) 18%, transparent);
   color: var(--white);
   transition: box-shadow 0.35s ease;
+  --card-glow-icon: var(--green);
   border-radius: var(--super-border-radius);
+  --card-icon-color: var(--green);
+  --card-title-color: var(--black);
 }
 
 .card-style-10:hover,
@@ -158,6 +164,32 @@
 }
 
 .card-style-10 *:not(.v-icon):not(.mdi):not(i):not(svg):not(svg *) {
+  color: var(--white) !important;
+}
+
+.card-style-10 h4:not(#_) {
+  color: var(--card-title-color) !important;
+}
+
+.card-style-11 {
+  --card-style-label: "yellow";
+  --card-glow-color: yellow;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--white) 12%, transparent), transparent 45%), color-mix(in srgb, var(--neon-night, var(--black)) 62%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--yellow) 75%, transparent);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--yellow) 70%, transparent), 0 0 18px color-mix(in srgb, var(--yellow) 35%, transparent), inset 0 0 18px color-mix(in srgb, var(--yellow) 18%, transparent);
+  color: var(--white);
+  transition: box-shadow 0.35s ease;
+  --card-glow-icon: var(--yellow);
+  border-radius: var(--default-border-radius);
+}
+
+.card-style-11:hover,
+.card-style-11:focus-within {
+  box-shadow: 0 0 4px color-mix(in srgb, var(--yellow) 100%, transparent), 0 0 18px color-mix(in srgb, var(--yellow) 56%, transparent), inset 0 0 18px color-mix(in srgb, var(--yellow) 29%, transparent);
+}
+
+.card-style-11 *:not(.v-icon):not(.mdi):not(i):not(svg):not(svg *) {
   color: var(--white) !important;
 }
 

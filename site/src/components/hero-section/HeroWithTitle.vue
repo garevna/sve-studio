@@ -3,6 +3,7 @@
   import { computed } from 'vue'
   import { useBannerHeight } from '../../composables/useBannerHeight'
   import { TITLE_SIZES } from '../../configs/header-layout'
+  import { getImageURL } from '../../services/get-image-url'
   import { useCommonStore } from '../../stores/common'
   import { IMAGE_PLACEHOLDER_CLASS } from '../../utils/image-fallback'
   import HeroWaterline from './HeroWaterline.vue'
@@ -44,7 +45,7 @@
   // The site's banner, for a page without its own parallax: a still picture
   // as tall as itself (composables/useBannerHeight.ts) - its sides are cut
   // on a narrower screen, never its top or bottom.
-  const bannerSrc = computed(() => (mobileMode.value ? baners.value?.mobile || baners.value?.desktop : baners.value?.desktop || baners.value?.mobile) || '')
+  const bannerSrc = computed(() => getImageURL(mobileMode.value ? baners.value?.mobile || baners.value?.desktop : baners.value?.desktop || baners.value?.mobile))
   // «Ватерлінія» (header.heroEffect): water under the picture.
   const waterline = computed(() => headerSettings.value.heroEffect === 'waterline')
   const bannerHeight = useBannerHeight(bannerSrc, mobileMode, computed(() => winSize.value.width))

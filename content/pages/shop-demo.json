@@ -1,0 +1,23 @@
+{
+  "id": "shop-demo",
+  "title": {
+    "uk": "Магазин (демо)",
+    "en": "Shop (demo)",
+    "de": "Shop (Demo)"
+  },
+  "breadcrumbs": true,
+  "backButton": false,
+  "hero": false,
+  "blocks": [
+    {
+      "type": "component",
+      "content": "ShopMall",
+      "props": {}
+    },
+    {
+      "type": "component",
+      "content": "ShopCatalog",
+      "props": {}
+    }
+  ]
+}

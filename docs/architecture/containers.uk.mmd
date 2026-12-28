@@ -18,6 +18,8 @@ flowchart LR
   fb["Firebase<br/>вхід, повідомлення"]
   client["API клієнта<br/>за потреби"]
 
+  biz["Бізнеси<br/>збірка · магазин, готель…<br/>свої блоки й розділи"]
+
   owner --> editor
   visitor --> site
   editor <--> dbw
@@ -35,3 +37,5 @@ flowchart LR
   engine["Прийом запитів клієнта<br/>бронювання, кошик, заявка"]
   site -- "стикувальний блок:<br/>списки, вільні дати, відповіді" --> client
   site -- "перехід відвідувача" --> engine
+  biz -. "PW_BUSINESSES" .-> editor
+  biz -. "PW_BUSINESSES" .-> site

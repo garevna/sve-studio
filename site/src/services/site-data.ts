@@ -88,3 +88,9 @@ export async function getClientApi (): Promise<ClientApiDocument> {
 export async function getSeoSettings (): Promise<SeoSettingsModel | null> {
   return (await dbRequest<SeoSettingsModel | null>('settings', 'get', { key: 'seo' }).catch(() => null)) ?? null
 }
+
+// A business's own document (businesses/catalog.json - a shop's goods,
+// shop.json); null when the site has none.
+export async function getSettingsDocument<T> (key: string): Promise<T | null> {
+  return (await dbRequest<T | null>('settings', 'get', { key }).catch(() => null)) ?? null
+}

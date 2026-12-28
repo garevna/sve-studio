@@ -1,4 +1,5 @@
 import type { TemplateBlockModel } from '@/types/TemplateBlockModel'
+import { BUSINESS_BLOCK_DESCRIPTIONS } from '@/businesses'
 import { cardWithIconRowTemplate } from './components/cards/card-with-icon'
 import { button } from './components/simple/button'
 import { header } from './components/simple/header'
@@ -45,6 +46,7 @@ export const BLOCK_DESCRIPTIONS: Record<string, string> = {
   'feedback-form': 'blockMenu.about.feedbackForm',
   'hotel-search': 'blockMenu.about.hotelSearch',
   'dock-form': 'blockMenu.about.dockForm',
+  ...BUSINESS_BLOCK_DESCRIPTIONS,
 }
 
 // Blocks whose content is up to the user: shown in the gallery as several

@@ -94,6 +94,10 @@ export default defineNuxtConfig({
 
   // One catch-all route (app/router.options.ts) - every page of the site is
   // content, not a file here.
+  // the businesses of the build (PW_BUSINESSES; all by default): their
+  // blocks' components in src/businesses/<id>/
+  modules: ['../modules/businesses'],
+
   pages: true,
 
   // First in the page, before any component's own styles: a lot of the

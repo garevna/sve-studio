@@ -8,7 +8,13 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-const SETTINGS_KEYS = ['global', 'palette', 'menu-content', 'seo', 'popups', 'client-api', 'forms']
+const CORE_SETTINGS_KEYS = ['global', 'palette', 'menu-content', 'seo', 'popups', 'client-api', 'forms']
+
+// ...and the businesses' own documents (businesses/catalog.json)
+async function settingsKeys () {
+  const businesses = JSON.parse(await readFile(new URL('../businesses/catalog.json', import.meta.url), 'utf8'))
+  return [...CORE_SETTINGS_KEYS, ...businesses.flatMap(business => business.sections.flatMap(section => section.settings))]
+}
 const PUBLIC_KEYS = ['account-pages']
 const IMAGE_EXTENSION = /\.(webp|avif|png|jpe?g|svg|gif)$/i
 
@@ -43,6 +49,7 @@ async function listImages (dir, prefix = '') {
 // it lives under content/public/.
 // contentDir is the repo's content/ folder.
 export async function regenerateManifest (contentDir) {
+  const SETTINGS_KEYS = await settingsKeys()
   const pages = (await listFiles(path.join(contentDir, 'pages'), name => name.endsWith('.json')))
     .map(name => name.replace(/\.json$/, ''))
 

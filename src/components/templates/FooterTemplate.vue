@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import type { TemplateBlockModel } from '@/types/TemplateBlockModel'
   import { computed, defineAsyncComponent, onBeforeMount, shallowRef } from 'vue'
+  import { loadBlockComponent } from '@/businesses'
   import { useCommonStore } from '@/stores/common'
   import { report } from '@/utils/report'
   import ErrorComponent from './helpers/ErrorComponent.vue'
@@ -21,7 +22,7 @@
       if (block.type === 'component') {
         // block.component = shallowRef(defineAsyncComponent(() => import(`../components/home-page-components/${block.content}.vue`)))
         block.component = shallowRef(defineAsyncComponent({
-          loader: () => import(`../components/home-page-components/${block.content}.vue`),
+          loader: () => loadBlockComponent(String(block.content)),
           loadingComponent: LoadingComponent,
           errorComponent: ErrorComponent,
         }))
@@ -31,7 +32,7 @@
             // child.component = shallowRef(defineAsyncComponent(() => import(`../components/home-page-components/${child.content}.vue`)))
             if (child.type === 'component') {
               child.component = shallowRef(defineAsyncComponent({
-                loader: () => import(`../components/home-page-components/${child.content}.vue`),
+                loader: () => loadBlockComponent(String(child.content)),
                 loadingComponent: LoadingComponent,
                 errorComponent: ErrorComponent,
               }))

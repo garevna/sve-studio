@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import type { TemplateBlockModel, TranslatedModel } from '@/types/TemplateBlockModel'
   import { computed, defineAsyncComponent, shallowRef, watch } from 'vue'
+  import { loadBlockComponent } from '@/businesses'
   import TextEditor from '@/components/editors/text/TextEditor.vue'
   import TemplateParallax from '@/components/templates/sections/TemplateParallax.vue'
   import SliderWithImages from '@/components/templates/sliders/SliderWithImages.vue'
@@ -221,7 +222,7 @@
     content => {
       component.value = content
         ? defineAsyncComponent({
-          loader: () => import(`../home-page-components/${content}.vue`),
+          loader: () => loadBlockComponent(String(content)),
           loadingComponent: LoadingComponent,
           errorComponent: ErrorComponent,
         })

@@ -1454,6 +1454,24 @@ export const useAjaxStore = defineStore('ajax', () => {
     return response ?? { forms: [] }
   }
 
+  // A business's own documents (businesses/catalog.json - a shop's goods,
+  // content/settings/shop.json): `what` names it in the save messages.
+  async function getSettingsDocument<T> (key: string): Promise<T | null> {
+    return await getDynamicFilesData(`${key}.json`, `/content/settings/${key}`) as T | null
+  }
+
+  async function saveSettingsDocument (key: string, document: unknown, what: string, options: { publish?: boolean } = {}) {
+    await saveDynamicFileData(`${key}.json`, document, `/content/settings/${key}`, { what, ...options })
+  }
+
+  async function isSettingsDocumentUpdated (key: string) {
+    return isDynamicFileUpdated(`${key}.json`)
+  }
+
+  async function undoSettingsDocument<T> (key: string): Promise<T | null> {
+    return await undoDynamicFileData<T>(`${key}.json`, `/content/settings/${key}`)
+  }
+
   // Which variant (1, 2, ...) of each "Особистий кабінет" page is selected,
   // keyed by that page's production route name.
   async function getAccountPages () {
@@ -1487,6 +1505,10 @@ export const useAjaxStore = defineStore('ajax', () => {
     saveForms,
     isFormsUpdated,
     undoForms,
+    getSettingsDocument,
+    saveSettingsDocument,
+    isSettingsDocumentUpdated,
+    undoSettingsDocument,
     error,
     success,
     isLogged,

@@ -6,6 +6,7 @@
 // call time.
 import type { MessageSchema } from './schema'
 import { createI18n } from 'vue-i18n'
+import { BUSINESS_MESSAGES } from '@/businesses'
 import { MESSAGES } from './messages'
 
 export type EditorUiLocale = 'uk' | 'en' | 'de'
@@ -61,9 +62,12 @@ function textsIn (tree: Record<string, unknown>, locale: EditorUiLocale): Record
   return result
 }
 
-const uk = textsIn(MESSAGES, 'uk') as MessageSchema
-const en = textsIn(MESSAGES, 'en') as MessageSchema
-const de = textsIn(MESSAGES, 'de') as MessageSchema
+// ...and the build's businesses' texts (src/businesses/<id>/messages.json),
+// under the business's id: `shop.title`.
+const ALL = { ...MESSAGES, ...BUSINESS_MESSAGES }
+const uk = textsIn(ALL, 'uk') as MessageSchema
+const en = textsIn(ALL, 'en') as MessageSchema
+const de = textsIn(ALL, 'de') as MessageSchema
 
 export const i18n = createI18n<[MessageSchema], EditorUiLocale, false>({
   legacy: false,
@@ -98,7 +102,7 @@ export function setEditorUiLocale (locale: EditorUiLocale) {
 }
 
 // Texts edited on /editor-ui ("Тексти"), shown at once after saving.
-export function applyMessages (tree: typeof MESSAGES) {
+export function applyMessages (tree: typeof MESSAGES | Record<string, unknown>) {
   for (const locale of EDITOR_UI_LOCALES) {
     i18n.global.setLocaleMessage(locale.value, textsIn(tree, locale.value) as MessageSchema)
   }

@@ -1,5 +1,6 @@
 // The editor's routes - wired into Nuxt by app/router.options.ts.
 import type { RouteRecordRaw } from 'vue-router'
+import { BUSINESS_ROUTES } from '@/businesses'
 
 export const editorRoutes: RouteRecordRaw[] = [
   {
@@ -122,6 +123,8 @@ export const editorRoutes: RouteRecordRaw[] = [
     name: 'auth-page',
     component: () => import('@/views/AuthPageView.vue'),
   },
+  // the build's businesses' sections (src/businesses/)
+  ...BUSINESS_ROUTES,
   // The editor's own interface kit, all controls in every look - for
   // working on the editor's design. Only while developing: a build has no
   // such page.

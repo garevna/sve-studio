@@ -1,0 +1,13 @@
+{
+  "name": "@sve/shop",
+  "private": true,
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "author": "Irina Fylyppova (https://github.com/garevna)",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "The shop: its departments, goods and the shopping centre's scheme. Content in content/settings/shop.json; the same catalogue logic and scene for the site and the Verf.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./components/*": "./src/components/*"
+  }
+}

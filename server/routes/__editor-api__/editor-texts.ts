@@ -1,12 +1,14 @@
 // Dev only: saves the editor's interface texts, as edited on /editor-ui
 // ("Тексти"), back into src/i18n/messages/<section>.json - so they ship with
-// the next build.
+// the next build. A business's texts (the section named after it) go back
+// into src/businesses/<id>/messages.json.
 //
 // Only the texts change: a section that does not exist, or a key that is
 // not already in its file, is refused - new keys come with the code that
 // uses them.
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
+import { BUSINESSES } from '../../../businesses/catalog'
 
 const LOCALES = ['uk', 'en', 'de'] as const
 const SECTION = /^[A-Za-z][\w-]*$/
@@ -72,7 +74,9 @@ export default defineEventHandler(async event => {
     if (!SECTION.test(section)) {
       throw createError({ statusCode: 400, statusMessage: `Bad section name: ${section}` })
     }
-    const file = path.join(dir, `${section}.json`)
+    const file = BUSINESSES.some(business => business.id === section)
+      ? path.resolve('src/businesses', section, 'messages.json')
+      : path.join(dir, `${section}.json`)
     const current = await fs.readFile(file, 'utf8').then(raw => JSON.parse(raw) as Tree).catch(() => null)
     if (!current) {
       throw createError({ statusCode: 400, statusMessage: `No such section: ${section}` })

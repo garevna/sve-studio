@@ -29,6 +29,7 @@
     "@mdi/font": "7.4.47",
     "@sve/dock": "workspace:*",
     "@sve/editor-ui": "workspace:*",
+    "@sve/shop": "workspace:*",
     "axios": "^1.13.6",
     "codemirror": "^6.0.2",
     "firebase": "^12.19.0",

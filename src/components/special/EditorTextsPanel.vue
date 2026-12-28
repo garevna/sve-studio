@@ -2,6 +2,7 @@
   import type { Translated } from '@/i18n/schema'
   import { SveBadge, SveButton, SveSegmented, SveTextField } from '@sve/editor-ui'
   import { computed, ref, toRaw, watch } from 'vue'
+  import { BUSINESS_MESSAGES } from '@/businesses'
   import { applyMessages, t } from '@/i18n'
   import { MESSAGES } from '@/i18n/messages'
 
@@ -20,7 +21,8 @@
   function clone<T> (value: T): T {
     return structuredClone(toRaw(value))
   }
-  const saved = ref(clone(MESSAGES) as unknown as Record<string, Tree>)
+  // ...and the build's businesses' texts, a section each (src/businesses/<id>/messages.json)
+  const saved = ref(clone({ ...MESSAGES, ...BUSINESS_MESSAGES }) as unknown as Record<string, Tree>)
   const draft = ref(clone(saved.value))
   const dirtySections = computed(() => Object.keys(draft.value).filter(section => JSON.stringify(draft.value[section]) !== JSON.stringify(saved.value[section])))
 

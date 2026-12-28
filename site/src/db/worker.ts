@@ -1,5 +1,6 @@
 /// <reference lib="webworker" />
 import type { DbRequestMessage, DbResponseMessage } from './protocol'
+import { BUSINESS_SETTINGS_KEYS } from '#businesses/catalog'
 import { DB_CONFIG, dbNameForTheme } from './config'
 import { themeFilePath } from './theme-layout'
 
@@ -207,6 +208,10 @@ function settingsFileName (key: string): string {
   // The site's forms (packages/dock/src/form.ts) - shown by blocks and popups.
   if (key === 'forms') {
     return 'forms.json'
+  }
+  // A business's own documents (businesses/catalog.json): a shop's goods...
+  if (BUSINESS_SETTINGS_KEYS.includes(key)) {
+    return `${key}.json`
   }
   throw new Error(`Unknown settings key: ${key}`)
 }

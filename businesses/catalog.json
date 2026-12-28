@@ -1,0 +1,8 @@
+[
+  {
+    "id": "shop",
+    "sections": [
+      { "key": "shop", "settings": ["shop"], "roles": ["content-manager", "developer"] }
+    ]
+  }
+]

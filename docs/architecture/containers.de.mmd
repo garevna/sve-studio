@@ -18,6 +18,8 @@ flowchart LR
   fb["Firebase<br/>Anmeldung, Nachrichten"]
   client["API des Kunden<br/>falls vorhanden"]
 
+  biz["Branchen<br/>Build · Shop, Hotel…<br/>eigene Blöcke und Bereiche"]
+
   owner --> editor
   visitor --> site
   editor <--> dbw
@@ -35,3 +37,5 @@ flowchart LR
   engine["Anfrageannahme des Kunden<br/>Buchung, Warenkorb, Anfrage"]
   site -- "Andockblock:<br/>Listen, freie Tage, Antworten" --> client
   site -- "Besucher geht weiter" --> engine
+  biz -. "PW_BUSINESSES" .-> editor
+  biz -. "PW_BUSINESSES" .-> site

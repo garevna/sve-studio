@@ -2,9 +2,10 @@
 // Paths are relative to /api/content.
 import { createRouter, getQuery, readFormData } from 'h3'
 import { apiError, defineApiHandler, imagePathParam, readBodyText, readJsonBody, requireWritable, slugParam, styleNameParam } from './handler'
+import { BUSINESS_SETTINGS_KEYS } from '../../businesses/catalog'
 import { IMAGE_TYPES } from './repository'
 
-const SETTINGS_KEYS = new Set(['global', 'palette', 'seo', 'menu-content', 'popups', 'client-api', 'forms'])
+const SETTINGS_KEYS = new Set(['global', 'palette', 'seo', 'menu-content', 'popups', 'client-api', 'forms', ...BUSINESS_SETTINGS_KEYS])
 const PUBLIC_KEYS = new Set(['account-pages'])
 
 function json (body: string): Response {

@@ -1,3 +1,4 @@
+import { BUSINESS_BLOCK_TEMPLATES } from '@/businesses'
 import { banerTemplate } from './components/baner'
 import { cardWithHoverGroupTemplate } from './components/cards/card-with-hover'
 import { cardWithIconLeftTemplate, cardWithIconRowTemplate, cardWithIconTopTemplate } from './components/cards/card-with-icon'
@@ -64,4 +65,6 @@ export const components = {
   'feedback-form': feedbackForm,
   'hotel-search': hotelSearch,
   'dock-form': dockForm,
+  // the build's businesses' blocks (src/businesses/)
+  ...BUSINESS_BLOCK_TEMPLATES,
 }

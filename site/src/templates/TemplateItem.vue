@@ -4,12 +4,13 @@
   import { storeToRefs } from 'pinia'
   import { computed, defineAsyncComponent, ref, shallowRef, watch } from 'vue'
 
-  import ButtonIcon from '../components/small/ButtonIcon.vue'
-
-  import IconVariant from '../components/small/IconVariant.vue'
-  import FeedbackPopup from '../components/template-components/FeedbackPopup.vue'
   // import { scrollByRef } from '@/utils/scroll-by-ref'
   // import { getDynamicPageContent } from '@/services/ajax/get-dynamic-page-content'
+  import { loadBlockComponent } from '../businesses'
+
+  import ButtonIcon from '../components/small/ButtonIcon.vue'
+  import IconVariant from '../components/small/IconVariant.vue'
+  import FeedbackPopup from '../components/template-components/FeedbackPopup.vue'
   import { useSiteNavigation } from '../composables/site-navigation'
   import { partStyle, siteStyleButtonClass } from '../configs/site-style'
 
@@ -151,7 +152,7 @@
 
       if (props.item.type === 'component') {
         component.value = defineAsyncComponent({
-          loader: () => import(`../components/template-components/${props.item.content}.vue`),
+          loader: () => loadBlockComponent(String(props.item.content)),
           loadingComponent: LoadingComponent,
           errorComponent: ErrorComponent,
         })

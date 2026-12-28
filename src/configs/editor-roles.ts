@@ -24,6 +24,8 @@
 // only); an owner is set in the deployment itself and gets the supervisor's
 // sections, which is all of them.
 
+import { BUSINESS_SECTIONS } from '../../businesses/catalog'
+
 export type EditorRoleModel = 'content-manager' | 'seo' | 'designer' | 'developer' | 'supervisor'
 
 // One entry per home-screen tile. Kept here rather than in HomeView.vue so
@@ -49,22 +51,30 @@ export type EditorSectionKey
     | 'users'
     | 'log'
     | 'architecture'
+    // a business's own section (businesses/catalog.json): «Магазин»...
+    | (string & {})
 
 // group: where the section sits on the start screen - what is on the
 // site, how it looks, how it is set up - and, apart from all of that, the
 // people who write in through the site.
-export type EditorSectionGroup = 'visitors' | 'content' | 'look' | 'settings'
+// A business's sections make a group of their own, named after the
+// business (src/businesses/).
+export type EditorSectionGroup = 'visitors' | 'content' | 'look' | 'settings' | (string & {})
 
 export type EditorSection = {
   key: EditorSectionKey
   icon: string
   to: string
   group: EditorSectionGroup
+  // text keys - a business's own; the editor's sections have theirs in
+  // home.json, under the section's key
+  title?: string
+  description?: string
 }
 
 // The texts (titles, descriptions, role hints) are in
 // src/i18n/messages/home.json, under these same keys.
-export const EDITOR_SECTION_GROUPS: { key: EditorSectionGroup }[] = [
+export const EDITOR_SECTION_GROUPS: { key: EditorSectionGroup, title?: string }[] = [
   { key: 'visitors' },
   { key: 'content' },
   { key: 'look' },
@@ -124,20 +134,25 @@ export type EditorRole = {
   generalSettingsScope: 'basic' | 'full'
 }
 
+// A business's sections name their own roles (businesses/catalog.json).
+function businessSectionsOf (role: EditorRoleModel): EditorSectionKey[] {
+  return BUSINESS_SECTIONS.filter(section => section.roles.includes(role)).map(section => section.key)
+}
+
 export const EDITOR_ROLES: EditorRole[] = [
   {
     value: 'content-manager',
     icon: 'mdi-account-edit',
     // 'menu' is here provisionally - the project owner wasn't sure whether
     // main-menu editing belongs to this role; drop the key to take it away.
-    sections: ['messages', 'pages', 'menu', 'header', 'footer', 'popups', 'general-settings', 'ready-palettes'],
+    sections: ['messages', 'pages', 'menu', 'header', 'footer', 'popups', 'general-settings', 'ready-palettes', ...businessSectionsOf('content-manager')],
     canEditPageContent: true,
     generalSettingsScope: 'basic',
   },
   {
     value: 'seo',
     icon: 'mdi-magnify',
-    sections: ['seo', 'pages'],
+    sections: ['seo', 'pages', ...businessSectionsOf('seo')],
     canEditPageContent: false,
     generalSettingsScope: 'full',
   },
@@ -152,7 +167,7 @@ export const EDITOR_ROLES: EditorRole[] = [
     // intended path for a designer to influence how blocks look is the UI
     // Kit section, which will grow controls for exactly that, over
     // properties whose meaning is visible in the control itself.
-    sections: ['ready-palettes', 'palette', 'ui-kit', 'pages', 'header', 'footer', 'dock-forms'],
+    sections: ['ready-palettes', 'palette', 'ui-kit', 'pages', 'header', 'footer', 'dock-forms', ...businessSectionsOf('designer')],
     canEditPageContent: true,
     generalSettingsScope: 'full',
   },
@@ -164,7 +179,7 @@ export const EDITOR_ROLES: EditorRole[] = [
     // below supervisor. Everything except 'seo' - that one belongs to the
     // SEO specialist, and a developer who genuinely needs it is one key
     // away (or one switch to supervisor).
-    sections: ['styles', 'ready-palettes', 'palette', 'ui-kit', 'general-settings', 'pages', 'menu', 'header', 'footer', 'account', 'client-api', 'dock-forms', 'architecture'],
+    sections: ['styles', 'ready-palettes', 'palette', 'ui-kit', 'general-settings', 'pages', 'menu', 'header', 'footer', 'account', 'client-api', 'dock-forms', 'architecture', ...businessSectionsOf('developer')],
     canEditPageContent: true,
     generalSettingsScope: 'full',
   },
@@ -187,13 +202,15 @@ export function editorRole (value: EditorRoleModel): EditorRole {
     ?? EDITOR_ROLES.find(role => role.value === DEFAULT_EDITOR_ROLE)!
 }
 
-export function sectionsForRole (value: EditorRoleModel): EditorSection[] {
+// all: the editor's sections and, from the home screen, the build's
+// businesses' (src/businesses/).
+export function sectionsForRole (value: EditorRoleModel, all: EditorSection[] = EDITOR_SECTIONS): EditorSection[] {
   const { sections } = editorRole(value)
   if (!sections) {
-    return EDITOR_SECTIONS
+    return all
   }
   const allowed = new Set<EditorSectionKey>(sections)
-  return EDITOR_SECTIONS.filter(section => allowed.has(section.key))
+  return all.filter(section => allowed.has(section.key))
 }
 
 // ---------------------------------------------------------------------------
@@ -245,6 +262,10 @@ export function sectionForContentPath (path: string): EditorSectionKey | null {
   }
   if (clean.startsWith('/settings/forms')) {
     return 'dock-forms'
+  }
+  const business = BUSINESS_SECTIONS.find(section => section.settings.some(key => clean === `/settings/${key}`))
+  if (business) {
+    return business.key
   }
   // An unknown path belongs to no section, so nobody below supervisor
   // writes it - a new route is closed until it is placed here.

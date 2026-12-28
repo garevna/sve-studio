@@ -18,6 +18,8 @@ flowchart LR
   fb["Firebase<br/>sign-in, messages"]
   client["Client's API<br/>if there is one"]
 
+  biz["Businesses<br/>build · shop, hotel…<br/>own blocks and sections"]
+
   owner --> editor
   visitor --> site
   editor <--> dbw
@@ -35,3 +37,5 @@ flowchart LR
   engine["Client's request intake<br/>booking, cart, enquiry"]
   site -- "docking block:<br/>lists, free days, answers" --> client
   site -- "the visitor goes on" --> engine
+  biz -. "PW_BUSINESSES" .-> editor
+  biz -. "PW_BUSINESSES" .-> site

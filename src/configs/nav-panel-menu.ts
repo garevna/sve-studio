@@ -1,3 +1,4 @@
+import { BUSINESS_BLOCK_GROUPS } from '@/businesses'
 import cardWithIconLeft from '@/configs/menu-images/card-with-icon-left.png'
 import cardWithIconTop from '@/configs/menu-images/card-with-icon-top.svg'
 
@@ -294,4 +295,6 @@ export const listOfComponents = [
       },
     ],
   },
+  // the build's businesses' blocks (src/businesses/), a group each
+  ...BUSINESS_BLOCK_GROUPS,
 ]

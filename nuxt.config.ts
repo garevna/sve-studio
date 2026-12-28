@@ -45,7 +45,7 @@ export default defineNuxtConfig({
   // app/router.options.ts; there is no pages/ folder.
   pages: true,
 
-  modules: ['./modules/content-manifest', './modules/content-api-sw', './modules/site-app'],
+  modules: ['./modules/businesses', './modules/content-manifest', './modules/content-api-sw', './modules/site-app'],
 
   // Nuxt leaves out every file whose name starts with "-" - and the build
   // copies the site's and the editor's own chunks through that same filter.

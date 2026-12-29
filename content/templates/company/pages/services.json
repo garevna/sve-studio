@@ -1,0 +1,199 @@
+{
+  "id": "services",
+  "title": {
+    "uk": "Послуги",
+    "en": "Services",
+    "de": "Leistungen"
+  },
+  "breadcrumbs": true,
+  "backButton": false,
+  "hero": false,
+  "blocks": [
+    {
+      "type": "title",
+      "class": "text-center",
+      "content": {
+        "uk": "Що ми пропонуємо",
+        "en": "What we offer",
+        "de": "Was wir anbieten"
+      }
+    },
+    {
+      "type": "cards",
+      "ver": 4,
+      "children": [
+        {
+          "type": "card",
+          "icon": "mdi-star-outline",
+          "title": {
+            "uk": "Ваша перша послуга",
+            "en": "Your first service",
+            "de": "Ihre erste Leistung"
+          },
+          "content": {
+            "uk": "Одне-два речення: що саме отримує клієнт і чим це йому допоможе.",
+            "en": "One or two sentences: what exactly the client gets and how it helps.",
+            "de": "Ein, zwei Sätze: was der Kunde genau bekommt und wie es ihm hilft."
+          }
+        },
+        {
+          "type": "card",
+          "icon": "mdi-heart-outline",
+          "title": {
+            "uk": "Друга послуга",
+            "en": "Second service",
+            "de": "Zweite Leistung"
+          },
+          "content": {
+            "uk": "Чим ви відрізняєтесь від інших — коротко й по суті.",
+            "en": "What sets you apart - short and to the point.",
+            "de": "Was Sie von anderen unterscheidet - kurz und sachlich."
+          }
+        },
+        {
+          "type": "card",
+          "icon": "mdi-shield-check-outline",
+          "title": {
+            "uk": "Третя послуга",
+            "en": "Third service",
+            "de": "Dritte Leistung"
+          },
+          "content": {
+            "uk": "Гарантії, терміни, умови — те, що знімає сумніви.",
+            "en": "Guarantees, timing, terms - what removes doubts.",
+            "de": "Garantien, Fristen, Bedingungen - was Zweifel ausräumt."
+          }
+        },
+        {
+          "type": "card",
+          "icon": "mdi-gift-outline",
+          "title": {
+            "uk": "Четверта послуга",
+            "en": "Fourth service",
+            "de": "Vierte Leistung"
+          },
+          "content": {
+            "uk": "Або приберіть цю картку, якщо послуг три.",
+            "en": "Or remove this card if you have three.",
+            "de": "Oder entfernen Sie diese Karte, wenn es drei sind."
+          }
+        }
+      ]
+    },
+    {
+      "type": "component",
+      "content": "TransferServicesSteps",
+      "props": {
+        "title": {
+          "uk": "Як ми працюємо",
+          "en": "How we work",
+          "de": "So arbeiten wir"
+        },
+        "subtitle": {
+          "uk": "Від першого дзвінка до результату",
+          "en": "From the first call to the result",
+          "de": "Vom ersten Anruf bis zum Ergebnis"
+        },
+        "circles": [
+          {
+            "bold": {
+              "uk": "Заявка",
+              "en": "Request",
+              "de": "Anfrage"
+            },
+            "text": {
+              "uk": "Клієнт залишає заявку чи телефонує",
+              "en": "The client leaves a request or calls",
+              "de": "Der Kunde stellt eine Anfrage oder ruft an"
+            }
+          },
+          {
+            "bold": {
+              "uk": "Домовленість",
+              "en": "Agreement",
+              "de": "Absprache"
+            },
+            "text": {
+              "uk": "Ви уточнюєте деталі й ціну",
+              "en": "You clarify the details and the price",
+              "de": "Sie klären Details und Preis"
+            }
+          },
+          {
+            "bold": {
+              "uk": "Результат",
+              "en": "Result",
+              "de": "Ergebnis"
+            },
+            "text": {
+              "uk": "Клієнт отримує те, по що прийшов",
+              "en": "The client gets what they came for",
+              "de": "Der Kunde bekommt, wofür er gekommen ist"
+            }
+          }
+        ],
+        "badge": "gear",
+        "hover": "waves"
+      }
+    },
+    {
+      "type": "component",
+      "id": "faq-section",
+      "content": "FAQ",
+      "props": {
+        "title": {
+          "uk": "Часті запитання",
+          "en": "Frequently asked questions",
+          "de": "Häufige Fragen"
+        },
+        "subtitle": {
+          "uk": "Те, про що питають найчастіше, — з відповідями.",
+          "en": "What people ask most often - answered.",
+          "de": "Was am häufigsten gefragt wird - mit Antworten."
+        },
+        "questionClass": "h4 text-medium text-black text-left",
+        "answerClass": "h6 text-thin text-black text-left",
+        "expandIcon": "",
+        "collapseIcon": "",
+        "questions": [
+          {
+            "question": {
+              "uk": "Скільки це коштує?",
+              "en": "How much does it cost?",
+              "de": "Was kostet das?"
+            },
+            "answer": {
+              "uk": "Напишіть тут чесну відповідь: ціну або від чого вона залежить.",
+              "en": "Write an honest answer here: the price, or what it depends on.",
+              "de": "Schreiben Sie hier eine ehrliche Antwort: den Preis oder wovon er abhängt."
+            }
+          },
+          {
+            "question": {
+              "uk": "Як швидко ви працюєте?",
+              "en": "How fast do you work?",
+              "de": "Wie schnell arbeiten Sie?"
+            },
+            "answer": {
+              "uk": "Терміни, на які клієнт може розраховувати.",
+              "en": "The timing a client can count on.",
+              "de": "Die Fristen, mit denen ein Kunde rechnen kann."
+            }
+          },
+          {
+            "question": {
+              "uk": "Як з вами зв'язатися?",
+              "en": "How can I reach you?",
+              "de": "Wie erreiche ich Sie?"
+            },
+            "answer": {
+              "uk": "Телефон і пошта — у футері кожної сторінки, або залиште заявку у формі нижче.",
+              "en": "The phone and e-mail are in the footer of every page - or leave a request in the form below.",
+              "de": "Telefon und E-Mail stehen im Footer jeder Seite - oder hinterlassen Sie unten eine Anfrage."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

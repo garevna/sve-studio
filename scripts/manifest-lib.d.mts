@@ -8,3 +8,6 @@ export interface ContentManifest {
 }
 
 export function regenerateManifest (contentDir: string): Promise<ContentManifest>
+
+// Every template's own manifest (content/templates/<type>/manifest.json).
+export function regenerateTemplateManifests (contentDir: string): Promise<Record<string, ContentManifest>>

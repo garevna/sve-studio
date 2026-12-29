@@ -1,0 +1,26 @@
+[
+  {
+    "route": "dynamic-page",
+    "params": {
+      "pageId": "about-us"
+    },
+    "selected": null,
+    "expanded": false
+  },
+  {
+    "route": "dynamic-page",
+    "params": {
+      "pageId": "services"
+    },
+    "selected": null,
+    "expanded": false
+  },
+  {
+    "route": "dynamic-page",
+    "params": {
+      "pageId": "contacts-page"
+    },
+    "selected": null,
+    "expanded": false
+  }
+]

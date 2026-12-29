@@ -1,0 +1,106 @@
+{
+  "id": "about-us",
+  "title": {
+    "uk": "Про нас",
+    "en": "About us",
+    "de": "Über uns"
+  },
+  "breadcrumbs": true,
+  "backButton": false,
+  "hero": false,
+  "blocks": [
+    {
+      "type": "section",
+      "children": [
+        {
+          "type": "section",
+          "children": [
+            {
+              "type": "header",
+              "class": "mb-5 text-left accent-font text-thin text-primary",
+              "content": {
+                "uk": "Хто ми",
+                "en": "Who we are",
+                "de": "Wer wir sind"
+              }
+            },
+            {
+              "type": "text",
+              "class": "default-text text-medium text-black mb-4",
+              "content": {
+                "uk": "Розкажіть історію компанії: як почали, що змінилось, куди рухаєтесь.",
+                "en": "Tell the story of the company: how you started, what changed, where you are going.",
+                "de": "Erzählen Sie die Geschichte der Firma: wie Sie angefangen haben, was sich geändert hat, wohin Sie gehen."
+              }
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "content": {
+            "uk": "",
+            "en": "",
+            "de": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "class": "text-center",
+      "content": {
+        "uk": "Наші цінності",
+        "en": "Our values",
+        "de": "Unsere Werte"
+      }
+    },
+    {
+      "type": "cards",
+      "ver": 2,
+      "children": [
+        {
+          "type": "card",
+          "icon": "mdi-handshake-outline",
+          "title": {
+            "uk": "Чесність",
+            "en": "Honesty",
+            "de": "Ehrlichkeit"
+          },
+          "content": {
+            "uk": "Що це означає саме у вашій роботі.",
+            "en": "What it means in your work.",
+            "de": "Was das in Ihrer Arbeit bedeutet."
+          }
+        },
+        {
+          "type": "card",
+          "icon": "mdi-clock-check-outline",
+          "title": {
+            "uk": "Вчасно",
+            "en": "On time",
+            "de": "Pünktlich"
+          },
+          "content": {
+            "uk": "Як ви тримаєте слово й терміни.",
+            "en": "How you keep your word and deadlines.",
+            "de": "Wie Sie Wort und Fristen halten."
+          }
+        },
+        {
+          "type": "card",
+          "icon": "mdi-account-heart-outline",
+          "title": {
+            "uk": "Люди",
+            "en": "People",
+            "de": "Menschen"
+          },
+          "content": {
+            "uk": "Хто стоїть за компанією.",
+            "en": "Who is behind the company.",
+            "de": "Wer hinter der Firma steht."
+          }
+        }
+      ]
+    }
+  ]
+}

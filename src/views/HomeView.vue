@@ -13,6 +13,7 @@
   import { useCommonStore } from '@/stores/common'
   import { useInboxStore } from '@/stores/inbox'
   import { useUsersStore } from '@/stores/users'
+  import { activeShip } from '@/utils/active-ship'
   import { lastEditedPage } from '@/utils/last-edited-page'
 
   // The start screen: who you work as (the role, switched right here), the
@@ -172,7 +173,7 @@
     <v-main>
       <!-- The same top bar as every other screen, the editor's language and
         colour scheme on it (EditorLocaleMenu, SveLookMenu). -->
-      <SveTopBar title="Pagewright" />
+      <SveTopBar :title="activeShip().name || 'Pagewright'" />
 
       <div :class="['sve-ui home', { 'home--scene': scene }]" :style="scene ? sceneStyle : undefined">
         <header class="home__intro">

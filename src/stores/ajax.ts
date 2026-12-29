@@ -16,6 +16,7 @@ import { dbRequest } from '@/db/client'
 import { themeFilePath } from '@/db/theme-layout'
 import { t } from '@/i18n'
 import { useUiFeedbackStore } from '@/stores/ui-feedback'
+import { activeShip, writesContentFolder } from '@/utils/active-ship'
 import { getActiveTheme } from '@/utils/active-theme'
 import { appBase } from '@/utils/app-base'
 import { syncContentImages } from '@/utils/dev-content-images'
@@ -130,8 +131,10 @@ export const useAjaxStore = defineStore('ajax', () => {
     // ("/" in dev, "/sve-studio/" on GitHub Pages).
     baseURL: REMOTE_API_DISABLED ? `${location.origin}${appBase()}api` : (import.meta.env.PROD ? `${location.origin}${appBase()}api` : import.meta.env.VUE_APP_API_URL || import.meta.env.VITE_API_URL),
     timeout: 50_000,
-    // Lets the mock API serve the right theme even if two tabs differ.
-    headers: { 'X-Theme': String(getActiveTheme()) },
+    // Lets the mock API serve the right theme even if two tabs differ; and
+    // the ship this tab works on - a save sent after the browser switched to
+    // another ship is refused (service-worker/content-api-sw.ts).
+    headers: { 'X-Theme': String(getActiveTheme()), 'X-Pw-Ship': activeShip().id },
   })
 
   // Guard for the demo: a request may only go to this origin's <base>api
@@ -708,7 +711,8 @@ export const useAjaxStore = defineStore('ajax', () => {
       // deployed build), only on an explicit publish (this is the
       // "sent to server" moment, not every autosave tick), and must
       // never fail the save the user just saw succeed.
-      if (publish && import.meta.env.DEV) {
+      // Pagewright's only: a client's ship never writes into content/.
+      if (publish && writesContentFolder()) {
         try {
           await axios.put(`${location.origin}/__editor-api__/public-file`, {
             path: themeFilePath(fileName),
@@ -947,7 +951,7 @@ export const useAjaxStore = defineStore('ajax', () => {
     // Best-effort mirror onto a real public/files/theme_N/styles/... file,
     // same non-fatal dev-only pattern as saveDynamicFileData above - only
     // on an explicit publish, not every autosave tick.
-    if (publish && import.meta.env.DEV) {
+    if (publish && writesContentFolder()) {
       try {
         await axios.put(`${location.origin}/__editor-api__/public-file`, {
           path: themeFilePath(`styles/${name}`),
@@ -1214,7 +1218,7 @@ export const useAjaxStore = defineStore('ajax', () => {
     // best-effort and must never fail a delete the user already saw
     // succeed.
     await dbRequest('pages', 'delete', { pageId })
-    if (import.meta.env.DEV) {
+    if (writesContentFolder()) {
       try {
         await axios.delete(`${location.origin}/__editor-api__/public-file`, {
           params: { path: themeFilePath(`dynamic-pages/${pageId}.json`) },

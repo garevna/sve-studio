@@ -1,0 +1,8 @@
+{
+  "titleTemplate": "%s — {{name}}",
+  "defaultTitle": "{{name}}",
+  "defaultDescription": "{{about}}",
+  "defaultOgImage": "",
+  "siteName": "{{name}}",
+  "googleSiteVerification": ""
+}

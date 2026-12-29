@@ -1,0 +1,136 @@
+{
+  "popups": [
+    {
+      "id": "popup-callback",
+      "name": "Замовити дзвінок",
+      "kind": "feedback",
+      "feedbackType": "call-request",
+      "placement": "center",
+      "width": 480,
+      "title": {
+        "uk": "Передзвонимо вам",
+        "en": "We will call you back",
+        "de": "Wir rufen Sie zurück"
+      },
+      "text": {
+        "uk": "Залиште номер телефону — зателефонуємо найближчим часом.",
+        "en": "Leave your phone number — we will call you shortly.",
+        "de": "Hinterlassen Sie Ihre Telefonnummer – wir rufen Sie in Kürze an."
+      },
+      "content": {
+        "type": "section-with-free-content",
+        "children": []
+      }
+    },
+    {
+      "id": "popup-feedback",
+      "name": "Повідомлення або питання",
+      "kind": "feedback",
+      "feedbackType": "ask",
+      "placement": "center",
+      "width": 480,
+      "title": {
+        "uk": "Маєте питання або пропозицію?",
+        "en": "Do you have any questions or suggestions?",
+        "de": "Haben Sie Fragen oder Anregungen?"
+      },
+      "text": {
+        "uk": "Напишіть нам - відповімо якнайшвидше!",
+        "en": "Write to us - we will respond as soon as possible!",
+        "de": "Schreiben Sie uns - wir antworten so schnell wie möglich!"
+      },
+      "content": {
+        "type": "section-with-free-content",
+        "children": []
+      }
+    }
+  ],
+  "looks": [
+    {
+      "id": "look-main",
+      "name": "Основний",
+      "base": "centered",
+      "buttons": {
+        "main": "green-button"
+      }
+    }
+  ],
+  "calendars": [
+    {
+      "id": "calendar-main",
+      "name": "Календар",
+      "variant": "extended",
+      "firstDayOfWeek": 1,
+      "headerBackground": "light-grey-2",
+      "headerColor": "black",
+      "weekdayColor": "grey",
+      "selectedColor": "black",
+      "selectedTextColor": "white",
+      "todayColor": "dark-grey",
+      "monthWeight": 700,
+      "dayRadius": 8,
+      "buttons": {
+        "main": "green-button",
+        "second": "simple-button"
+      },
+      "prevIcon": "mdi-chevron-left",
+      "nextIcon": "mdi-chevron-right",
+      "radius": "large-border-radius"
+    },
+    {
+      "id": "calendar-s8v2p",
+      "name": "Material (з шапкою)",
+      "variant": "material",
+      "headerBackground": "green",
+      "headerColor": "light-green",
+      "prevIcon": "mdi-chevron-left",
+      "nextIcon": "mdi-chevron-right",
+      "weekdayFormat": "short",
+      "weekdayColor": "special",
+      "dayRadius": 8,
+      "selectedColor": "green",
+      "selectedTextColor": "white",
+      "todayColor": "success",
+      "firstDayOfWeek": 1,
+      "radius": "small-border-radius"
+    },
+    {
+      "id": "calendar-o17ri",
+      "name": "Календар 3",
+      "variant": "tiles",
+      "headerBackground": "white",
+      "headerColor": "black",
+      "monthWeight": 600,
+      "prevIcon": "mdi-chevron-left",
+      "nextIcon": "mdi-chevron-right",
+      "weekdayFormat": "short",
+      "weekdayColor": "grey",
+      "dayRadius": 8,
+      "selectedColor": "secondary",
+      "selectedTextColor": "white",
+      "todayColor": "primary",
+      "firstDayOfWeek": 1
+    }
+  ],
+  "fieldLooks": [
+    {
+      "id": "plates",
+      "name": "Сірі плашки",
+      "closed": {
+        "variant": "filled",
+        "label": "above",
+        "icon": "left",
+        "background": "light-grey-2",
+        "radius": "extra-small-border-radius"
+      },
+      "opened": {
+        "variant": "dropdown",
+        "background": "white",
+        "radius": "extra-small-border-radius",
+        "shadow": true,
+        "stepper": "outlined",
+        "done": false
+      }
+    }
+  ]
+}

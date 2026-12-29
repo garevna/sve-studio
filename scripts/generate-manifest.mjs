@@ -4,7 +4,7 @@
 //   pnpm generate-manifest
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { regenerateManifest } from './manifest-lib.mjs'
+import { regenerateManifest, regenerateTemplateManifests } from './manifest-lib.mjs'
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 const contentDir = path.join(rootDir, '..', 'content')
@@ -12,6 +12,9 @@ const contentDir = path.join(rootDir, '..', 'content')
 async function main () {
   const manifest = await regenerateManifest(contentDir)
   console.log(`content: ${manifest.pages.length} pages, ${manifest.settings.length} settings, ${manifest.styles.length} styles, ${manifest.images.length} images`)
+  for (const [name, template] of Object.entries(await regenerateTemplateManifests(contentDir))) {
+    console.log(`template ${name}: ${template.pages.length} pages, ${template.settings.length} settings, ${template.images.length} images`)
+  }
 }
 
 main().catch(error => {

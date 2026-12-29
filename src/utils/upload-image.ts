@@ -3,6 +3,7 @@ import { API_REQUEST_MODE } from '@/configs/api-mode'
 import { t } from '@/i18n'
 import { useAjaxStore } from '@/stores/ajax'
 import { useCommonStore } from '@/stores/common'
+import { writesContentFolder } from '@/utils/active-ship'
 import { siteLocales } from '@/utils/locale-text'
 
 export interface UploadImageOptions {
@@ -135,7 +136,9 @@ async function uploadToContent (file: File, options: UploadImageOptions): Promis
 // absolute URL, so the media domain can change without rewriting content -
 // the origin is resolved at render time (ajax.ts getImageURL()).
 export async function uploadImage (file: File, options: UploadImageOptions = {}): Promise<string> {
-  if (import.meta.env.DEV) {
+  // Pagewright's pictures go into content/ in dev; a client's ship keeps
+  // its own in the browser, through the API.
+  if (writesContentFolder()) {
     return uploadToContent(file, options)
   }
   if (API_REQUEST_MODE === 'test') {

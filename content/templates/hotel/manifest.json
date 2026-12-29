@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "footer-content",
+    "home-page"
+  ],
+  "settings": [
+    "global",
+    "palette",
+    "menu-content",
+    "seo",
+    "popups",
+    "client-api",
+    "forms"
+  ],
+  "styles": [],
+  "images": [],
+  "hashes": {
+    "pages/footer-content.json": "9e273d4aef446a39",
+    "pages/home-page.json": "b123894e4137d066",
+    "settings/client-api.json": "9b9a905400d13d3f",
+    "settings/forms.json": "d4de5251593017ae",
+    "settings/global.json": "1a87658dff10a549",
+    "settings/menu-content.json": "37517e5f3dc66819",
+    "settings/palette.json": "2447e96410787f79",
+    "settings/popups.json": "c74325e077ba8616",
+    "settings/seo.json": "f6954e8ffbd23de6"
+  }
+}

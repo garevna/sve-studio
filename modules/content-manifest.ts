@@ -6,9 +6,8 @@
 // database learns that a file changed.
 import { watch } from 'node:fs'
 import { join } from 'node:path'
-import { useLogger } from 'nuxt/kit'
-import { defineNuxtModule } from 'nuxt/kit'
-import { regenerateManifest } from '../scripts/manifest-lib.mjs'
+import { defineNuxtModule, useLogger } from 'nuxt/kit'
+import { regenerateManifest, regenerateTemplateManifests } from '../scripts/manifest-lib.mjs'
 
 export default defineNuxtModule({
   meta: { name: 'content-manifest' },
@@ -19,7 +18,8 @@ export default defineNuxtModule({
     const regenerate = async () => {
       try {
         const manifest = await regenerateManifest(contentDir)
-        logger.info(`${manifest.pages.length} pages, ${manifest.styles.length} styles, ${manifest.images.length} images`)
+        const templates = await regenerateTemplateManifests(contentDir)
+        logger.info(`${manifest.pages.length} pages, ${manifest.styles.length} styles, ${manifest.images.length} images; templates: ${Object.keys(templates).join(', ') || 'none'}`)
       } catch (error) {
         logger.error(`could not regenerate content/manifest.json - ${error instanceof Error ? error.message : String(error)}`)
       }
@@ -31,13 +31,16 @@ export default defineNuxtModule({
     }
 
     // 'rename' is an added or removed file, 'change' an edited one; writing
-    // manifest.json itself must not trigger another round.
+    // a manifest.json itself (content's, a template's) must not trigger
+    // another round.
     let timer: ReturnType<typeof setTimeout> | null = null
     const watcher = watch(contentDir, { recursive: true }, (event, file) => {
-      if (!file || file === 'manifest.json') {
+      if (!file || file === 'manifest.json' || file.endsWith('/manifest.json') || file.endsWith(String.raw`\manifest.json`)) {
         return
       }
-      if (timer) clearTimeout(timer)
+      if (timer) {
+        clearTimeout(timer)
+      }
       timer = setTimeout(() => {
         timer = null
         void regenerate()

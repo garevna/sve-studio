@@ -38,6 +38,8 @@ interface ManifestModel { pages: string[], settings: string[], styles: string[],
 let activeTheme = 0
 // The app's base URL, sent by the page with the init message.
 let appBaseUrl = ''
+// The ship's database suffix (utils/active-ship.ts), sent with the init message.
+let shipSuffix = ''
 
 // Files listed in manifest.json that could not be seeded (missing or broken).
 // Reported back with the init response so the editor can tell the user.
@@ -155,7 +157,7 @@ function migrateStores (db: IDBDatabase, tx: IDBTransaction) {
 }
 
 async function openDb (theme: number): Promise<IDBDatabase> {
-  const name = dbNameForTheme(theme)
+  const name = dbNameForTheme(theme, shipSuffix)
   const configString = JSON.stringify(DB_CONFIG)
 
   // Probe at whatever version currently exists (creates an empty v1 shell
@@ -844,6 +846,7 @@ self.onmessage = async (event: MessageEvent<DbRequestMessage>) => {
     if (route === 'db' && action === 'init') {
       const theme = (data as { theme: number }).theme
       appBaseUrl = (data as { base?: string }).base || ''
+      shipSuffix = (data as { ship?: string }).ship || ''
       activeTheme = theme
       dbPromise = openDb(theme).then(async db => {
         await seedIfEmpty(db, theme)

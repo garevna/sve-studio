@@ -1,0 +1,41 @@
+{
+  "id": "home-page",
+  "title": {
+    "uk": "Головна",
+    "en": "Home",
+    "de": "Startseite"
+  },
+  "breadcrumbs": false,
+  "backButton": false,
+  "hero": true,
+  "blocks": [
+    {
+      "type": "component",
+      "content": "ShopMall",
+      "props": {}
+    },
+    {
+      "type": "component",
+      "content": "ShopCatalog",
+      "props": {}
+    },
+    {
+      "type": "component",
+      "id": "contact-form",
+      "content": "FeedbackForm",
+      "props": {
+        "type": "message",
+        "title": {
+          "uk": "Залиште заявку",
+          "en": "Leave a request",
+          "de": "Anfrage senden"
+        },
+        "text": {
+          "uk": "Напишіть, що вам потрібно, — ми відповімо якнайшвидше.",
+          "en": "Tell us what you need - we will answer as soon as we can.",
+          "de": "Schreiben Sie, was Sie brauchen - wir antworten so schnell wie möglich."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "contacts-page",
+  "title": {
+    "uk": "Контакти",
+    "en": "Contacts",
+    "de": "Kontakt"
+  },
+  "breadcrumbs": true,
+  "backButton": false,
+  "hero": false,
+  "blocks": [
+    {
+      "type": "title",
+      "class": "text-center",
+      "content": {
+        "uk": "Як нас знайти",
+        "en": "How to find us",
+        "de": "So finden Sie uns"
+      }
+    },
+    {
+      "type": "section",
+      "children": [
+        {
+          "type": "section",
+          "children": [
+            {
+              "type": "header",
+              "class": "mb-5 text-left accent-font text-thin text-primary",
+              "content": {
+                "uk": "Контакти",
+                "en": "Contacts",
+                "de": "Kontakt"
+              }
+            },
+            {
+              "type": "text",
+              "class": "default-text text-medium text-black mb-4",
+              "content": {
+                "uk": "Адреса, години роботи, як доїхати — усе, що допоможе клієнту дійти до вас.",
+                "en": "The address, opening hours, how to get there - everything that helps a client reach you.",
+                "de": "Adresse, Öffnungszeiten, Anfahrt - alles, was dem Kunden hilft, Sie zu erreichen."
+              }
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "content": {
+            "uk": "",
+            "en": "",
+            "de": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "component",
+      "id": "contact-form",
+      "content": "FeedbackForm",
+      "props": {
+        "type": "message",
+        "title": {
+          "uk": "Залиште заявку",
+          "en": "Leave a request",
+          "de": "Anfrage senden"
+        },
+        "text": {
+          "uk": "Напишіть, що вам потрібно, — ми відповімо якнайшвидше.",
+          "en": "Tell us what you need - we will answer as soon as we can.",
+          "de": "Schreiben Sie, was Sie brauchen - wir antworten so schnell wie möglich."
+        }
+      }
+    }
+  ]
+}

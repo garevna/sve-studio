@@ -35,6 +35,8 @@ export const DB_CONFIG: DbConfig = {
   ],
 }
 
-export function dbNameForTheme (theme: number): string {
-  return `editor-db-theme-${theme}`
+// One database per ship (utils/active-ship.ts): the suffix is "" for
+// Pagewright, whose database keeps the name it always had.
+export function dbNameForTheme (theme: number, shipSuffix = ''): string {
+  return `editor-db-theme-${theme}${shipSuffix}`
 }

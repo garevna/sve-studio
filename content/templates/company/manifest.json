@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "about-us",
+    "contacts-page",
+    "footer-content",
+    "home-page",
+    "services"
+  ],
+  "settings": [
+    "global",
+    "palette",
+    "menu-content",
+    "seo",
+    "popups",
+    "client-api",
+    "forms"
+  ],
+  "styles": [],
+  "images": [],
+  "hashes": {
+    "pages/about-us.json": "9d622d80274d7f9e",
+    "pages/contacts-page.json": "767b10248bc2d276",
+    "pages/footer-content.json": "5c9b62880e22b4e2",
+    "pages/home-page.json": "36d7911590c21169",
+    "pages/services.json": "d6d6874989fe462d",
+    "settings/client-api.json": "7e068b36cbe4ed86",
+    "settings/forms.json": "ad2d8d4027dbd860",
+    "settings/global.json": "1a87658dff10a549",
+    "settings/menu-content.json": "b4fb2b64c92cb235",
+    "settings/palette.json": "2447e96410787f79",
+    "settings/popups.json": "c74325e077ba8616",
+    "settings/seo.json": "f6954e8ffbd23de6"
+  }
+}

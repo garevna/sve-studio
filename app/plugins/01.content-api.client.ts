@@ -14,6 +14,7 @@
 // `contentApiReady` is false only in the last case - it means "no API is
 // answering", which is what stores/ajax.ts falls back from.
 import { serverRolesEnabled } from '@/services/editor-users'
+import { activeShip, followShipChanges, mirrorShip, OWN_SHIP, setActiveShip, setShipsAvailable, SHIP_FOLLOWED } from '@/utils/active-ship'
 import { report, setReportTarget } from '@/utils/report'
 
 type ContentApiKind = 'server' | 'service-worker' | 'local'
@@ -113,12 +114,46 @@ async function startContentApi (base: string): Promise<ContentApiKind> {
   }
 }
 
+// The ship this tab works on (utils/active-ship.ts) - for its whole life.
+// Ships are the in-browser API's: with a real server, or none, it is
+// Pagewright.
+async function boardShip (base: string, kind: ContentApiKind): Promise<void> {
+  if (kind !== 'service-worker') {
+    setActiveShip({ id: OWN_SHIP })
+    return
+  }
+  try {
+    const response = await fetch(`${base}api/ships/current`, { cache: 'no-store' })
+    const ship = response.ok ? await response.json() as { id?: string, template?: string | null, name?: string | null } : {}
+    setActiveShip({ id: ship.id || OWN_SHIP, template: ship.template ?? undefined, name: ship.name ?? undefined })
+  } catch (error) {
+    report('warn', 'content-api', 'Could not learn the current ship - working on Pagewright', error)
+    setActiveShip({ id: OWN_SHIP })
+  }
+}
+
 export default defineNuxtPlugin({
   name: 'content-api',
   async setup () {
-    const kind = await startContentApi(useRuntimeConfig().app.baseURL)
+    const base = useRuntimeConfig().app.baseURL
+    const kind = await startContentApi(base)
     // where reports go from now on (utils/report.ts)
     setReportTarget(kind)
+    await boardShip(base, kind)
+    setShipsAvailable(kind === 'service-worker')
+    if (kind === 'service-worker') {
+      mirrorShip(activeShip().id)
+      // Another tab opened another ship: this one follows at once, or what
+      // it saves next would go into the ship no longer open.
+      followShipChanges(() => {
+        try {
+          sessionStorage.setItem(SHIP_FOLLOWED, '1')
+        } catch {
+          // no notice after the reload, then
+        }
+        location.reload()
+      })
+    }
     return { provide: { contentApiReady: kind !== 'local', contentApiKind: kind } }
   },
 })

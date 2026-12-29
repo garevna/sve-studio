@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { writesContentFolder } from '@/utils/active-ship'
 import { report } from '@/utils/report'
 
 // Dev only. An uploaded picture is stored by the content API in this
@@ -57,7 +58,8 @@ async function syncOnce (): Promise<void> {
 }
 
 export function syncContentImages (): Promise<void> {
-  if (!import.meta.env.DEV) {
+  // Pagewright's content/ only - a client's ship has no folder there.
+  if (!writesContentFolder()) {
     return Promise.resolve()
   }
   if (running) {

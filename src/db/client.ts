@@ -1,4 +1,5 @@
 import type { DbRequestMessage, DbResponseMessage } from './protocol'
+import { shipDbSuffix } from '@/utils/active-ship'
 import { getActiveTheme } from '@/utils/active-theme'
 import { appBase } from '@/utils/app-base'
 import { report } from '@/utils/report'
@@ -18,7 +19,7 @@ function getWorker (): Worker {
     return worker
   }
 
-  worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
+  worker = new Worker(new URL('worker.ts', import.meta.url), { type: 'module' })
   worker.onmessage = (event: MessageEvent<DbResponseMessage>) => {
     if (event.data.log) {
       const { level, message, detail } = event.data.log
@@ -93,7 +94,7 @@ export function onSeedProblems (handler: (files: string[]) => void) {
 function ensureInit (): Promise<void> {
   if (!initPromise) {
     const theme = getActiveTheme()
-    initPromise = send<{ skipped?: string[] }>('db', 'init', { theme, base: appBase() }).then(result => {
+    initPromise = send<{ skipped?: string[] }>('db', 'init', { theme, base: appBase(), ship: shipDbSuffix() }).then(result => {
       if (result?.skipped?.length) {
         reportSeedProblems(result.skipped)
       }

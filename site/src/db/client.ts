@@ -1,5 +1,6 @@
 import type { DbRequestMessage, DbResponseMessage } from './protocol'
 import { getActiveTheme } from '@/utils/active-theme'
+import { shipDbSuffix } from '../utils/active-ship'
 import { PUBLISHED } from '../utils/published'
 import { report } from '../utils/report'
 import { DOCK_ORIGIN } from '../utils/site-source'
@@ -76,7 +77,7 @@ function ensureInit (): Promise<void> {
   if (!initPromise) {
     const theme = getActiveTheme()
     // The starting content is at the demo's root (<root>_seed/), not the site's.
-    initPromise = send('db', 'init', { theme, base: sveRoot() }).then(() => undefined)
+    initPromise = send('db', 'init', { theme, base: sveRoot(), ship: shipDbSuffix() }).then(() => undefined)
   }
   return initPromise
 }

@@ -52,6 +52,7 @@ import problemLog from './problemLog.json'
 import readyPalettes from './readyPalettes.json'
 import saveTargets from './saveTargets.json'
 import seo from './seo.json'
+import ships from './ships.json'
 import siteSettings from './siteSettings.json'
 import socialLinks from './socialLinks.json'
 import spacing from './spacing.json'
@@ -115,6 +116,7 @@ export const MESSAGES = {
   popups,
   saveTargets,
   seo,
+  ships,
   siteSettings,
   socialLinks,
   spacing,

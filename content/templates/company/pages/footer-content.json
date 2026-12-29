@@ -1,0 +1,162 @@
+{
+  "type": "footer-1",
+  "id": "app-footer",
+  "class": "py-12 px-8",
+  "visible": true,
+  "children": [
+    {
+      "type": "section",
+      "children": [
+        {
+          "type": "title",
+          "class": "text-white accent-font",
+          "content": {
+            "uk": "{{name}}",
+            "en": "{{name}}",
+            "de": "{{name}}"
+          }
+        },
+        {
+          "type": "text",
+          "class": "default-text text-thin text-white mt-2",
+          "content": {
+            "uk": "{{about}}",
+            "en": "{{about}}",
+            "de": "{{about}}"
+          }
+        },
+        {
+          "type": "button",
+          "content": {
+            "uk": "Написати нам",
+            "en": "Write to us",
+            "de": "Schreiben Sie uns"
+          },
+          "class": "mt-8 mb-6 primary-button",
+          "icon": "mdi-send-variant-outline",
+          "action": "popup",
+          "popup": "popup-feedback"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "width": 270,
+      "children": [
+        {
+          "type": "page-links",
+          "width": 270,
+          "children": [
+            {
+              "type": "route",
+              "class": "default-text text-medium mb-4",
+              "content": {
+                "uk": "Про нас",
+                "en": "About us",
+                "de": "Über uns"
+              },
+              "route": "dynamic-page",
+              "params": {
+                "pageId": "about-us"
+              }
+            },
+            {
+              "type": "route",
+              "class": "default-text text-medium mb-4",
+              "content": {
+                "uk": "Послуги",
+                "en": "Services",
+                "de": "Leistungen"
+              },
+              "route": "dynamic-page",
+              "params": {
+                "pageId": "services"
+              }
+            },
+            {
+              "type": "route",
+              "class": "default-text text-medium mb-4",
+              "content": {
+                "uk": "Контакти",
+                "en": "Contacts",
+                "de": "Kontakt"
+              },
+              "route": "dynamic-page",
+              "params": {
+                "pageId": "contacts-page"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "class": "d-flex flex-column gr-5 align-start",
+      "width": 350,
+      "children": [
+        {
+          "type": "section",
+          "id": "footer-top-group",
+          "children": [
+            {
+              "type": "text",
+              "class": "default-text text-medium mb-4 text-white",
+              "content": {
+                "uk": "Контакти",
+                "en": "Contact details",
+                "de": "Kontakt"
+              },
+              "id": "footer-contacts-heading"
+            },
+            {
+              "type": "component",
+              "content": "FooterIcons"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "id": "footer-contacts-list",
+          "children": [
+            {
+              "type": "text-with-icon",
+              "content": {
+                "uk": "",
+                "en": "",
+                "de": ""
+              },
+              "class": "default-text text-medium mb-4",
+              "icon": "mdi-phone-outline",
+              "size": 22,
+              "color": "transparent",
+              "contact": "contact-1",
+              "text": "default-text text-medium text-light-green"
+            },
+            {
+              "type": "text-with-icon",
+              "content": {
+                "uk": "",
+                "en": "",
+                "de": ""
+              },
+              "class": "default-text text-medium mb-4",
+              "icon": "mdi-email-fast-outline",
+              "size": 22,
+              "color": "transparent",
+              "contact": "contact-2",
+              "text": "default-text text-medium text-light-green"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "background": "primary",
+  "ver": 2,
+  "tiles": [
+    "black",
+    "primary",
+    "dark-grey"
+  ]
+}

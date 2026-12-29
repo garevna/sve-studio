@@ -91,3 +91,18 @@ export async function regenerateManifest (contentDir) {
   await writeFile(path.join(contentDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')
   return manifest
 }
+
+// The Стапель's templates (content/templates/<type>/): each is a starting
+// content of its own - pages/, settings/, public/, maybe images/ - with a
+// manifest.json of its own. A ship launched from one reads its documents
+// from there and the theme's stylesheets and pictures from content/
+// (service-worker/ships.ts).
+export async function regenerateTemplateManifests (contentDir) {
+  const root = path.join(contentDir, 'templates')
+  const entries = await readdir(root, { withFileTypes: true }).catch(() => [])
+  const result = {}
+  for (const entry of entries.filter(item => item.isDirectory()).toSorted((a, b) => a.name.localeCompare(b.name))) {
+    result[entry.name] = await regenerateManifest(path.join(root, entry.name))
+  }
+  return result
+}

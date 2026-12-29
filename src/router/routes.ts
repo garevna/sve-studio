@@ -1,12 +1,35 @@
 // The editor's routes - wired into Nuxt by app/router.options.ts.
 import type { RouteRecordRaw } from 'vue-router'
 import { BUSINESS_ROUTES } from '@/businesses'
+import { ABOARD_KEY } from '@/services/ships'
+
+// A tab's first "/" opens the Верф's door - the owner's site, her ship and
+// the client ships (ShipsView.vue); boarding one sets ABOARD_KEY, and "/"
+// is the ship's own home from then on, until the tab is closed.
+function aboard (): boolean {
+  try {
+    return sessionStorage.getItem(ABOARD_KEY) === '1'
+  } catch {
+    return true
+  }
+}
 
 export const editorRoutes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'home',
     component: () => import('@/views/HomeView.vue'),
+    beforeEnter: () => (aboard() ? true : { path: '/ships' }),
+  },
+  {
+    path: '/ships',
+    name: 'ships',
+    component: () => import('@/views/ShipsView.vue'),
+  },
+  {
+    path: '/slipway',
+    name: 'slipway',
+    component: () => import('@/views/SlipwayView.vue'),
   },
   {
     path: '/editor/:pageId?',

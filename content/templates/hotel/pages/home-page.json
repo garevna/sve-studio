@@ -1,0 +1,164 @@
+{
+  "id": "home-page",
+  "title": {
+    "uk": "Головна",
+    "en": "Home",
+    "de": "Startseite"
+  },
+  "breadcrumbs": false,
+  "backButton": false,
+  "hero": true,
+  "blocks": [
+    {
+      "type": "component",
+      "content": "DockForm",
+      "props": {
+        "title": {
+          "uk": "Знайдіть свій готель",
+          "en": "Find your hotel",
+          "de": "Finden Sie Ihr Hotel"
+        },
+        "subtitle": {
+          "uk": "Оберіть місто й дати — вільні ночі й ціни видно одразу в календарі",
+          "en": "Pick a city and dates — free nights and prices show right in the calendar",
+          "de": "Stadt und Daten wählen — freie Nächte und Preise sehen Sie direkt im Kalender"
+        },
+        "form": "booking"
+      }
+    },
+    {
+      "type": "title",
+      "class": "text-center",
+      "content": {
+        "uk": "Чому обирають нас",
+        "en": "Why guests choose us",
+        "de": "Warum Gäste uns wählen"
+      }
+    },
+    {
+      "type": "cards",
+      "ver": 1,
+      "children": [
+        {
+          "type": "card",
+          "icon": "mdi-bed-king-outline",
+          "title": {
+            "uk": "Номери",
+            "en": "Rooms",
+            "de": "Zimmer"
+          },
+          "content": {
+            "uk": "Які номери є і що в кожному.",
+            "en": "What rooms there are and what is in each.",
+            "de": "Welche Zimmer es gibt und was jedes bietet."
+          }
+        },
+        {
+          "type": "card",
+          "icon": "mdi-silverware-fork-knife",
+          "title": {
+            "uk": "Сніданки",
+            "en": "Breakfast",
+            "de": "Frühstück"
+          },
+          "content": {
+            "uk": "Що входить у вартість.",
+            "en": "What the price includes.",
+            "de": "Was im Preis enthalten ist."
+          }
+        },
+        {
+          "type": "card",
+          "icon": "mdi-map-marker-radius-outline",
+          "title": {
+            "uk": "Розташування",
+            "en": "Location",
+            "de": "Lage"
+          },
+          "content": {
+            "uk": "Що поруч і як дістатися.",
+            "en": "What is nearby and how to get there.",
+            "de": "Was in der Nähe ist und wie man hinkommt."
+          }
+        }
+      ]
+    },
+    {
+      "type": "component",
+      "id": "faq-section",
+      "content": "FAQ",
+      "props": {
+        "title": {
+          "uk": "Часті запитання",
+          "en": "Frequently asked questions",
+          "de": "Häufige Fragen"
+        },
+        "subtitle": {
+          "uk": "Те, про що питають найчастіше, — з відповідями.",
+          "en": "What people ask most often - answered.",
+          "de": "Was am häufigsten gefragt wird - mit Antworten."
+        },
+        "questionClass": "h4 text-medium text-black text-left",
+        "answerClass": "h6 text-thin text-black text-left",
+        "expandIcon": "",
+        "collapseIcon": "",
+        "questions": [
+          {
+            "question": {
+              "uk": "Скільки це коштує?",
+              "en": "How much does it cost?",
+              "de": "Was kostet das?"
+            },
+            "answer": {
+              "uk": "Напишіть тут чесну відповідь: ціну або від чого вона залежить.",
+              "en": "Write an honest answer here: the price, or what it depends on.",
+              "de": "Schreiben Sie hier eine ehrliche Antwort: den Preis oder wovon er abhängt."
+            }
+          },
+          {
+            "question": {
+              "uk": "Як швидко ви працюєте?",
+              "en": "How fast do you work?",
+              "de": "Wie schnell arbeiten Sie?"
+            },
+            "answer": {
+              "uk": "Терміни, на які клієнт може розраховувати.",
+              "en": "The timing a client can count on.",
+              "de": "Die Fristen, mit denen ein Kunde rechnen kann."
+            }
+          },
+          {
+            "question": {
+              "uk": "Як з вами зв'язатися?",
+              "en": "How can I reach you?",
+              "de": "Wie erreiche ich Sie?"
+            },
+            "answer": {
+              "uk": "Телефон і пошта — у футері кожної сторінки, або залиште заявку у формі нижче.",
+              "en": "The phone and e-mail are in the footer of every page - or leave a request in the form below.",
+              "de": "Telefon und E-Mail stehen im Footer jeder Seite - oder hinterlassen Sie unten eine Anfrage."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "component",
+      "id": "contact-form",
+      "content": "FeedbackForm",
+      "props": {
+        "type": "message",
+        "title": {
+          "uk": "Залиште заявку",
+          "en": "Leave a request",
+          "de": "Anfrage senden"
+        },
+        "text": {
+          "uk": "Напишіть, що вам потрібно, — ми відповімо якнайшвидше.",
+          "en": "Tell us what you need - we will answer as soon as we can.",
+          "de": "Schreiben Sie, was Sie brauchen - wir antworten so schnell wie möglich."
+        }
+      }
+    }
+  ]
+}

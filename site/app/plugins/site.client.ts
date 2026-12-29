@@ -5,6 +5,7 @@ import { createVuetify } from 'vuetify'
 import { dockGet, startBridge } from '../../src/db/bridge'
 import { dbRequest } from '../../src/db/client'
 import { getPalette } from '../../src/services/site-data'
+import { followShipChanges } from '../../src/utils/active-ship'
 import { probeContentApi } from '../../src/utils/content-api-state'
 import { installImageFallback } from '../../src/utils/image-fallback'
 import { PUBLISHED } from '../../src/utils/published'
@@ -67,6 +68,11 @@ export default defineNuxtPlugin({
   name: 'site',
   async setup (nuxtApp) {
     startContentApi()
+    // The Верф switched ship in another tab: this preview shows another
+    // ship's site now (its own browser database, utils/active-ship.ts).
+    if (!PUBLISHED && !DOCK_ORIGIN) {
+      followShipChanges(() => location.reload())
+    }
     // The dock's site in a ship's hidden frame: the ship's content API.
     if (isBridgePage()) {
       startBridge(dbRequest)

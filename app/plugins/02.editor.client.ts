@@ -7,11 +7,13 @@ import { watch } from 'vue'
 import { createEditorVuetify, installEditor, prepareEditor } from '@/bootstrap/editor-app'
 import EditorLocaleMenu from '@/components/special/EditorLocaleMenu.vue'
 import OwnerSiteLink from '@/components/special/OwnerSiteLink.vue'
+import ShipChip from '@/components/special/ShipChip.vue'
 import SiteStyleMenu from '@/components/special/SiteStyleMenu.vue'
 import { useCardTemplates } from '@/composables/useCardTemplates'
 import { useLocalOnlyMode } from '@/configs/api-mode'
 import { i18n, t } from '@/i18n'
 import { useUiFeedbackStore } from '@/stores/ui-feedback'
+import { SHIP_FOLLOWED } from '@/utils/active-ship'
 import { getActiveTheme } from '@/utils/active-theme'
 import { syncContentImages } from '@/utils/dev-content-images'
 import { followEditedPalette } from '@/utils/edited-palette'
@@ -20,6 +22,22 @@ import { startNightSvgs } from '@/utils/night-svgs'
 import { reportUncaught, setReportNotice } from '@/utils/report'
 import { EDITOR_THEME_NAME } from '@/utils/vuetify-theme-names'
 import { startWaveEdges } from '@/utils/wave-edge'
+
+function greetShip (pinia: ReturnType<typeof createPinia>) {
+  try {
+    const launched = sessionStorage.getItem('pw-launched')
+    if (launched) {
+      sessionStorage.removeItem('pw-launched')
+      useUiFeedbackStore(pinia).notify('success', t('ships.launched', { name: launched }))
+    }
+    if (sessionStorage.getItem(SHIP_FOLLOWED)) {
+      sessionStorage.removeItem(SHIP_FOLLOWED)
+      useUiFeedbackStore(pinia).notifyWarning(t('ships.followed'))
+    }
+  } catch {
+    // storage blocked: nothing to say
+  }
+}
 
 export default defineNuxtPlugin({
   name: 'editor',
@@ -52,6 +70,8 @@ export default defineNuxtPlugin({
     void useCardTemplates(pinia).load()
     // The editor's own look (packages/editor-ui): its CSS variables, and the
     // same colours for the editor's Vuetify theme - now and on every switch.
+    // The ship this tab works on - first, so it is never in doubt.
+    addTopBarItem(ShipChip)
     // The interface language, on every top bar next to the colour scheme.
     addTopBarItem(EditorLocaleMenu)
     // The site's style - the whole site's, so on every screen.
@@ -76,5 +96,7 @@ export default defineNuxtPlugin({
     if (!nuxtApp.$contentApiReady) {
       useUiFeedbackStore(pinia).notifyWarning(t('popups.localOnly'), t('popups.localOnlyDetail'))
     }
+    // Just launched on the Стапель, or followed another tab onto its ship.
+    greetShip(pinia)
   },
 })

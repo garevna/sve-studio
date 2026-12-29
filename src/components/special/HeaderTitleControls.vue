@@ -126,7 +126,7 @@
 .header-title-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #3A4A58;
+  color: var(--sve-text-muted);
   margin-bottom: 8px;
 }
 .header-title-corners {

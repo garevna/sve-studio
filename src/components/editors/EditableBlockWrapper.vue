@@ -107,7 +107,7 @@
    !important` no amount of specificity can outrank. */
 .editable-block-toolbar {
   margin-bottom: 12px;
-  background: #EEF2F6;
+  background: var(--sve-surface-muted);
   border: solid 1px #ddd;
   border-radius: 8px;
 }

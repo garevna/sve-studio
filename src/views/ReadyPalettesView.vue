@@ -147,7 +147,7 @@
   max-width: 900px;
   margin: 0 0 20px;
   font-size: 0.9rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .ready-list {
   display: grid;
@@ -184,7 +184,7 @@
 .ready-card-title p {
   margin: 2px 0 0;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .ready-chosen {
   display: inline-flex;
@@ -208,7 +208,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 
 /* the little page - every colour from the card's own variables */

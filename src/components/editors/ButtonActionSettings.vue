@@ -174,7 +174,7 @@
 <style scoped>
 .button-action-label {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .button-action-toggle {
   flex-wrap: wrap;

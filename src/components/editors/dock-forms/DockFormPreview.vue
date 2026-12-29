@@ -36,7 +36,7 @@
 .dock-preview-hint {
   margin: 2px 0 12px;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-preview-stage {
   padding: 28px 16px;

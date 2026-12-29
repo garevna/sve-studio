@@ -443,7 +443,7 @@
 <style scoped>
 .card-styles-hint {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   margin-bottom: 24px;
   max-width: 900px;
 }
@@ -513,7 +513,7 @@
 }
 .card-styles-chip {
   font-size: 0.75rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .card-styles-row-body {
   display: grid;
@@ -537,7 +537,7 @@
   flex-basis: 100%;
   margin: 0;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .card-styles-field {
   display: flex;

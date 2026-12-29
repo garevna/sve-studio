@@ -598,7 +598,7 @@
 }
 .tabs-context-hint {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   margin-bottom: 24px;
   max-width: 900px;
 }
@@ -610,7 +610,7 @@
 }
 .tabs-context-control-label {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .button-palette-list {
   display: flex;
@@ -707,14 +707,14 @@
   align-items: center;
   gap: 4px;
   font-size: 0.75rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   cursor: pointer;
   white-space: nowrap;
 }
 .button-palette-class-name {
   font-family: monospace;
   font-size: 0.9rem;
-  color: #3A4A58;
+  color: var(--sve-text-muted);
 }
 .button-palette-row-body {
   padding: 16px;

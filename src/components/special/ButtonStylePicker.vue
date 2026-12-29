@@ -348,7 +348,7 @@
   min-width: 56px;
   white-space: nowrap;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .button-style-picker-row {
   display: grid;
@@ -368,7 +368,7 @@
 }
 .button-style-picker-label {
   font-size: 0.85rem;
-  color: #3A4A58;
+  color: var(--sve-text-muted);
 }
 .button-style-picker-swatch {
   width: 32px;
@@ -394,7 +394,7 @@
   padding-top: 8px;
   border-top: solid 1px rgba(0, 0, 0, 0.08);
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .button-style-picker-raw--hidden {
   display: none;

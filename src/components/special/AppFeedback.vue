@@ -138,7 +138,7 @@
   padding: 0 2px;
   font-size: 15px;
   line-height: 1;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   cursor: pointer;
 }
 .app-feedback-close:hover {

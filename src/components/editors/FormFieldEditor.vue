@@ -276,7 +276,7 @@
 }
 .form-field-editor-label {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .form-field-editor-inputs {
   display: flex;

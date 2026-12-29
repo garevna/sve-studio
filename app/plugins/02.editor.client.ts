@@ -84,7 +84,22 @@ export default defineNuxtPlugin({
     watch(i18n.global.locale, kitTexts)
     // In the demo an error is shown as well as written down.
     setReportNotice((message, detail) => useUiFeedbackStore(pinia).notify('error', message, detail))
-    startLook(look => Object.assign(vuetify.theme.themes.value[EDITOR_THEME_NAME]!.colors, vuetifyColors(look)))
+    // The look's colours for Vuetify's parts too - dark ones for a dark look
+    // (Клієнт), with lines light enough to be seen on the night.
+    startLook(look => {
+      const theme = vuetify.theme.themes.value[EDITOR_THEME_NAME]!
+      Object.assign(theme.colors, vuetifyColors(look))
+      theme.dark = !!look.dark
+      Object.assign(theme.variables, {
+        'border-color': look.dark ? '#E8ECFF' : '#000000',
+        'border-opacity': look.dark ? 0.18 : 0.12,
+        'high-emphasis-opacity': look.dark ? 1 : 0.87,
+        'medium-emphasis-opacity': look.dark ? 0.78 : 0.6,
+        'disabled-opacity': look.dark ? 0.45 : 0.38,
+        'hover-opacity': look.dark ? 0.08 : 0.04,
+        'overlay-multiplier': look.dark ? 2 : 1,
+      })
+    })
     // Dev: catch up on uploaded pictures that content/ links to but lacks.
     // Only against the in-browser API: a real server has its own storage and
     // nothing of this editor's to catch up with.

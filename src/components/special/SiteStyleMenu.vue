@@ -136,6 +136,6 @@
 .site-style-menu-hint {
   margin: 4px 0 0;
   font-size: 0.75rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 </style>

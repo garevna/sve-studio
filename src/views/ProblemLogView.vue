@@ -129,7 +129,7 @@
 <style scoped>
 .log-hint {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   margin-bottom: 16px;
   max-width: 900px;
 }
@@ -147,7 +147,7 @@
   gap: 4px;
 }
 .log-empty {
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .log-list {
   display: flex;
@@ -167,7 +167,7 @@
 }
 .log-row-icon {
   font-size: 20px;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .log-row--error .log-row-icon {
   color: rgb(var(--v-theme-error));
@@ -182,7 +182,7 @@
   margin-top: 2px;
   padding-left: 28px;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   overflow-wrap: anywhere;
 }
 .log-row-detail {

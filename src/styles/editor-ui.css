@@ -34,10 +34,10 @@
 .editor-panel {
   /* The editor page's own former background - now that the page is white
      (see main.ts), this is what makes a panel legible as a panel. */
-  background: #EEF2F6;
-  border: solid 1px #ddd;
+  background: var(--sve-surface-muted, #EEF2F6);
+  border: solid 1px var(--sve-border, #ddd);
   border-radius: 8px;
-  color: #3A4A58 !important;
+  color: var(--sve-text, #3A4A58) !important;
 }
 
 /*
@@ -323,8 +323,8 @@
 .v-speed-dial__content {
   align-items: center;
   gap: 8px;
-  background: #fff;
-  border: solid 1px #ddd;
+  background: var(--sve-surface, #fff);
+  border: solid 1px var(--sve-border, #ddd);
   box-shadow: 0 12px 16px #0004;
 }
 
@@ -439,4 +439,34 @@
 
 .v-theme--editorTheme .v-card-actions {
   padding: 24px;
+}
+
+/*
+ * «Клієнт» (the client's look, packages/editor-ui/src/looks.json): the
+ * Верф's night behind every page, as on its door and the Стапель - a glow
+ * rising from below the middle over the dark, never a flat colour.
+ */
+html[data-sve-look="client"] .v-application.v-theme--editorTheme {
+  background:
+    radial-gradient(120% 80% at 50% 110%, #22D3EE14 0%, transparent 55%),
+    radial-gradient(120% 90% at 50% 35%, #0B1024 0%, #070A18 70%) fixed;
+}
+
+/*
+ * The Верф's own headings take the look's text colour. Bare <h2>s on the
+ * settings pages used to inherit the edited site's typography (its dark
+ * «black») - invisible on «Клієнт»'s night.
+ */
+.v-theme--editorTheme :is(.editor-section-title, .editor-page-title) {
+  color: var(--sve-text);
+}
+
+/*
+ * Every heading of the Верф's own takes the look's text colour over the
+ * edited site's typography (its `h2, h3 { color: var(--black) }`) - but not
+ * the headings of the site's own content shown in the Верф (appTheme).
+ * One class of specificity: a page's own heading colour still wins.
+ */
+.v-theme--editorTheme :where(h1, h2, h3, h4, h5, h6):not(:where(.v-theme--appTheme, .v-theme--appTheme *)) {
+  color: var(--sve-text);
 }

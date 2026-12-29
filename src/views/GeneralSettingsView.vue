@@ -688,7 +688,7 @@
   }
   .editor-section-hint {
     font-size: 0.85rem;
-    color: #7A8699;
+    color: var(--sve-text-subtle);
     margin-bottom: 12px;
   }
   .settings-logo {
@@ -698,7 +698,7 @@
   .settings-image-label {
     margin: 0 0 6px;
     font-size: 0.85rem;
-    color: #3a4a58;
+    color: var(--sve-text-muted);
   }
   .banner-slides-title {
     margin: 24px 0 4px;

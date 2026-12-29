@@ -48,7 +48,7 @@
   const here = activeShip().id
 
   function iconOf (ship: ShipEntry) {
-    return ship.own ? 'mdi-sail-boat' : (shipTemplate(ship.template)?.icon ?? 'mdi-ferry')
+    return ship.own ? 'mdi-ship-wheel' : (shipTemplate(ship.template)?.icon ?? 'mdi-ferry')
   }
   function typeName (ship: ShipEntry) {
     return ship.own ? t('ships.own.kind') : t(`ships.types.${ship.template}.name`)

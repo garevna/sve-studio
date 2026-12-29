@@ -313,7 +313,7 @@
 .dock-field-note {
   margin: 0;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-option {
   display: flex;

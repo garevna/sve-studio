@@ -220,7 +220,7 @@
 <style scoped>
 .popups-hint {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   margin-bottom: 16px;
   max-width: 900px;
 }
@@ -250,7 +250,7 @@
   border-top: solid 1px rgba(0, 0, 0, 0.06);
 }
 .popups-icon {
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .popups-names {
   display: flex;
@@ -265,11 +265,11 @@
 .popups-built-in {
   padding: 0 8px;
   font-size: 0.75rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   white-space: nowrap;
 }
 .popups-meta {
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 </style>

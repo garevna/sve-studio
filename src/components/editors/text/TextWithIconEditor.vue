@@ -173,7 +173,7 @@
 .text-with-icon-link-label {
   margin: 0 0 8px;
   font-size: 0.85rem;
-  color: #3a4a58;
+  color: var(--sve-text-muted);
 }
 .text-with-icon-networks {
   display: flex;
@@ -183,7 +183,7 @@
 .text-with-icon-link-note {
   margin: 6px 0 0;
   font-size: 12px;
-  color: #7a8699;
+  color: var(--sve-text-subtle);
   overflow-wrap: anywhere;
 }
 .text-with-icon {

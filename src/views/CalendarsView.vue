@@ -383,7 +383,7 @@
 <style scoped>
 .calendars-hint {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   margin-bottom: 16px;
   max-width: 900px;
 }
@@ -404,7 +404,7 @@
   cursor: pointer;
 }
 .calendars-icon {
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .calendars-names {
   display: flex;
@@ -418,7 +418,7 @@
 }
 .calendars-meta {
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .calendars-actions {
   display: flex;
@@ -444,12 +444,12 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .calendars-hint-small {
   margin: 0;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .calendars-schemes {
   display: flex;
@@ -499,7 +499,7 @@
 .calendars-label {
   margin: 0;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .calendars-variants {
   display: flex;

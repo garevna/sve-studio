@@ -59,6 +59,6 @@
   margin: 8px 0 0;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #3A4A58;
+  color: var(--sve-text-muted);
 }
 </style>

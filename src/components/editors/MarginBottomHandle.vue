@@ -94,7 +94,7 @@
 }
 .margin-bottom-handle-value {
   font-size: 10px;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   user-select: none;
 }
 </style>

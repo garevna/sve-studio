@@ -110,7 +110,7 @@
 }
 .contacts-settings-icon {
   margin-top: 8px;
-  color: #7a8699;
+  color: var(--sve-text-subtle);
 }
 .contacts-settings-fields {
   display: grid;

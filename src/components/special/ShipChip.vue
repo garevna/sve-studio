@@ -12,7 +12,7 @@
   const template = computed(() => shipTemplate(ship.template))
   const name = computed(() => ship.name || 'Pagewright')
   const kind = computed(() => (onOwnShip() ? t('ships.own.kind') : t(`ships.types.${ship.template}.name`)))
-  const icon = computed(() => (onOwnShip() ? 'mdi-sail-boat' : (template.value?.icon ?? 'mdi-ferry')))
+  const icon = computed(() => (onOwnShip() ? 'mdi-ship-wheel' : (template.value?.icon ?? 'mdi-ferry')))
 </script>
 
 <template>

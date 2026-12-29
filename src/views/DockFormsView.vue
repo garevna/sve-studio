@@ -180,7 +180,7 @@
   max-width: 900px;
   margin-bottom: 16px;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .forms-list {
   display: flex;
@@ -199,7 +199,7 @@
   cursor: pointer;
 }
 .forms-icon {
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .forms-names {
   display: flex;
@@ -213,7 +213,7 @@
 }
 .forms-meta {
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .forms-actions {
   display: flex;
@@ -233,6 +233,6 @@
   max-width: 720px;
   text-align: center;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 </style>

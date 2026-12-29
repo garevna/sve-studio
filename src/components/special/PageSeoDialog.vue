@@ -143,7 +143,7 @@
 <style scoped>
 .seo-field-label {
   font-size: 0.9rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 /* 1200×630 is the shape social networks show. */
 .seo-og-image {

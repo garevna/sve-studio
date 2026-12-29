@@ -230,7 +230,7 @@
 }
 .icon-button-editor-label {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .icon-button-editor-needed {
   font-size: 0.85rem;

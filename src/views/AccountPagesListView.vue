@@ -134,7 +134,7 @@
 .wizard-page-route {
   font-family: monospace;
   font-size: 13px;
-  color: #7a8699;
+  color: var(--sve-text-subtle);
 }
 .wizard-variant-block {
   border: solid 1px #ddd;

@@ -83,7 +83,7 @@
   padding: 0 5px;
   border-radius: 6px;
   /* The editor's own colour, never the page's (a dark section's white). */
-  color: var(--toolbar-icon-color, #3A4A58);
+  color: var(--toolbar-icon-color, var(--sve-text-muted));
   cursor: pointer;
   user-select: none;
   transition: background-color 0.15s;

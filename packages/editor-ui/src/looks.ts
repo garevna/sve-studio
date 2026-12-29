@@ -55,6 +55,9 @@ export type Look = {
   colors: LookColors
   radius: { sm: number, md: number, lg: number }
   shadow: { sm: string, md: string, lg: string }
+  // a dark look (Клієнт's «Неон»): Vuetify's parts of the editor switch to
+  // their dark variant with it
+  dark?: boolean
   // height of a regular control (buttons, fields) - the look's density
   control: number
   topbarHeight: number
@@ -79,8 +82,12 @@ export const LOOKS: Look[] = (data as unknown as LooksFile).looks
 
 export const DEFAULT_LOOK: string = (data as unknown as LooksFile).default
 
+// Looks that are gone, and the one that took their place.
+const RENAMED: Record<string, string> = { pastel: 'client' }
+
 export function findLook (id: string | null | undefined): Look {
-  return LOOKS.find(look => look.id === id) ?? LOOKS.find(look => look.id === DEFAULT_LOOK) ?? LOOKS[0]!
+  const wanted = (id && RENAMED[id]) || id
+  return LOOKS.find(look => look.id === wanted) ?? LOOKS.find(look => look.id === DEFAULT_LOOK) ?? LOOKS[0]!
 }
 
 // The look's values as CSS variables.

@@ -380,7 +380,7 @@
 <style scoped>
 .button-set-hint {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   margin-bottom: 16px;
   max-width: 900px;
 }
@@ -424,7 +424,7 @@
 }
 .button-set-kind {
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .button-set-actions {
   display: flex;

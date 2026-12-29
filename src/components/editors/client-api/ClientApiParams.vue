@@ -179,7 +179,7 @@
 .dock-params-empty {
   margin: 0;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 /* name, source, value, pick, format, × - wrapping under itself when narrow */
 .dock-param {

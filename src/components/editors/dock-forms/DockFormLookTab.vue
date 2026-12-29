@@ -223,7 +223,7 @@
   display: block;
   margin-bottom: 4px;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-look-langs .dock-look-caption {
   margin: 0;
@@ -231,7 +231,7 @@
 .dock-look-hint {
   margin: 4px 0 0;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-look-title {
   margin: 8px 0 0;

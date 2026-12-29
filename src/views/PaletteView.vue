@@ -473,7 +473,7 @@
   }
   .palette-hint {
     font-size: 0.85rem;
-    color: #7A8699;
+    color: var(--sve-text-subtle);
     margin-bottom: 12px;
     max-width: 900px;
   }

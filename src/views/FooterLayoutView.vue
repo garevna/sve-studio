@@ -276,11 +276,11 @@
   margin-top: 8px;
   text-align: center;
   font-size: 13px;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .footer-layout-label {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   margin-bottom: 8px;
 }
 </style>

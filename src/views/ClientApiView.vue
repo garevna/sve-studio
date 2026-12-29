@@ -208,7 +208,7 @@
   max-width: 900px;
   margin-bottom: 16px;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-base {
   max-width: 640px;
@@ -231,7 +231,7 @@
   cursor: pointer;
 }
 .dock-row-icon {
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-row-names {
   display: flex;
@@ -245,7 +245,7 @@
 }
 .dock-row-meta {
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   overflow-wrap: anywhere;
 }
 .dock-row-actions {

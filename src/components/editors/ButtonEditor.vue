@@ -222,6 +222,6 @@
 }
 .button-editor-field-label {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 </style>

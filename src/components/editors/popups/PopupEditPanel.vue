@@ -485,7 +485,7 @@
 }
 .popup-edit-label {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .popup-edit-placements {
   display: flex;
@@ -499,7 +499,7 @@
 .popup-edit-note {
   margin: 0;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .popup-edit-toggle {
   flex-wrap: wrap;

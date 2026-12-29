@@ -607,24 +607,32 @@ html:not(.site-style-neon) :is(.app-footer, .footer-editor-root) .v-btn {
 /* The palette's fills written as a text's colour: on a «Неон» site they
    are the night's dark tones (configs/neon-palette.ts) - a coloured
    section's indigo, what were light fills - and would vanish on it. The
-   light that stands for each instead. */
-.site-style-neon .text-secondary:not([class*="bg-"]) {
+   light that stands for each instead.
+   The site's texts only: in the Верф these classes are also its own
+   chrome's (a button color="secondary"), which keeps its look's colours -
+   there they count only inside the edited page (.v-theme--appTheme). */
+.site-style-neon .text-secondary:not([class*="bg-"]):not(.v-theme--editorTheme, .v-theme--editorTheme *),
+.site-style-neon .v-theme--appTheme .text-secondary:not([class*="bg-"], .v-theme--editorTheme) {
   color: var(--primary) !important;
 }
 
-.site-style-neon .text-accent:not([class*="bg-"]) {
+.site-style-neon .text-accent:not([class*="bg-"]):not(.v-theme--editorTheme, .v-theme--editorTheme *),
+.site-style-neon .v-theme--appTheme .text-accent:not([class*="bg-"], .v-theme--editorTheme) {
   color: var(--neon-glow, var(--warning)) !important;
 }
 
-.site-style-neon :is(.text-bright-grey, .text-soft-grey, .text-light-grey-1, .text-light-grey-2):not([class*="bg-"]) {
+.site-style-neon :is(.text-bright-grey, .text-soft-grey, .text-light-grey-1, .text-light-grey-2):not([class*="bg-"]):not(.v-theme--editorTheme, .v-theme--editorTheme *),
+.site-style-neon .v-theme--appTheme :is(.text-bright-grey, .text-soft-grey, .text-light-grey-1, .text-light-grey-2):not([class*="bg-"], .v-theme--editorTheme) {
   color: var(--dark-grey) !important;
 }
 
-.site-style-neon :is(.text-available-date-fone-color, .text-selected-dates-fone-color):not([class*="bg-"]) {
+.site-style-neon :is(.text-available-date-fone-color, .text-selected-dates-fone-color):not([class*="bg-"]):not(.v-theme--editorTheme, .v-theme--editorTheme *),
+.site-style-neon .v-theme--appTheme :is(.text-available-date-fone-color, .text-selected-dates-fone-color):not([class*="bg-"], .v-theme--editorTheme) {
   color: var(--special) !important;
 }
 
-.site-style-neon .text-light-warning:not([class*="bg-"]) {
+.site-style-neon .text-light-warning:not([class*="bg-"]):not(.v-theme--editorTheme, .v-theme--editorTheme *),
+.site-style-neon .v-theme--appTheme .text-light-warning:not([class*="bg-"], .v-theme--editorTheme) {
   color: var(--yellow) !important;
 }
 

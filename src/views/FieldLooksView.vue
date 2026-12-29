@@ -320,7 +320,7 @@
   max-width: 900px;
   margin-bottom: 16px;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .looks-list {
   display: flex;
@@ -339,7 +339,7 @@
   cursor: pointer;
 }
 .looks-icon {
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .looks-names {
   display: flex;
@@ -353,7 +353,7 @@
 }
 .looks-meta {
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .looks-actions {
   display: flex;
@@ -393,12 +393,12 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .looks-hint-small {
   margin: 0;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .looks-chips {
   display: flex;
@@ -413,7 +413,7 @@
 }
 .looks-label {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .looks-colors {
   display: grid;

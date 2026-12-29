@@ -379,18 +379,18 @@
 .dock-panel-id {
   margin: 0;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-panel-caption {
   margin: 8px 0 0;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #3A4A58;
+  color: var(--sve-text-muted);
 }
 .dock-panel-hint {
   margin: 0;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-panel-grid {
   display: grid;
@@ -417,7 +417,7 @@
 }
 .dock-panel-step {
   font-size: 0.75rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-panel-url,
 .dock-panel-line {
@@ -457,6 +457,6 @@
 .dock-panel-raw summary {
   cursor: pointer;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 </style>

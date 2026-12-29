@@ -314,12 +314,12 @@
   border: solid 2px transparent;
   border-radius: 12px;
   padding: 16px;
-  background: #f7f9fb;
+  background: var(--sve-surface-muted);
   cursor: pointer;
 }
 /* The chosen one is stated, not implied. */
 .hero-variant--selected {
-  border-color: #5C7A99;
+  border-color: var(--sve-primary);
 }
 .hero-variant-title {
   display: flex;
@@ -329,7 +329,7 @@
 }
 .hero-variant-hint {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   padding-inline-start: 28px;
 }
 
@@ -349,12 +349,12 @@
 .hero-setting-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #3A4A58;
+  color: var(--sve-text-muted);
   margin-bottom: 8px;
 }
 .hero-setting-hint {
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   margin: 6px 0 0;
   max-width: 320px;
 }
@@ -386,7 +386,7 @@
   display: flex;
   justify-content: center;
   border-radius: 12px;
-  background: #f7f9fb;
+  background: var(--sve-surface-muted);
   margin-bottom: 24px;
   overflow: hidden;
 }

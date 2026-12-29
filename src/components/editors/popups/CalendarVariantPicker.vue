@@ -89,7 +89,7 @@
 .variant-picker-hint {
   margin: 0 0 16px;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .variant-picker-grid {
   display: grid;

@@ -180,7 +180,7 @@
 .palette-swatch-label {
   margin: 10px 0 6px;
   font-size: 12px;
-  color: #7a8699;
+  color: var(--sve-text-subtle);
 }
 .palette-swatch-grid--gradients {
   grid-template-columns: repeat(3, 1fr);

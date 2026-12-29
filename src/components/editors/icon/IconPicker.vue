@@ -170,7 +170,7 @@
 .icon-picker-hint {
   padding: 24px 8px;
   text-align: center;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   font-size: 0.9rem;
 }
 .icon-picker-grid {
@@ -195,7 +195,7 @@
   background: #F4F7FA;
 }
 .icon-picker-cell--active {
-  border-color: #5C7A99;
+  border-color: var(--sve-primary);
   background: #E3E9EF;
 }
 .icon-picker-social {
@@ -206,7 +206,7 @@
 }
 .icon-picker-social-name {
   font-size: 0.9rem;
-  color: #3a4a58;
+  color: var(--sve-text-muted);
 }
 .icon-picker-upload-preview-back {
   margin-top: 16px;

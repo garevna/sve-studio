@@ -257,7 +257,7 @@
 <style scoped>
 .popup-looks-hint {
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
   margin-bottom: 16px;
   max-width: 900px;
 }
@@ -278,7 +278,7 @@
   cursor: pointer;
 }
 .popup-looks-icon {
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .popup-looks-names {
   display: flex;
@@ -292,7 +292,7 @@
 }
 .popup-looks-meta {
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .popup-looks-actions {
   display: flex;
@@ -315,7 +315,7 @@
 .popup-looks-label {
   margin: 0;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .popup-looks-bases {
   display: flex;

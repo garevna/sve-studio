@@ -343,7 +343,7 @@
 .dock-step .dock-action-hint {
   margin: 8px 0 0;
   font-size: 0.85rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-step-value code {
   overflow-wrap: anywhere;
@@ -370,7 +370,7 @@
   padding-top: 8px;
 }
 .dock-step-name small {
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-step-input--wide {
   max-width: 560px;
@@ -378,7 +378,7 @@
 .dock-step .dock-step-note {
   margin: 4px 0 0;
   font-size: 0.8rem;
-  color: #7A8699;
+  color: var(--sve-text-subtle);
 }
 .dock-step .dock-step-note--warn {
   color: rgb(var(--v-theme-error));

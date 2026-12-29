@@ -650,7 +650,7 @@
   }
   .seo-field-label {
     font-size: 0.9rem;
-    color: #3A4A58;
+    color: var(--sve-text-muted);
   }
   .seo-og-image-preview {
     display: block;

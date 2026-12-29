@@ -15,6 +15,6 @@
     target="_blank"
     :title="t('home.ownerSite')"
   >
-    <i class="sve-icon mdi mdi-sail-boat" />
+    <i class="sve-icon mdi mdi-web" />
   </a>
 </template>

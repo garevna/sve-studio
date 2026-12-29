@@ -17,6 +17,7 @@
     "lint:fix": "eslint --fix",
     "generate-manifest": "node scripts/generate-manifest.mjs",
     "diagrams": "node scripts/render-diagrams.mjs",
+    "fonts:update": "node scripts/google-fonts.mjs",
     "mcp": "ruler apply",
     "mcp:revert": "ruler revert"
   },

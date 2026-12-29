@@ -1,28 +1,37 @@
 <script setup lang="ts">
   import type { ShopFilter, ShopSort } from '../catalog'
+  import type { MallLook } from '../scene'
   import type { ShopBadge, ShopDocument, ShopProduct } from '../types'
-  import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+  import { computed, onMounted, ref, watch } from 'vue'
   import { useBasket } from '../basket'
-  import { choiceImages, choicePrice, defaultChoice, facet, filterProducts, formatPrice, inStock, priceFrom, priceRange } from '../catalog'
+  import { choiceImages, defaultChoice, facet, filterProducts, formatPrice, inStock, priceFrom, priceRange } from '../catalog'
   import { departmentFromUrl, shopFocus } from '../focus'
   import { shopText } from '../types'
+  import { openShopProduct, useShopCatalogueHere, useShopStageHost } from '../view'
   import { shopWord } from '../words'
+  import ShopStage from './ShopStage.vue'
 
   // The catalogue: the shop's goods with everything a visitor narrows them
   // by - the department and its rubrics, the price, colour and size, only
   // what is in stock, new and on sale - sorted as asked, searched by word.
-  // A product opens in its own card: its pictures follow the colour picked,
-  // its price the size; it goes into the basket with what was chosen.
+  // A product opens its own page (ShopProductPage, on the shop's stage):
+  // its pictures follow the colour picked, its price the size.
   //
   // "До відділу →" on the scheme (focus.ts) or ?department= in the address
   // opens a department here.
 
-  const props = defineProps<{
+  const props = withDefaults(defineProps<{
     shop: ShopDocument
     locale: string
     // a picture's stored address -> the one to load (each app's getImageURL)
     resolveImage?: (src: string) => string
-  }>()
+    // the room's and the product page's look: «Неон» - holo
+    look?: MallLook
+    // the Verf: the stage starts under its top bar
+    stageTop?: string
+  }>(), { look: 'model', resolveImage: undefined, stageTop: undefined })
+  const stageHost = useShopStageHost()
+  useShopCatalogueHere()
 
   const department = defineModel<string | null>('department', { default: null })
   const word = (key: Parameters<typeof shopWord>[0]) => shopWord(key, props.locale)
@@ -111,22 +120,11 @@
   const colorsOf = (product: ShopProduct) => product.options?.find(option => option.key === 'color')?.values ?? []
   const badgeWord = (badge: ShopBadge) => word(badge === 'new' ? 'badgeNew' : (badge === 'sale' ? 'badgeSale' : 'badgeHit'))
 
-  // ---- the product's own card ----
+  // ---- the product's own page ----
   const basket = useBasket()
-  const open = ref<ShopProduct | null>(null)
-  const choice = ref<Record<string, string>>({})
-  const quantity = ref(1)
-  const shown = ref(0)
   function openProduct (product: ShopProduct) {
-    open.value = product
-    choice.value = { ...defaultChoice(product), ...(cardColor.value[product.id] ? { color: cardColor.value[product.id]! } : {}) }
-    quantity.value = 1
-    shown.value = 0
+    openShopProduct(product.id, null, cardColor.value[product.id])
   }
-  const openImages = computed(() => (open.value ? choiceImages(open.value, choice.value) : []))
-  watch(() => choice.value.color, () => {
-    shown.value = 0
-  })
   function addToBasket (product: ShopProduct, options = defaultChoice(product), count = 1) {
     basket.add({ product: product.id, options }, count)
   }
@@ -138,15 +136,6 @@
     }
     addToBasket(product, { ...defaultChoice(product), ...(cardColor.value[product.id] ? { color: cardColor.value[product.id]! } : {}) })
   }
-  function onKey (event: KeyboardEvent) {
-    if (event.key === 'Escape') {
-      open.value = null
-    }
-  }
-  watch(open, value => {
-    document.documentElement.classList.toggle('pw-shop-locked', !!value)
-  })
-
   // ---- asked for from the scheme or the address ----
   watch(() => shopFocus.value.at, () => {
     department.value = shopFocus.value.department
@@ -157,11 +146,6 @@
     if (asked && props.shop.departments.some(item => item.id === asked)) {
       department.value = asked
     }
-    document.addEventListener('keydown', onKey)
-  })
-  onBeforeUnmount(() => {
-    document.removeEventListener('keydown', onKey)
-    document.documentElement.classList.remove('pw-shop-locked')
   })
 
   const sorts: { value: ShopSort, key: Parameters<typeof shopWord>[0] }[] = [
@@ -346,81 +330,13 @@
 
     <div v-if="basket.count.value" class="pw-shop__basket" role="status">{{ word('basket') }}: {{ basket.count.value }}</div>
 
-    <Teleport to="body">
-      <div v-if="open" class="pw-product" @click.self="open = null">
-        <div :aria-label="text(open.name)" aria-modal="true" class="pw-product__frame" role="dialog">
-          <button :aria-label="word('close')" class="pw-product__close" type="button" @click="open = null">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path
-              d="M6 6l12 12M18 6L6 18"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-width="2"
-            /></svg>
-          </button>
-          <div class="pw-product__gallery">
-            <img v-if="openImages[shown]" :alt="text(open.name)" class="pw-product__image" :src="image(openImages[shown])">
-            <span v-else class="pw-shop__missing pw-product__image" />
-            <div v-if="openImages.length > 1" class="pw-product__thumbs">
-              <button
-                v-for="(src, index) in openImages"
-                :key="src"
-                :class="{ 'pw-product__thumb--on': index === shown }"
-                type="button"
-                @click="shown = index"
-              >
-                <img alt="" :src="image(src)">
-              </button>
-            </div>
-          </div>
-          <div class="pw-product__info">
-            <div v-if="open.badges?.length" class="pw-product-card__badges pw-product-card__badges--static">
-              <span v-for="badge in open.badges" :key="badge" :class="`pw-shop__badge pw-shop__badge--${badge}`">{{ badgeWord(badge) }}</span>
-            </div>
-            <h3 class="pw-product__name">{{ text(open.name) }}</h3>
-            <p class="pw-product__text">{{ text(open.description) }}</p>
-            <div v-for="option in open.options ?? []" :key="option.key" class="pw-catalog__group">
-              <div class="pw-catalog__label">{{ text(option.name) }}: {{ text(option.values.find(value => value.id === choice[option.key])?.name) }}</div>
-              <div v-if="option.key === 'color'" class="pw-catalog__swatches">
-                <button
-                  v-for="value in option.values"
-                  :key="value.id"
-                  :aria-label="text(value.name)"
-                  :class="['pw-catalog__swatch', { 'pw-catalog__swatch--on': choice[option.key] === value.id }]"
-                  :style="{ background: `var(--${value.swatch})` }"
-                  :title="text(value.name)"
-                  type="button"
-                  @click="choice = { ...choice, [option.key]: value.id }"
-                />
-              </div>
-              <div v-else class="pw-catalog__chips">
-                <button
-                  v-for="value in option.values"
-                  :key="value.id"
-                  :class="['pw-catalog__chip', { 'pw-catalog__chip--on': choice[option.key] === value.id }]"
-                  type="button"
-                  @click="choice = { ...choice, [option.key]: value.id }"
-                >{{ text(value.name) }}</button>
-              </div>
-            </div>
-            <p v-if="open.stock !== undefined && open.stock > 0 && open.stock <= 5" class="pw-product__few">{{ word('fewLeft') }}: {{ open.stock }}</p>
-            <div class="pw-product__buy">
-              <div class="pw-shop__price pw-shop__price--big">
-                {{ money(choicePrice(open, choice)) }}
-                <s v-if="open.oldPrice">{{ money(open.oldPrice) }}</s>
-              </div>
-              <div :aria-label="word('quantity')" class="pw-product__quantity" role="group">
-                <button :disabled="quantity <= 1" type="button" @click="quantity--">−</button>
-                <span>{{ quantity }}</span>
-                <button type="button" @click="quantity++">+</button>
-              </div>
-            </div>
-            <button class="pw-shop__buy" :disabled="!inStock(open)" type="button" @click="addToBasket(open, choice, quantity); open = null">
-              {{ inStock(open) ? word('toBasket') : word('outOfStock') }}
-            </button>
-          </div>
-        </div>
-      </div>
-    </Teleport>
+    <ShopStage
+      v-if="stageHost"
+      :locale="locale"
+      :look="look"
+      :resolve-image="resolveImage"
+      :shop="shop"
+      :top="stageTop"
+    />
   </section>
 </template>

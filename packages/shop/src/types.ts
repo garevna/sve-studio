@@ -72,6 +72,18 @@ export interface ShopProduct {
   badges?: ShopBadge[]
   // for "popular" order: higher first
   rank?: number
+  // out of stock: when it is expected back (ISO date, 2027-01-15)
+  expected?: string
+  // the product's details, a table on its page
+  specs?: ShopSpec[]
+  // "often bought together": other products' ids
+  related?: string[]
+}
+
+// One line of a product's details: "Матеріал" - "порцеляна"
+export interface ShopSpec {
+  name: ShopText
+  value: ShopText
 }
 
 export interface ShopFloor {

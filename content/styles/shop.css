@@ -1,6 +1,7 @@
 /* The shop (@sve/shop): the shopping centre's scheme (.pw-mall), the
-   catalogue (.pw-catalog), a product's card (.pw-product-card) and its own
-   window (.pw-product). Palette variables only: the same rules read on a
+   catalogue (.pw-catalog), a product's card (.pw-product-card), and on the
+   stage over the page (.pw-stage) a department's room (.pw-room) and a
+   product's page (.pw-page). Palette variables only: the same rules read on a
    light site and on «Неон» - main-background is the surface (white by day,
    the night on «Неон»), light-grey-2 the quiet fill, black the text,
    dark-grey the quieter text, bright-grey the lines. */
@@ -856,62 +857,53 @@
   box-shadow: 0 8px 24px color-mix(in srgb, var(--primary) 35%, transparent);
 }
 
-/* ---- a product's own window ---- */
+/* ---- the stage: a department's room, a product's page ---- */
 
 .pw-shop-locked {
   overflow: hidden;
 }
 
-.pw-product {
+.pw-stage {
   position: fixed;
   inset: 0;
   z-index: 2400;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: color-mix(in srgb, var(--secondary) 55%, transparent);
-  backdrop-filter: blur(6px);
-}
-
-.pw-product__frame {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 28px;
-  width: min(940px, 100%);
-  max-height: calc(100vh - 48px);
-  overflow: auto;
-  padding: 28px;
-  border-radius: var(--default-border-radius);
+  overflow: hidden;
   background: var(--main-background);
   color: var(--black);
   font-family: var(--main-font);
 }
 
-@media (max-width: 760px) {
-  .pw-product {
-    padding: 0;
-    place-items: end stretch;
-  }
-
-  .pw-product__frame {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    max-height: 92vh;
-    padding: 20px 16px 24px;
-    border-radius: var(--default-border-radius) var(--default-border-radius) 0 0;
-  }
+.pw-stage-enter-active,
+.pw-stage-leave-active {
+  transition: opacity 0.35s ease;
 }
 
-.pw-product__close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 1;
+.pw-stage-enter-from,
+.pw-stage-leave-to {
+  opacity: 0;
+}
+
+/* the bar over the room and the page: back, where, the basket */
+.pw-shop-bar {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--bright-grey);
+  background: color-mix(in srgb, var(--main-background) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.pw-shop-bar__back {
   width: 40px;
   height: 40px;
   display: grid;
   place-items: center;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: var(--light-grey-2);
@@ -919,33 +911,687 @@
   cursor: pointer;
 }
 
-.pw-product__close:hover {
+.pw-shop-bar__back:hover {
   color: var(--dark-grey);
 }
 
-.pw-product__close svg {
+.pw-shop-bar__back svg,
+.pw-shop-bar__basket svg {
+  width: 22px;
+  height: 22px;
+}
+
+.pw-shop-bar__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pw-shop-bar__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dept);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dept) 22%, transparent);
+}
+
+.pw-shop-bar__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pw-shop-bar__floor {
+  flex: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark-grey);
+}
+
+.pw-shop-bar__basket {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  background: var(--light-grey-2);
+  color: var(--black);
+  font-weight: 600;
+}
+
+.pw-shop-bar__basket--bump {
+  animation: pw-bump 0.5s ease;
+}
+
+@keyframes pw-bump {
+  40% {
+    transform: scale(1.2);
+  }
+}
+
+@media (max-width: 600px) {
+  .pw-shop-bar {
+    height: 56px;
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .pw-shop-bar__title {
+    flex-wrap: wrap;
+    gap: 0 8px;
+    font-size: 15px;
+  }
+
+  .pw-shop-bar__floor {
+    font-size: 12px;
+  }
+}
+
+/* ---- the room ---- */
+
+.pw-room {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* a product's page over it: the room keeps its walk */
+.pw-room--under {
+  visibility: hidden;
+}
+
+.pw-room__chips {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: safe center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  scrollbar-width: none;
+}
+
+.pw-room__chips::-webkit-scrollbar {
+  display: none;
+}
+
+.pw-room__chips .pw-catalog__chip {
+  flex: none;
+  background: var(--main-background);
+}
+
+.pw-room__chips .pw-catalog__chip--on {
+  background: var(--primary);
+}
+
+.pw-room__hall {
+  --pan: 0;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* the back wall with the department's name; it moves slower than the walk */
+.pw-room__wall {
+  position: absolute;
+  top: 0;
+  left: -12%;
+  right: -12%;
+  height: 56%;
+  display: grid;
+  place-items: start center;
+  padding-top: clamp(12px, 3vh, 36px);
+  transform: translateX(calc(var(--pan) * -9%));
+  background: linear-gradient(180deg, var(--light-grey-2), var(--main-background));
+}
+
+.pw-room__sign {
+  font-size: clamp(34px, 8vw, 104px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--dept) 28%, transparent);
+}
+
+/* the tiled floor, in perspective; its tiles run faster than the wall */
+.pw-room__floor {
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  right: -100%;
+  height: 150%;
+  transform: perspective(900px) rotateX(56deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 30%, transparent 75%);
+  background-color: var(--light-grey-2);
+  background-image:
+    linear-gradient(90deg, var(--bright-grey) 2px, transparent 2px),
+    linear-gradient(var(--bright-grey) 2px, transparent 2px);
+  background-size: 120px 120px;
+  background-repeat: repeat;
+  background-position: calc(var(--pan) * -720px) 0;
+}
+
+.pw-room__aisle {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(24px, 5vw, 90px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 24px max(8vw, calc(50% - 320px)) clamp(36px, 8vh, 80px);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  animation: pw-walk-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards;
+}
+
+.pw-room__aisle::-webkit-scrollbar {
+  display: none;
+}
+
+.pw-room__aisle.pw-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+@keyframes pw-walk-in {
+  from {
+    opacity: 0.2;
+    transform: scale(0.82) translateY(4%);
+  }
+}
+
+/* a rack: it turns towards the visitor as they pass it (--off: where it is
+   from the middle, --far: how far) */
+.pw-rack {
+  --stand: clamp(132px, 13vw, 180px);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-snap-align: center;
+  transform: perspective(1100px) rotateY(calc(var(--off, 0) * -28deg)) translateZ(calc(var(--far, 0) * -140px));
+  opacity: calc(1 - var(--far, 0) * 0.5);
+}
+
+.pw-rack__plate {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 7px 18px;
+  border: 2px solid var(--dept);
+  border-radius: 10px;
+  background: var(--main-background);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--black);
+}
+
+/* hung on two strings */
+.pw-rack__plate::before,
+.pw-rack__plate::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 2px;
+  height: 18px;
+  background: var(--bright-grey);
+}
+
+.pw-rack__plate::before {
+  left: 22%;
+}
+
+.pw-rack__plate::after {
+  right: 22%;
+}
+
+.pw-rack__plate--more {
+  opacity: 0.5;
+}
+
+.pw-rack__shelves {
+  display: grid;
+  grid-template-columns: repeat(var(--n), var(--stand));
+  column-gap: 20px;
+  padding: 0 20px;
+  border: 1px solid var(--bright-grey);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dept) 7%, var(--main-background)), var(--main-background));
+}
+
+@media (max-width: 600px) {
+  .pw-rack {
+    --stand: 112px;
+  }
+
+  .pw-rack__shelves {
+    grid-template-columns: repeat(var(--n2), var(--stand));
+    column-gap: 14px;
+    padding: 0 12px;
+  }
+}
+
+.pw-rack__place {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 18px;
+}
+
+/* the shelf the product stands on */
+.pw-rack__place::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--stand) + 18px);
+  left: -20px;
+  right: -20px;
+  height: 10px;
+  background: linear-gradient(180deg, var(--bright-grey), color-mix(in srgb, var(--grey) 70%, transparent));
+}
+
+.pw-rack__base {
+  width: 100%;
+  height: 22px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, var(--bright-grey), color-mix(in srgb, var(--bright-grey) 30%, transparent));
+}
+
+/* a product: leans to the pointer (--rx, --ry), rises when pointed at */
+.pw-stand {
+  position: relative;
+  width: var(--stand);
+  height: var(--stand);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 500px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pw-stand__body {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease;
+}
+
+.pw-stand:hover .pw-stand__body,
+.pw-stand:focus-visible .pw-stand__body {
+  transform: translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.pw-stand__image {
+  position: absolute;
+  bottom: 0;
+  left: 6%;
+  width: 88%;
+  height: 92%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 10px 8px color-mix(in srgb, var(--secondary) 22%, transparent));
+}
+
+/* the glass shelf's reflection: «Неон» only */
+.pw-stand__mirror {
+  display: none;
+}
+
+.pw-stand__badges {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 4px;
+}
+
+.pw-rack__place--out .pw-stand__image {
+  opacity: 0.45;
+  filter: grayscale(0.7);
+}
+
+/* the price tag on the shelf's edge */
+.pw-tag {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: calc(var(--stand) + 6px);
+  margin: 12px 0 20px;
+  padding: 8px 10px 10px;
+  border-top: 3px solid var(--dept);
+  border-radius: 0 0 10px 10px;
+  background: var(--main-background);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--secondary) 14%, transparent);
+  text-align: left;
+}
+
+.pw-tag__name {
+  display: -webkit-box;
+  min-height: 2.6em;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--black);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.pw-tag__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pw-tag .pw-shop__price {
+  font-size: 15px;
+}
+
+.pw-tag__colors {
+  display: flex;
+  gap: 3px;
+}
+
+.pw-tag__colors i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--black) 18%, transparent);
+}
+
+.pw-tag__out {
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.pw-room__empty {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  color: var(--dark-grey);
+}
+
+.pw-room__hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  z-index: 2;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--main-background) 82%, transparent);
+  font-size: 13px;
+  text-align: center;
+  color: var(--dark-grey);
+  translate: -50% 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  animation: pw-nudge 2.4s ease-in-out 1.6s 2;
+}
+
+.pw-room__hint--gone {
+  opacity: 0;
+}
+
+@keyframes pw-nudge {
+  30% {
+    transform: translateX(-14px);
+  }
+
+  60% {
+    transform: translateX(10px);
+  }
+}
+
+.pw-room__foot {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--bright-grey);
+  background: var(--main-background);
+}
+
+.pw-room__list {
+  border: 0;
+  background: none;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* the glass doors in the department's colour: they part as the visitor
+   walks in */
+.pw-room__doors {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  pointer-events: none;
+}
+
+.pw-room__door {
+  flex: 1;
+  border: 2px solid color-mix(in srgb, var(--dept) 70%, transparent);
+  background: linear-gradient(115deg, color-mix(in srgb, var(--white) 60%, transparent), color-mix(in srgb, var(--dept) 20%, transparent));
+  box-shadow: inset 0 0 40px color-mix(in srgb, var(--dept) 30%, transparent);
+  backdrop-filter: blur(10px);
+  animation: pw-door-left 1s cubic-bezier(0.7, 0, 0.3, 1) 0.35s forwards;
+}
+
+.pw-room__door--right {
+  animation-name: pw-door-right;
+}
+
+@keyframes pw-door-left {
+  to {
+    transform: translateX(-102%);
+  }
+}
+
+@keyframes pw-door-right {
+  to {
+    transform: translateX(102%);
+  }
+}
+
+.pw-room__entrance {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  max-width: 90%;
+  overflow: hidden;
+  font-size: clamp(22px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dept);
+  translate: -50% -50%;
+  animation: pw-entrance-out 0.45s ease 0.3s forwards;
+}
+
+@keyframes pw-entrance-out {
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+/* ---- a product's page ---- */
+
+.pw-page {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--main-background);
+}
+
+.pw-page .pw-shop-bar {
+  position: sticky;
+  top: 0;
+}
+
+.pw-page-enter-active,
+.pw-page-leave-active {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+}
+
+.pw-page-enter-from,
+.pw-page-leave-to {
+  opacity: 0;
+  transform: translateX(6%);
+}
+
+.pw-page__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 40px);
+}
+
+.pw-page__show {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+}
+
+@media (max-width: 860px) {
+  .pw-page__main {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-top: 12px;
+  }
+
+  .pw-page__show {
+    position: static;
+  }
+}
+
+/* the podium: the product turned by hand */
+.pw-podium {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--default-border-radius);
+  background: radial-gradient(ellipse at 50% 38%, var(--white) 0%, var(--light-grey-2) 72%);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  perspective: 900px;
+  outline-offset: 4px;
+}
+
+.pw-podium--dragging {
+  cursor: grabbing;
+}
+
+@media (max-width: 860px) {
+  .pw-podium {
+    max-height: 62vh;
+    margin: 0 auto;
+  }
+}
+
+.pw-podium__ring {
+  position: absolute;
+  bottom: 6%;
+  left: 12%;
+  right: 12%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--dept) 30%, transparent), transparent);
+}
+
+/* the turntable's disc: its marks run as the product turns */
+.pw-podium__disc {
+  position: absolute;
+  bottom: 9%;
+  left: 20%;
+  right: 20%;
+  height: 12%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from var(--turn, 0deg), color-mix(in srgb, var(--dept) 60%, transparent) 0deg 2deg, transparent 2deg 10deg);
+  mask: radial-gradient(farthest-side, transparent 86%, #000 88%, #000 98%, transparent 100%);
+}
+
+.pw-podium__image {
+  position: relative;
+  z-index: 1;
+  width: 70%;
+  height: 70%;
+  margin-bottom: 10%;
+  object-fit: contain;
+  transform: rotateY(var(--turn, 0deg));
+  filter: drop-shadow(0 18px 14px color-mix(in srgb, var(--secondary) 20%, transparent));
+  pointer-events: none;
+}
+
+.pw-podium__hint {
+  position: absolute;
+  bottom: 3%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--main-background) 78%, transparent);
+  font-size: 13px;
+  color: var(--dark-grey);
+  animation: pw-nudge 2.4s ease-in-out 1s 3;
+}
+
+.pw-podium__hint svg {
   width: 20px;
   height: 20px;
 }
 
-.pw-product__image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  border-radius: 20px;
-  background: var(--light-grey-2);
-}
-
-.pw-product__thumbs {
+.pw-page__thumbs {
   display: flex;
+  justify-content: center;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
-.pw-product__thumbs button {
-  width: 64px;
-  height: 64px;
+.pw-page__thumbs button {
+  width: 60px;
+  height: 60px;
   padding: 0;
   border: 2px solid transparent;
   border-radius: 14px;
@@ -954,49 +1600,196 @@
   cursor: pointer;
 }
 
-.pw-product__thumbs button.pw-product__thumb--on {
-  border-color: var(--primary);
+.pw-page__thumbs button.pw-page__thumb--on {
+  border-color: var(--dept);
 }
 
-.pw-product__thumbs img {
+.pw-page__thumbs img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.pw-product__info {
+.pw-page__info {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding-top: 8px;
+  padding-top: 4px;
 }
 
-.pw-product__name {
+.pw-page__badges {
+  display: flex;
+  gap: 6px;
+}
+
+.pw-page__name {
   margin: 0;
-  padding-right: 40px;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
   color: var(--black);
 }
 
-.pw-product__text {
+.pw-page__stock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
   margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 14px;
   color: var(--dark-grey);
 }
 
-.pw-product__few {
-  margin: 0;
-  font-size: 14px;
-  color: var(--error);
+.pw-page__stock i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--success, var(--green));
 }
 
-.pw-product__buy {
+.pw-page__stock--few i {
+  background: var(--yellow);
+}
+
+.pw-page__stock--out i {
+  background: var(--grey);
+}
+
+.pw-page__buy {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+}
+
+.pw-page__buy .pw-shop__buy {
+  flex: 1;
+  margin: 0;
+  padding: 14px;
+}
+
+.pw-page__added {
+  min-height: 1.3em;
+  margin: -8px 0 0;
+  font-size: 14px;
+  color: var(--success, var(--green));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.pw-page__added--on {
+  opacity: 1;
+}
+
+.pw-page__section {
+  padding-top: 14px;
+  border-top: 1px solid var(--bright-grey);
+}
+
+.pw-page__heading {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.pw-page__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dark-grey);
+}
+
+.pw-page__specs {
+  margin: 0;
+}
+
+.pw-page__specs div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--bright-grey);
+  font-size: 14px;
+}
+
+.pw-page__specs dt {
+  color: var(--dark-grey);
+}
+
+.pw-page__specs dd {
+  margin: 0;
+  color: var(--black);
+}
+
+.pw-page__row-block {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px clamp(16px, 4vw, 40px) 28px;
+}
+
+.pw-page__row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.pw-page__row::-webkit-scrollbar {
+  display: none;
+}
+
+.pw-page__row.pw-dragging {
+  scroll-snap-type: none;
+}
+
+.pw-mini {
+  flex: 0 0 156px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--bright-grey);
+  border-radius: var(--small-border-radius);
+  background: var(--main-background);
+  font: inherit;
+  text-align: left;
+  color: var(--black);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: translate 0.2s ease;
+}
+
+.pw-mini:hover {
+  translate: 0 -3px;
+}
+
+.pw-mini img,
+.pw-mini .pw-shop__missing {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: var(--light-grey-2);
+  object-fit: contain;
+}
+
+.pw-mini__name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* the picture flying into the basket */
+.pw-flyer {
+  position: fixed;
+  z-index: 2600;
+  margin: 0;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .pw-product__quantity {
@@ -1011,7 +1804,11 @@
 .pw-product__quantity button {
   width: 36px;
   height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 0;
+  line-height: 1;
   border-radius: 50%;
   background: var(--main-background);
   color: var(--black);
@@ -1030,11 +1827,125 @@
   font-weight: 600;
 }
 
+/* ---- the room and the page on «Неон»: a hologram - glowing lines, glass ---- */
+
+.pw-room--holo .pw-room__wall {
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--dept) 16%, var(--main-background)) 0%, var(--homefone) 80%);
+}
+
+.pw-room--holo .pw-room__sign {
+  color: var(--dept);
+  text-shadow: 0 0 6px var(--dept), 0 0 26px var(--dept), 0 0 60px color-mix(in srgb, var(--dept) 50%, transparent);
+  opacity: 0.85;
+  animation: pw-flicker 6s linear infinite;
+}
+
+@keyframes pw-flicker {
+  0%, 18%, 22%, 62%, 100% {
+    opacity: 0.85;
+  }
+
+  20%, 64% {
+    opacity: 0.45;
+  }
+}
+
+.pw-room--holo .pw-room__floor {
+  background-color: var(--homefone);
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--dept) 45%, transparent) 2px, transparent 2px),
+    linear-gradient(color-mix(in srgb, var(--dept) 45%, transparent) 2px, transparent 2px);
+}
+
+.pw-room--holo .pw-rack__plate {
+  background: color-mix(in srgb, var(--main-background) 70%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--dept) 45%, transparent), inset 0 0 10px color-mix(in srgb, var(--dept) 25%, transparent);
+}
+
+.pw-room--holo .pw-rack__plate::before,
+.pw-room--holo .pw-rack__plate::after {
+  background: color-mix(in srgb, var(--dept) 40%, transparent);
+}
+
+.pw-room--holo .pw-rack__shelves {
+  border-color: color-mix(in srgb, var(--dept) 40%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--white) 6%, transparent), color-mix(in srgb, var(--dept) 5%, transparent));
+  box-shadow: 0 0 30px color-mix(in srgb, var(--dept) 18%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.pw-room--holo .pw-rack__place::after {
+  height: 3px;
+  background: var(--dept);
+  box-shadow: 0 0 12px var(--dept);
+}
+
+.pw-room--holo .pw-rack__base {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dept) 35%, transparent), transparent);
+}
+
+.pw-room--holo .pw-stand__mirror {
+  position: absolute;
+  top: 100%;
+  left: 6%;
+  display: block;
+  width: 88%;
+  height: 92%;
+  object-fit: contain;
+  object-position: 50% 0;
+  transform: scaleY(-1);
+  opacity: 0.22;
+  mask-image: linear-gradient(to top, #000 0%, transparent 22%);
+  pointer-events: none;
+}
+
+.pw-room--holo .pw-tag {
+  background: color-mix(in srgb, var(--main-background) 78%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--dept) 22%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.pw-room--holo .pw-room__door {
+  background: linear-gradient(115deg, color-mix(in srgb, var(--white) 10%, transparent), color-mix(in srgb, var(--dept) 16%, transparent));
+  box-shadow: inset 0 0 40px color-mix(in srgb, var(--dept) 35%, transparent), 0 0 30px color-mix(in srgb, var(--dept) 40%, transparent);
+}
+
+.pw-room--holo .pw-room__entrance {
+  text-shadow: 0 0 8px var(--dept), 0 0 30px var(--dept);
+}
+
+.pw-page--holo .pw-podium {
+  background: radial-gradient(ellipse at 50% 88%, color-mix(in srgb, var(--dept) 24%, var(--main-background)) 0%, var(--main-background) 55%, var(--homefone) 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dept) 30%, transparent);
+}
+
+.pw-page--holo .pw-podium__ring {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--dept) 65%, transparent), transparent);
+  filter: blur(6px);
+}
+
+.pw-page--holo .pw-podium__disc {
+  background: repeating-conic-gradient(from var(--turn, 0deg), var(--dept) 0deg 4deg, transparent 4deg 15deg);
+  filter: drop-shadow(0 0 4px var(--dept));
+}
+
+.pw-page--holo .pw-podium__image {
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--dept) 35%, transparent));
+}
+
+.pw-page--holo .pw-mini {
+  background: color-mix(in srgb, var(--main-background) 82%, transparent);
+  border-color: color-mix(in srgb, var(--dept) 28%, transparent);
+}
+
+.pw-page--holo .pw-mini:hover {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--dept) 32%, transparent);
+}
+
 /* ---- «Неон»: the shop on the night - glass and the glow ---- */
 
 .site-style-neon .pw-mall__panel,
-.site-style-neon .pw-product-card,
-.site-style-neon .pw-product__frame {
+.site-style-neon .pw-product-card {
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--white) 7%, transparent), transparent 45%),
     color-mix(in srgb, var(--main-background) 82%, transparent);
@@ -1044,10 +1955,6 @@
 
 .site-style-neon .pw-product-card:hover {
   box-shadow: 0 0 22px color-mix(in srgb, var(--neon-glow, var(--blue)) 30%, transparent);
-}
-
-.site-style-neon .pw-product {
-  background: color-mix(in srgb, var(--homefone) 72%, transparent);
 }
 
 .site-style-neon .pw-catalog__search,
@@ -1063,8 +1970,26 @@
   }
 
   .pw-product-card,
-  .pw-product-card:hover {
+  .pw-product-card:hover,
+  .pw-mini,
+  .pw-mini:hover {
     transition: none;
     translate: none;
+  }
+
+  .pw-room__aisle,
+  .pw-room__hint,
+  .pw-room--holo .pw-room__sign,
+  .pw-podium__hint,
+  .pw-shop-bar__basket--bump {
+    animation: none;
+  }
+
+  .pw-stand__body,
+  .pw-page-enter-active,
+  .pw-page-leave-active,
+  .pw-stage-enter-active,
+  .pw-stage-leave-active {
+    transition: none;
   }
 }

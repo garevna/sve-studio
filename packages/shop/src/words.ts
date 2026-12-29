@@ -40,6 +40,20 @@ const WORDS = {
   close: { uk: 'Закрити', en: 'Close', de: 'Schließen' },
   quantity: { uk: 'Кількість', en: 'Quantity', de: 'Menge' },
   basket: { uk: 'Кошик', en: 'Basket', de: 'Warenkorb' },
+  enter: { uk: 'Вхід', en: 'Entrance', de: 'Eingang' },
+  back: { uk: 'Назад', en: 'Back', de: 'Zurück' },
+  toMall: { uk: 'До схеми центру', en: 'Back to the centre', de: 'Zurück zum Zentrum' },
+  inList: { uk: 'Усі товари відділу списком →', en: 'All the department’s goods as a list →', de: 'Alle Artikel der Abteilung als Liste →' },
+  dragHint: { uk: 'Гортайте вітрину — пальцем, мишею чи колесом', en: 'Scroll along the display — with a finger, the mouse or the wheel', de: 'Blättern Sie durch die Vitrine – mit dem Finger, der Maus oder dem Rad' },
+  spin: { uk: 'Покрутіть, щоб роздивитися', en: 'Turn it to have a look', de: 'Drehen Sie es, um es anzusehen' },
+  available: { uk: 'Є в наявності', en: 'In stock', de: 'Vorrätig' },
+  expected: { uk: 'Очікується', en: 'Expected', de: 'Erwartet' },
+  description: { uk: 'Опис', en: 'Description', de: 'Beschreibung' },
+  specs: { uk: 'Характеристики', en: 'Details', de: 'Eigenschaften' },
+  moreFrom: { uk: 'Ще з відділу', en: 'More from', de: 'Mehr aus der Abteilung' },
+  together: { uk: 'Часто беруть разом', en: 'Often bought together', de: 'Oft zusammen gekauft' },
+  added: { uk: 'Додано в кошик', en: 'Added to the basket', de: 'In den Warenkorb gelegt' },
+  empty: { uk: 'У цьому відділі поки нічого немає', en: 'Nothing in this department yet', de: 'In dieser Abteilung gibt es noch nichts' },
 } as const
 
 export type ShopWord = keyof typeof WORDS

@@ -23,6 +23,9 @@ export interface GlobalSettingsModel {
   // The owner's legal name per language (a sole proprietor, a company),
   // shown next to the copyright. Absent or empty: the copyright alone.
   legalName?: Record<string, string>
+  // the owner's details for the public offer, the contract and the bills
+  // (General Settings, «Реквізити»)
+  requisites?: SiteRequisites
   // The site's style - «Класика», «Штрих», «Хвиля» (configs/site-style.ts).
   siteStyle?: 'classic' | 'stroke' | 'wave' | 'neon'
   // A part's own style, mixed into the site's (configs/site-style.ts).
@@ -133,4 +136,16 @@ export type Banner = {
   desktop: string
   mobile: string
   texts?: BannerText[]
+}
+
+export interface SiteRequisites {
+  // ІПН (a sole trader) or ЄДРПОУ (a company)
+  taxId?: string
+  iban?: string
+  bank?: string
+  address?: string
+  // "ФОП 3 група, без ПДВ"
+  taxStatus?: string
+  // who signs: surname and initials
+  signatory?: string
 }

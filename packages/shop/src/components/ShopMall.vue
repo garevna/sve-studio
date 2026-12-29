@@ -5,14 +5,16 @@
   import { floorOfDepartment, layoutShop } from '../layout'
   import { MALL_DIM, mallEase, renderMall } from '../scene'
   import { shopText } from '../types'
+  import { openShopRoom, useShopStageHost } from '../view'
   import { shopWord } from '../words'
+  import ShopStage from './ShopStage.vue'
 
   // The shopping centre's scheme: the flat plan of a floor, and at a touch
   // the building grows out of it - the plan tilts into isometry, the
   // departments' walls rise, the floors above go up one after another.
   // The lift's buttons pick a floor (the others fade, the ones above move
   // out of the way); a department picked lifts and pulses, and its card
-  // offers the way to the catalogue ("До відділу →" - `open`).
+  // offers the way in ("До відділу →" - its room, ShopRoom).
   //
   // Built from the shop's list of departments (layout.ts); the look -
   // hologram or white model - follows the site's style (the block decides).
@@ -23,10 +25,21 @@
     look?: MallLook
     // start already built (the Verf's editing view)
     built?: boolean
-  }>(), { look: 'model', built: false })
+    // a picture's stored address -> the one to load (the rooms' goods)
+    resolveImage?: (src: string) => string
+    // the Verf: the rooms open under its top bar
+    stageTop?: string
+  }>(), { look: 'model', built: false, resolveImage: undefined, stageTop: undefined })
+  const stageHost = useShopStageHost()
 
   const selected = defineModel<string | null>({ default: null })
   const emit = defineEmits<{ open: [department: string] }>()
+
+  // "До відділу →": the visitor walks into the department's room
+  function enter (department: string) {
+    openShopRoom(department)
+    emit('open', department)
+  }
 
   const floors = computed(() => layoutShop(props.shop))
   const word = (key: Parameters<typeof shopWord>[0]) => shopWord(key, props.locale)
@@ -259,9 +272,17 @@
         <div class="pw-mall__chips">
           <span v-for="category in chosen.categories" :key="category.id" class="pw-mall__chip">{{ shopText(category.name, locale) }}</span>
         </div>
-        <button v-if="!chosen.service" class="pw-mall__go" type="button" @click="emit('open', chosen.id)">{{ word('toDepartment') }}</button>
+        <button v-if="!chosen.service" class="pw-mall__go" type="button" @click="enter(chosen.id)">{{ word('toDepartment') }}</button>
       </div>
       <button class="pw-mall__toggle" type="button" @click="toggleBuilt">{{ target === 1 ? word('plan') : word('build') }}</button>
     </aside>
+    <ShopStage
+      v-if="stageHost"
+      :locale="locale"
+      :look="look"
+      :resolve-image="resolveImage"
+      :shop="shop"
+      :top="stageTop"
+    />
   </section>
 </template>

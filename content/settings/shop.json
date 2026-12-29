@@ -469,7 +469,9 @@
       },
       "price": 890,
       "images": [
-        "/api/content/images/shop/plates-cloud-bright-grey.svg?v=0eef1b3b"
+        "/api/content/images/shop/plates-cloud-bright-grey.svg?v=0eef1b3b",
+        "/api/content/images/shop/plates-cloud-bright-grey-back.svg?v=50b871ca",
+        "/api/content/images/shop/plates-cloud-bright-grey-detail.svg?v=415f84f3"
       ],
       "options": [
         {
@@ -489,7 +491,9 @@
               },
               "swatch": "bright-grey",
               "images": [
-                "/api/content/images/shop/plates-cloud-bright-grey.svg?v=0eef1b3b"
+                "/api/content/images/shop/plates-cloud-bright-grey.svg?v=0eef1b3b",
+                "/api/content/images/shop/plates-cloud-bright-grey-back.svg?v=50b871ca",
+                "/api/content/images/shop/plates-cloud-bright-grey-detail.svg?v=415f84f3"
               ]
             },
             {
@@ -501,7 +505,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/plates-cloud-blue.svg?v=adafcdf4"
+                "/api/content/images/shop/plates-cloud-blue.svg?v=adafcdf4",
+                "/api/content/images/shop/plates-cloud-blue-back.svg?v=846e15d2",
+                "/api/content/images/shop/plates-cloud-blue-detail.svg?v=0d28ce10"
               ]
             },
             {
@@ -513,7 +519,9 @@
               },
               "swatch": "green-button",
               "images": [
-                "/api/content/images/shop/plates-cloud-green-button.svg?v=88037929"
+                "/api/content/images/shop/plates-cloud-green-button.svg?v=88037929",
+                "/api/content/images/shop/plates-cloud-green-button-back.svg?v=0b8f6654",
+                "/api/content/images/shop/plates-cloud-green-button-detail.svg?v=f94ed306"
               ]
             }
           ]
@@ -522,7 +530,49 @@
       "badges": [
         "hit"
       ],
-      "rank": 90
+      "rank": 90,
+      "specs": [
+        {
+          "name": {
+            "uk": "Матеріал",
+            "en": "Material",
+            "de": "Material"
+          },
+          "value": {
+            "uk": "Напівматова кераміка",
+            "en": "Semi-matte ceramic",
+            "de": "Halbmatte Keramik"
+          }
+        },
+        {
+          "name": {
+            "uk": "У наборі",
+            "en": "In the set",
+            "de": "Im Set"
+          },
+          "value": {
+            "uk": "3 глибокі + 3 мілкі",
+            "en": "3 deep + 3 flat",
+            "de": "3 tiefe + 3 flache"
+          }
+        },
+        {
+          "name": {
+            "uk": "Догляд",
+            "en": "Care",
+            "de": "Pflege"
+          },
+          "value": {
+            "uk": "Посудомийна машина, мікрохвильовка",
+            "en": "Dishwasher, microwave",
+            "de": "Spülmaschine, Mikrowelle"
+          }
+        }
+      ],
+      "related": [
+        "mug-morning",
+        "glasses-wine"
+      ]
     },
     {
       "id": "mug-morning",
@@ -540,7 +590,9 @@
       },
       "price": 240,
       "images": [
-        "/api/content/images/shop/mug-morning-blue.svg?v=330912b4"
+        "/api/content/images/shop/mug-morning-blue.svg?v=330912b4",
+        "/api/content/images/shop/mug-morning-blue-back.svg?v=c5a8d5bb",
+        "/api/content/images/shop/mug-morning-blue-detail.svg?v=2f1c86a4"
       ],
       "options": [
         {
@@ -560,7 +612,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/mug-morning-blue.svg?v=330912b4"
+                "/api/content/images/shop/mug-morning-blue.svg?v=330912b4",
+                "/api/content/images/shop/mug-morning-blue-back.svg?v=c5a8d5bb",
+                "/api/content/images/shop/mug-morning-blue-detail.svg?v=2f1c86a4"
               ]
             },
             {
@@ -572,7 +626,9 @@
               },
               "swatch": "yellow",
               "images": [
-                "/api/content/images/shop/mug-morning-yellow.svg?v=1cf97ead"
+                "/api/content/images/shop/mug-morning-yellow.svg?v=1cf97ead",
+                "/api/content/images/shop/mug-morning-yellow-back.svg?v=32e981b2",
+                "/api/content/images/shop/mug-morning-yellow-detail.svg?v=2c53f4c7"
               ]
             },
             {
@@ -584,7 +640,9 @@
               },
               "swatch": "error",
               "images": [
-                "/api/content/images/shop/mug-morning-error.svg?v=e0036784"
+                "/api/content/images/shop/mug-morning-error.svg?v=e0036784",
+                "/api/content/images/shop/mug-morning-error-back.svg?v=16a77a9c",
+                "/api/content/images/shop/mug-morning-error-detail.svg?v=eb9fd264"
               ]
             }
           ]
@@ -621,7 +679,62 @@
       "badges": [
         "new"
       ],
-      "rank": 80
+      "rank": 80,
+      "specs": [
+        {
+          "name": {
+            "uk": "Матеріал",
+            "en": "Material",
+            "de": "Material"
+          },
+          "value": {
+            "uk": "Кераміка",
+            "en": "Ceramic",
+            "de": "Keramik"
+          }
+        },
+        {
+          "name": {
+            "uk": "Об’єм",
+            "en": "Volume",
+            "de": "Volumen"
+          },
+          "value": {
+            "uk": "300 або 400 мл",
+            "en": "300 or 400 ml",
+            "de": "300 oder 400 ml"
+          }
+        },
+        {
+          "name": {
+            "uk": "Догляд",
+            "en": "Care",
+            "de": "Pflege"
+          },
+          "value": {
+            "uk": "Посудомийна машина",
+            "en": "Dishwasher safe",
+            "de": "Spülmaschinenfest"
+          }
+        },
+        {
+          "name": {
+            "uk": "Виробництво",
+            "en": "Made in",
+            "de": "Herstellung"
+          },
+          "value": {
+            "uk": "Україна",
+            "en": "Ukraine",
+            "de": "Ukraine"
+          }
+        }
+      ],
+      "related": [
+        "coffee-dawn",
+        "tea-carpathian",
+        "plates-cloud"
+      ]
     },
     {
       "id": "glasses-wine",
@@ -640,7 +753,9 @@
       "price": 560,
       "oldPrice": 720,
       "images": [
-        "/api/content/images/shop/glasses-wine-error.svg?v=20d417cf"
+        "/api/content/images/shop/glasses-wine-error.svg?v=20d417cf",
+        "/api/content/images/shop/glasses-wine-error-back.svg?v=2d5c7450",
+        "/api/content/images/shop/glasses-wine-error-detail.svg?v=c69364fa"
       ],
       "options": [
         {
@@ -660,7 +775,9 @@
               },
               "swatch": "error",
               "images": [
-                "/api/content/images/shop/glasses-wine-error.svg?v=20d417cf"
+                "/api/content/images/shop/glasses-wine-error.svg?v=20d417cf",
+                "/api/content/images/shop/glasses-wine-error-back.svg?v=2d5c7450",
+                "/api/content/images/shop/glasses-wine-error-detail.svg?v=c69364fa"
               ]
             },
             {
@@ -672,7 +789,9 @@
               },
               "swatch": "warning",
               "images": [
-                "/api/content/images/shop/glasses-wine-warning.svg?v=5844e25b"
+                "/api/content/images/shop/glasses-wine-warning.svg?v=5844e25b",
+                "/api/content/images/shop/glasses-wine-warning-back.svg?v=01112b69",
+                "/api/content/images/shop/glasses-wine-warning-detail.svg?v=cfc4e6ed"
               ]
             }
           ]
@@ -699,7 +818,9 @@
       },
       "price": 1450,
       "images": [
-        "/api/content/images/shop/pot-classic-error.svg?v=356fd375"
+        "/api/content/images/shop/pot-classic-error.svg?v=356fd375",
+        "/api/content/images/shop/pot-classic-error-back.svg?v=98294f66",
+        "/api/content/images/shop/pot-classic-error-detail.svg?v=e40bc583"
       ],
       "options": [
         {
@@ -719,7 +840,9 @@
               },
               "swatch": "error",
               "images": [
-                "/api/content/images/shop/pot-classic-error.svg?v=356fd375"
+                "/api/content/images/shop/pot-classic-error.svg?v=356fd375",
+                "/api/content/images/shop/pot-classic-error-back.svg?v=98294f66",
+                "/api/content/images/shop/pot-classic-error-detail.svg?v=e40bc583"
               ]
             },
             {
@@ -731,7 +854,9 @@
               },
               "swatch": "secondary",
               "images": [
-                "/api/content/images/shop/pot-classic-secondary.svg?v=34e57726"
+                "/api/content/images/shop/pot-classic-secondary.svg?v=34e57726",
+                "/api/content/images/shop/pot-classic-secondary-back.svg?v=6dc7de78",
+                "/api/content/images/shop/pot-classic-secondary-detail.svg?v=8382fdff"
               ]
             },
             {
@@ -743,7 +868,9 @@
               },
               "swatch": "dark-grey",
               "images": [
-                "/api/content/images/shop/pot-classic-dark-grey.svg?v=9c38299c"
+                "/api/content/images/shop/pot-classic-dark-grey.svg?v=9c38299c",
+                "/api/content/images/shop/pot-classic-dark-grey-back.svg?v=20f5f8a0",
+                "/api/content/images/shop/pot-classic-dark-grey-detail.svg?v=b2c8c4da"
               ]
             }
           ]
@@ -786,7 +913,49 @@
           ]
         }
       ],
-      "rank": 70
+      "rank": 70,
+      "specs": [
+        {
+          "name": {
+            "uk": "Матеріал",
+            "en": "Material",
+            "de": "Material"
+          },
+          "value": {
+            "uk": "Емальована сталь",
+            "en": "Enamelled steel",
+            "de": "Emaillierter Stahl"
+          }
+        },
+        {
+          "name": {
+            "uk": "Плити",
+            "en": "Hobs",
+            "de": "Herde"
+          },
+          "value": {
+            "uk": "Усі, зокрема індукційні",
+            "en": "All, induction included",
+            "de": "Alle, auch Induktion"
+          }
+        },
+        {
+          "name": {
+            "uk": "Кришка",
+            "en": "Lid",
+            "de": "Deckel"
+          },
+          "value": {
+            "uk": "Скло з отвором для пари",
+            "en": "Glass with a steam vent",
+            "de": "Glas mit Dampfloch"
+          }
+        }
+      ],
+      "related": [
+        "knives-block",
+        "board-oak"
+      ]
     },
     {
       "id": "knives-block",
@@ -804,7 +973,9 @@
       },
       "price": 2100,
       "images": [
-        "/api/content/images/shop/knives-block-warning.svg?v=36b839a3"
+        "/api/content/images/shop/knives-block-warning.svg?v=36b839a3",
+        "/api/content/images/shop/knives-block-warning-back.svg?v=1bde0415",
+        "/api/content/images/shop/knives-block-warning-detail.svg?v=e1839f27"
       ],
       "options": [
         {
@@ -824,7 +995,9 @@
               },
               "swatch": "warning",
               "images": [
-                "/api/content/images/shop/knives-block-warning.svg?v=36b839a3"
+                "/api/content/images/shop/knives-block-warning.svg?v=36b839a3",
+                "/api/content/images/shop/knives-block-warning-back.svg?v=1bde0415",
+                "/api/content/images/shop/knives-block-warning-detail.svg?v=e1839f27"
               ]
             },
             {
@@ -836,14 +1009,46 @@
               },
               "swatch": "dark-grey",
               "images": [
-                "/api/content/images/shop/knives-block-dark-grey.svg?v=7b296491"
+                "/api/content/images/shop/knives-block-dark-grey.svg?v=7b296491",
+                "/api/content/images/shop/knives-block-dark-grey-back.svg?v=4c7ece38",
+                "/api/content/images/shop/knives-block-dark-grey-detail.svg?v=b5ebb206"
               ]
             }
           ]
         }
       ],
       "stock": 3,
-      "rank": 50
+      "rank": 50,
+      "specs": [
+        {
+          "name": {
+            "uk": "Матеріал",
+            "en": "Material",
+            "de": "Material"
+          },
+          "value": {
+            "uk": "Нержавіюча сталь, дерево",
+            "en": "Stainless steel, wood",
+            "de": "Edelstahl, Holz"
+          }
+        },
+        {
+          "name": {
+            "uk": "У наборі",
+            "en": "In the set",
+            "de": "Im Set"
+          },
+          "value": {
+            "uk": "5 ножів і підставка",
+            "en": "5 knives and a block",
+            "de": "5 Messer und ein Block"
+          }
+        }
+      ],
+      "related": [
+        "board-oak",
+        "pot-classic"
+      ]
     },
     {
       "id": "board-oak",
@@ -861,7 +1066,9 @@
       },
       "price": 390,
       "images": [
-        "/api/content/images/shop/board-oak-warning.svg?v=c9a160ef"
+        "/api/content/images/shop/board-oak-warning.svg?v=c9a160ef",
+        "/api/content/images/shop/board-oak-warning-back.svg?v=3e5be737",
+        "/api/content/images/shop/board-oak-warning-detail.svg?v=8613b632"
       ],
       "options": [
         {
@@ -881,7 +1088,9 @@
               },
               "swatch": "warning",
               "images": [
-                "/api/content/images/shop/board-oak-warning.svg?v=c9a160ef"
+                "/api/content/images/shop/board-oak-warning.svg?v=c9a160ef",
+                "/api/content/images/shop/board-oak-warning-back.svg?v=3e5be737",
+                "/api/content/images/shop/board-oak-warning-detail.svg?v=8613b632"
               ]
             },
             {
@@ -893,7 +1102,9 @@
               },
               "swatch": "green-button",
               "images": [
-                "/api/content/images/shop/board-oak-green-button.svg?v=8b111217"
+                "/api/content/images/shop/board-oak-green-button.svg?v=8b111217",
+                "/api/content/images/shop/board-oak-green-button-back.svg?v=da176d98",
+                "/api/content/images/shop/board-oak-green-button-detail.svg?v=09e35c75"
               ]
             }
           ]
@@ -920,7 +1131,9 @@
       },
       "price": 320,
       "images": [
-        "/api/content/images/shop/coffee-dawn-secondary.svg?v=2f3365ce"
+        "/api/content/images/shop/coffee-dawn-secondary.svg?v=2f3365ce",
+        "/api/content/images/shop/coffee-dawn-secondary-back.svg?v=e7f3c769",
+        "/api/content/images/shop/coffee-dawn-secondary-detail.svg?v=cfa7a90c"
       ],
       "options": [
         {
@@ -955,7 +1168,49 @@
       "badges": [
         "hit"
       ],
-      "rank": 95
+      "rank": 95,
+      "specs": [
+        {
+          "name": {
+            "uk": "Походження",
+            "en": "Origin",
+            "de": "Herkunft"
+          },
+          "value": {
+            "uk": "Бразилія, Ефіопія",
+            "en": "Brazil, Ethiopia",
+            "de": "Brasilien, Äthiopien"
+          }
+        },
+        {
+          "name": {
+            "uk": "Обсмаження",
+            "en": "Roast",
+            "de": "Röstung"
+          },
+          "value": {
+            "uk": "Середнє",
+            "en": "Medium",
+            "de": "Mittel"
+          }
+        },
+        {
+          "name": {
+            "uk": "Смак",
+            "en": "Taste",
+            "de": "Geschmack"
+          },
+          "value": {
+            "uk": "Шоколад, горіх, ягоди",
+            "en": "Chocolate, nuts, berries",
+            "de": "Schokolade, Nuss, Beeren"
+          }
+        }
+      ],
+      "related": [
+        "pourover-glass",
+        "mug-morning"
+      ]
     },
     {
       "id": "tea-carpathian",
@@ -973,7 +1228,9 @@
       },
       "price": 210,
       "images": [
-        "/api/content/images/shop/tea-carpathian-green-button.svg?v=91320ba5"
+        "/api/content/images/shop/tea-carpathian-green-button.svg?v=91320ba5",
+        "/api/content/images/shop/tea-carpathian-green-button-back.svg?v=05084761",
+        "/api/content/images/shop/tea-carpathian-green-button-detail.svg?v=25875365"
       ],
       "rank": 55
     },
@@ -993,7 +1250,9 @@
       },
       "price": 760,
       "images": [
-        "/api/content/images/shop/pourover-glass-white.svg?v=bb01cc59"
+        "/api/content/images/shop/pourover-glass-white.svg?v=bb01cc59",
+        "/api/content/images/shop/pourover-glass-white-back.svg?v=1f45605b",
+        "/api/content/images/shop/pourover-glass-white-detail.svg?v=ccafbdcb"
       ],
       "options": [
         {
@@ -1013,7 +1272,9 @@
               },
               "swatch": "white",
               "images": [
-                "/api/content/images/shop/pourover-glass-white.svg?v=bb01cc59"
+                "/api/content/images/shop/pourover-glass-white.svg?v=bb01cc59",
+                "/api/content/images/shop/pourover-glass-white-back.svg?v=1f45605b",
+                "/api/content/images/shop/pourover-glass-white-detail.svg?v=ccafbdcb"
               ]
             },
             {
@@ -1025,14 +1286,47 @@
               },
               "swatch": "dark-grey",
               "images": [
-                "/api/content/images/shop/pourover-glass-dark-grey.svg?v=9dee72c5"
+                "/api/content/images/shop/pourover-glass-dark-grey.svg?v=9dee72c5",
+                "/api/content/images/shop/pourover-glass-dark-grey-back.svg?v=04fe9ee7",
+                "/api/content/images/shop/pourover-glass-dark-grey-detail.svg?v=68c2c705"
               ]
             }
           ]
         }
       ],
       "stock": 0,
-      "rank": 30
+      "rank": 30,
+      "expected": "2027-01-20",
+      "specs": [
+        {
+          "name": {
+            "uk": "Матеріал",
+            "en": "Material",
+            "de": "Material"
+          },
+          "value": {
+            "uk": "Боросилікатне скло",
+            "en": "Borosilicate glass",
+            "de": "Borosilikatglas"
+          }
+        },
+        {
+          "name": {
+            "uk": "Об’єм",
+            "en": "Volume",
+            "de": "Volumen"
+          },
+          "value": {
+            "uk": "600 мл",
+            "en": "600 ml",
+            "de": "600 ml"
+          }
+        }
+      ],
+      "related": [
+        "coffee-dawn",
+        "mug-morning"
+      ]
     },
     {
       "id": "bedding-satin",
@@ -1050,7 +1344,9 @@
       },
       "price": 1890,
       "images": [
-        "/api/content/images/shop/bedding-satin-light-warning.svg?v=2c8dbaa0"
+        "/api/content/images/shop/bedding-satin-light-warning.svg?v=2c8dbaa0",
+        "/api/content/images/shop/bedding-satin-light-warning-back.svg?v=45400ecc",
+        "/api/content/images/shop/bedding-satin-light-warning-detail.svg?v=f1cefd4a"
       ],
       "options": [
         {
@@ -1070,7 +1366,9 @@
               },
               "swatch": "light-warning",
               "images": [
-                "/api/content/images/shop/bedding-satin-light-warning.svg?v=2c8dbaa0"
+                "/api/content/images/shop/bedding-satin-light-warning.svg?v=2c8dbaa0",
+                "/api/content/images/shop/bedding-satin-light-warning-back.svg?v=45400ecc",
+                "/api/content/images/shop/bedding-satin-light-warning-detail.svg?v=f1cefd4a"
               ]
             },
             {
@@ -1082,7 +1380,9 @@
               },
               "swatch": "bright-grey",
               "images": [
-                "/api/content/images/shop/bedding-satin-bright-grey.svg?v=df09f45e"
+                "/api/content/images/shop/bedding-satin-bright-grey.svg?v=df09f45e",
+                "/api/content/images/shop/bedding-satin-bright-grey-back.svg?v=875c8338",
+                "/api/content/images/shop/bedding-satin-bright-grey-detail.svg?v=84dfdd72"
               ]
             },
             {
@@ -1094,7 +1394,9 @@
               },
               "swatch": "secondary",
               "images": [
-                "/api/content/images/shop/bedding-satin-secondary.svg?v=4621bc9b"
+                "/api/content/images/shop/bedding-satin-secondary.svg?v=4621bc9b",
+                "/api/content/images/shop/bedding-satin-secondary-back.svg?v=53ea2363",
+                "/api/content/images/shop/bedding-satin-secondary-detail.svg?v=f171b465"
               ]
             },
             {
@@ -1106,7 +1408,9 @@
               },
               "swatch": "green-button",
               "images": [
-                "/api/content/images/shop/bedding-satin-green-button.svg?v=e9ef9f01"
+                "/api/content/images/shop/bedding-satin-green-button.svg?v=e9ef9f01",
+                "/api/content/images/shop/bedding-satin-green-button-back.svg?v=850451a1",
+                "/api/content/images/shop/bedding-satin-green-button-detail.svg?v=959fb6b0"
               ]
             }
           ]
@@ -1152,7 +1456,61 @@
       "badges": [
         "hit"
       ],
-      "rank": 100
+      "rank": 100,
+      "specs": [
+        {
+          "name": {
+            "uk": "Матеріал",
+            "en": "Material",
+            "de": "Material"
+          },
+          "value": {
+            "uk": "Сатин, 100% бавовна",
+            "en": "Satin, 100% cotton",
+            "de": "Satin, 100 % Baumwolle"
+          }
+        },
+        {
+          "name": {
+            "uk": "У комплекті",
+            "en": "In the set",
+            "de": "Im Set"
+          },
+          "value": {
+            "uk": "Підковдра, простирадло, 2 наволочки",
+            "en": "Duvet cover, sheet, 2 pillowcases",
+            "de": "Bettbezug, Laken, 2 Kissenbezüge"
+          }
+        },
+        {
+          "name": {
+            "uk": "Догляд",
+            "en": "Care",
+            "de": "Pflege"
+          },
+          "value": {
+            "uk": "Прання при 40°",
+            "en": "Wash at 40°",
+            "de": "Wäsche bei 40°"
+          }
+        },
+        {
+          "name": {
+            "uk": "Виробництво",
+            "en": "Made in",
+            "de": "Herstellung"
+          },
+          "value": {
+            "uk": "Україна",
+            "en": "Ukraine",
+            "de": "Ukraine"
+          }
+        }
+      ],
+      "related": [
+        "pillow-cloud",
+        "duvet-allseason"
+      ]
     },
     {
       "id": "duvet-allseason",
@@ -1171,7 +1529,9 @@
       "price": 1650,
       "oldPrice": 1990,
       "images": [
-        "/api/content/images/shop/duvet-allseason-white.svg?v=3faf4e70"
+        "/api/content/images/shop/duvet-allseason-white.svg?v=3faf4e70",
+        "/api/content/images/shop/duvet-allseason-white-back.svg?v=78c8c45a",
+        "/api/content/images/shop/duvet-allseason-white-detail.svg?v=c13f901c"
       ],
       "options": [
         {
@@ -1191,7 +1551,9 @@
               },
               "swatch": "white",
               "images": [
-                "/api/content/images/shop/duvet-allseason-white.svg?v=3faf4e70"
+                "/api/content/images/shop/duvet-allseason-white.svg?v=3faf4e70",
+                "/api/content/images/shop/duvet-allseason-white-back.svg?v=78c8c45a",
+                "/api/content/images/shop/duvet-allseason-white-detail.svg?v=c13f901c"
               ]
             },
             {
@@ -1203,7 +1565,9 @@
               },
               "swatch": "bright-grey",
               "images": [
-                "/api/content/images/shop/duvet-allseason-bright-grey.svg?v=632645c4"
+                "/api/content/images/shop/duvet-allseason-bright-grey.svg?v=632645c4",
+                "/api/content/images/shop/duvet-allseason-bright-grey-back.svg?v=aca934a8",
+                "/api/content/images/shop/duvet-allseason-bright-grey-detail.svg?v=6aee376f"
               ]
             }
           ]
@@ -1267,7 +1631,9 @@
       },
       "price": 590,
       "images": [
-        "/api/content/images/shop/pillow-cloud-white.svg?v=cce33df8"
+        "/api/content/images/shop/pillow-cloud-white.svg?v=cce33df8",
+        "/api/content/images/shop/pillow-cloud-white-back.svg?v=cc9331d2",
+        "/api/content/images/shop/pillow-cloud-white-detail.svg?v=79b6a082"
       ],
       "options": [
         {
@@ -1287,7 +1653,9 @@
               },
               "swatch": "white",
               "images": [
-                "/api/content/images/shop/pillow-cloud-white.svg?v=cce33df8"
+                "/api/content/images/shop/pillow-cloud-white.svg?v=cce33df8",
+                "/api/content/images/shop/pillow-cloud-white-back.svg?v=cc9331d2",
+                "/api/content/images/shop/pillow-cloud-white-detail.svg?v=79b6a082"
               ]
             },
             {
@@ -1299,7 +1667,9 @@
               },
               "swatch": "bright-grey",
               "images": [
-                "/api/content/images/shop/pillow-cloud-bright-grey.svg?v=fee9dcdf"
+                "/api/content/images/shop/pillow-cloud-bright-grey.svg?v=fee9dcdf",
+                "/api/content/images/shop/pillow-cloud-bright-grey-back.svg?v=68e52767",
+                "/api/content/images/shop/pillow-cloud-bright-grey-detail.svg?v=1df8ee94"
               ]
             }
           ]
@@ -1354,7 +1724,9 @@
       },
       "price": 3200,
       "images": [
-        "/api/content/images/shop/lamp-north-light-warning.svg?v=73a89469"
+        "/api/content/images/shop/lamp-north-light-warning.svg?v=73a89469",
+        "/api/content/images/shop/lamp-north-light-warning-back.svg?v=f748ea2f",
+        "/api/content/images/shop/lamp-north-light-warning-detail.svg?v=c5acf0b3"
       ],
       "options": [
         {
@@ -1374,7 +1746,9 @@
               },
               "swatch": "light-warning",
               "images": [
-                "/api/content/images/shop/lamp-north-light-warning.svg?v=73a89469"
+                "/api/content/images/shop/lamp-north-light-warning.svg?v=73a89469",
+                "/api/content/images/shop/lamp-north-light-warning-back.svg?v=f748ea2f",
+                "/api/content/images/shop/lamp-north-light-warning-detail.svg?v=c5acf0b3"
               ]
             },
             {
@@ -1386,13 +1760,57 @@
               },
               "swatch": "dark-grey",
               "images": [
-                "/api/content/images/shop/lamp-north-dark-grey.svg?v=344c6598"
+                "/api/content/images/shop/lamp-north-dark-grey.svg?v=344c6598",
+                "/api/content/images/shop/lamp-north-dark-grey-back.svg?v=4330f21a",
+                "/api/content/images/shop/lamp-north-dark-grey-detail.svg?v=140e7f63"
               ]
             }
           ]
         }
       ],
-      "rank": 45
+      "rank": 45,
+      "specs": [
+        {
+          "name": {
+            "uk": "Висота",
+            "en": "Height",
+            "de": "Höhe"
+          },
+          "value": {
+            "uk": "160 см",
+            "en": "160 cm",
+            "de": "160 cm"
+          }
+        },
+        {
+          "name": {
+            "uk": "Абажур",
+            "en": "Shade",
+            "de": "Schirm"
+          },
+          "value": {
+            "uk": "Льон",
+            "en": "Linen",
+            "de": "Leinen"
+          }
+        },
+        {
+          "name": {
+            "uk": "Лампа",
+            "en": "Bulb",
+            "de": "Leuchtmittel"
+          },
+          "value": {
+            "uk": "E27, до 60 Вт",
+            "en": "E27, up to 60 W",
+            "de": "E27, bis 60 W"
+          }
+        }
+      ],
+      "related": [
+        "lamp-jug",
+        "garland-fireflies"
+      ]
     },
     {
       "id": "lamp-jug",
@@ -1410,7 +1828,9 @@
       },
       "price": 1290,
       "images": [
-        "/api/content/images/shop/lamp-jug-green-button.svg?v=b59f5757"
+        "/api/content/images/shop/lamp-jug-green-button.svg?v=b59f5757",
+        "/api/content/images/shop/lamp-jug-green-button-back.svg?v=085f42ee",
+        "/api/content/images/shop/lamp-jug-green-button-detail.svg?v=ee7bd0a0"
       ],
       "options": [
         {
@@ -1430,7 +1850,9 @@
               },
               "swatch": "green-button",
               "images": [
-                "/api/content/images/shop/lamp-jug-green-button.svg?v=b59f5757"
+                "/api/content/images/shop/lamp-jug-green-button.svg?v=b59f5757",
+                "/api/content/images/shop/lamp-jug-green-button-back.svg?v=085f42ee",
+                "/api/content/images/shop/lamp-jug-green-button-detail.svg?v=ee7bd0a0"
               ]
             },
             {
@@ -1442,7 +1864,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/lamp-jug-blue.svg?v=963b092b"
+                "/api/content/images/shop/lamp-jug-blue.svg?v=963b092b",
+                "/api/content/images/shop/lamp-jug-blue-back.svg?v=7038953d",
+                "/api/content/images/shop/lamp-jug-blue-detail.svg?v=9547b665"
               ]
             },
             {
@@ -1454,7 +1878,9 @@
               },
               "swatch": "warning",
               "images": [
-                "/api/content/images/shop/lamp-jug-warning.svg?v=c1b36b61"
+                "/api/content/images/shop/lamp-jug-warning.svg?v=c1b36b61",
+                "/api/content/images/shop/lamp-jug-warning-back.svg?v=9fe47292",
+                "/api/content/images/shop/lamp-jug-warning-detail.svg?v=b00ad54f"
               ]
             }
           ]
@@ -1482,7 +1908,9 @@
       "price": 450,
       "oldPrice": 590,
       "images": [
-        "/api/content/images/shop/garland-fireflies-yellow.svg?v=0ba3cb0a"
+        "/api/content/images/shop/garland-fireflies-yellow.svg?v=0ba3cb0a",
+        "/api/content/images/shop/garland-fireflies-yellow-back.svg?v=6fc68e03",
+        "/api/content/images/shop/garland-fireflies-yellow-detail.svg?v=fa9d5d9c"
       ],
       "options": [
         {
@@ -1502,7 +1930,9 @@
               },
               "swatch": "yellow",
               "images": [
-                "/api/content/images/shop/garland-fireflies-yellow.svg?v=0ba3cb0a"
+                "/api/content/images/shop/garland-fireflies-yellow.svg?v=0ba3cb0a",
+                "/api/content/images/shop/garland-fireflies-yellow-back.svg?v=6fc68e03",
+                "/api/content/images/shop/garland-fireflies-yellow-detail.svg?v=fa9d5d9c"
               ]
             },
             {
@@ -1514,7 +1944,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/garland-fireflies-blue.svg?v=c8dc411a"
+                "/api/content/images/shop/garland-fireflies-blue.svg?v=c8dc411a",
+                "/api/content/images/shop/garland-fireflies-blue-back.svg?v=2d5c7681",
+                "/api/content/images/shop/garland-fireflies-blue-detail.svg?v=5b269455"
               ]
             },
             {
@@ -1526,7 +1958,9 @@
               },
               "swatch": "error",
               "images": [
-                "/api/content/images/shop/garland-fireflies-error.svg?v=5935f70b"
+                "/api/content/images/shop/garland-fireflies-error.svg?v=5935f70b",
+                "/api/content/images/shop/garland-fireflies-error-back.svg?v=fe791b64",
+                "/api/content/images/shop/garland-fireflies-error-detail.svg?v=ffbcdafb"
               ]
             }
           ]
@@ -1553,7 +1987,9 @@
       },
       "price": 190,
       "images": [
-        "/api/content/images/shop/towel-terry-blue.svg?v=12490399"
+        "/api/content/images/shop/towel-terry-blue.svg?v=12490399",
+        "/api/content/images/shop/towel-terry-blue-back.svg?v=581ba473",
+        "/api/content/images/shop/towel-terry-blue-detail.svg?v=13b86fc7"
       ],
       "options": [
         {
@@ -1573,7 +2009,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/towel-terry-blue.svg?v=12490399"
+                "/api/content/images/shop/towel-terry-blue.svg?v=12490399",
+                "/api/content/images/shop/towel-terry-blue-back.svg?v=581ba473",
+                "/api/content/images/shop/towel-terry-blue-detail.svg?v=13b86fc7"
               ]
             },
             {
@@ -1585,7 +2023,9 @@
               },
               "swatch": "light-warning",
               "images": [
-                "/api/content/images/shop/towel-terry-light-warning.svg?v=cda8ef17"
+                "/api/content/images/shop/towel-terry-light-warning.svg?v=cda8ef17",
+                "/api/content/images/shop/towel-terry-light-warning-back.svg?v=16c15b0f",
+                "/api/content/images/shop/towel-terry-light-warning-detail.svg?v=c6dd349b"
               ]
             },
             {
@@ -1597,7 +2037,9 @@
               },
               "swatch": "green-button",
               "images": [
-                "/api/content/images/shop/towel-terry-green-button.svg?v=e25306cb"
+                "/api/content/images/shop/towel-terry-green-button.svg?v=e25306cb",
+                "/api/content/images/shop/towel-terry-green-button-back.svg?v=e7a16cc7",
+                "/api/content/images/shop/towel-terry-green-button-detail.svg?v=97d9ede0"
               ]
             },
             {
@@ -1609,7 +2051,9 @@
               },
               "swatch": "error",
               "images": [
-                "/api/content/images/shop/towel-terry-error.svg?v=1606fd73"
+                "/api/content/images/shop/towel-terry-error.svg?v=1606fd73",
+                "/api/content/images/shop/towel-terry-error-back.svg?v=92f82592",
+                "/api/content/images/shop/towel-terry-error-detail.svg?v=0b4ca768"
               ]
             }
           ]
@@ -1673,7 +2117,9 @@
       },
       "price": 1350,
       "images": [
-        "/api/content/images/shop/robe-waffle-white.svg?v=3151eed4"
+        "/api/content/images/shop/robe-waffle-white.svg?v=3151eed4",
+        "/api/content/images/shop/robe-waffle-white-back.svg?v=1d4671cc",
+        "/api/content/images/shop/robe-waffle-white-detail.svg?v=c62ebb72"
       ],
       "options": [
         {
@@ -1693,7 +2139,9 @@
               },
               "swatch": "white",
               "images": [
-                "/api/content/images/shop/robe-waffle-white.svg?v=3151eed4"
+                "/api/content/images/shop/robe-waffle-white.svg?v=3151eed4",
+                "/api/content/images/shop/robe-waffle-white-back.svg?v=1d4671cc",
+                "/api/content/images/shop/robe-waffle-white-detail.svg?v=c62ebb72"
               ]
             },
             {
@@ -1705,7 +2153,9 @@
               },
               "swatch": "bright-grey",
               "images": [
-                "/api/content/images/shop/robe-waffle-bright-grey.svg?v=8f723bb2"
+                "/api/content/images/shop/robe-waffle-bright-grey.svg?v=8f723bb2",
+                "/api/content/images/shop/robe-waffle-bright-grey-back.svg?v=1c0cbefb",
+                "/api/content/images/shop/robe-waffle-bright-grey-detail.svg?v=00ef3f2f"
               ]
             },
             {
@@ -1717,7 +2167,9 @@
               },
               "swatch": "secondary",
               "images": [
-                "/api/content/images/shop/robe-waffle-secondary.svg?v=2ce77f6e"
+                "/api/content/images/shop/robe-waffle-secondary.svg?v=2ce77f6e",
+                "/api/content/images/shop/robe-waffle-secondary-back.svg?v=76d52bc8",
+                "/api/content/images/shop/robe-waffle-secondary-detail.svg?v=f480a4fd"
               ]
             }
           ]
@@ -1767,7 +2219,9 @@
       },
       "price": 420,
       "images": [
-        "/api/content/images/shop/hood-bear-yellow.svg?v=d90b40a4"
+        "/api/content/images/shop/hood-bear-yellow.svg?v=d90b40a4",
+        "/api/content/images/shop/hood-bear-yellow-back.svg?v=3ca5ec01",
+        "/api/content/images/shop/hood-bear-yellow-detail.svg?v=4180c02c"
       ],
       "options": [
         {
@@ -1787,7 +2241,9 @@
               },
               "swatch": "yellow",
               "images": [
-                "/api/content/images/shop/hood-bear-yellow.svg?v=d90b40a4"
+                "/api/content/images/shop/hood-bear-yellow.svg?v=d90b40a4",
+                "/api/content/images/shop/hood-bear-yellow-back.svg?v=3ca5ec01",
+                "/api/content/images/shop/hood-bear-yellow-detail.svg?v=4180c02c"
               ]
             },
             {
@@ -1799,7 +2255,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/hood-bear-blue.svg?v=f4959180"
+                "/api/content/images/shop/hood-bear-blue.svg?v=f4959180",
+                "/api/content/images/shop/hood-bear-blue-back.svg?v=551d1fa6",
+                "/api/content/images/shop/hood-bear-blue-detail.svg?v=a70d9260"
               ]
             },
             {
@@ -1811,7 +2269,9 @@
               },
               "swatch": "green-button",
               "images": [
-                "/api/content/images/shop/hood-bear-green-button.svg?v=000336ea"
+                "/api/content/images/shop/hood-bear-green-button.svg?v=000336ea",
+                "/api/content/images/shop/hood-bear-green-button-back.svg?v=8310ac0a",
+                "/api/content/images/shop/hood-bear-green-button-detail.svg?v=6df9d146"
               ]
             }
           ]
@@ -1838,7 +2298,9 @@
       },
       "price": 680,
       "images": [
-        "/api/content/images/shop/vase-wave-blue.svg?v=79750e3e"
+        "/api/content/images/shop/vase-wave-blue.svg?v=79750e3e",
+        "/api/content/images/shop/vase-wave-blue-back.svg?v=690aeee3",
+        "/api/content/images/shop/vase-wave-blue-detail.svg?v=67cde7c1"
       ],
       "options": [
         {
@@ -1858,7 +2320,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/vase-wave-blue.svg?v=79750e3e"
+                "/api/content/images/shop/vase-wave-blue.svg?v=79750e3e",
+                "/api/content/images/shop/vase-wave-blue-back.svg?v=690aeee3",
+                "/api/content/images/shop/vase-wave-blue-detail.svg?v=67cde7c1"
               ]
             },
             {
@@ -1870,7 +2334,9 @@
               },
               "swatch": "light-warning",
               "images": [
-                "/api/content/images/shop/vase-wave-light-warning.svg?v=06435617"
+                "/api/content/images/shop/vase-wave-light-warning.svg?v=06435617",
+                "/api/content/images/shop/vase-wave-light-warning-back.svg?v=e96114de",
+                "/api/content/images/shop/vase-wave-light-warning-detail.svg?v=72c407a1"
               ]
             },
             {
@@ -1882,7 +2348,9 @@
               },
               "swatch": "dark-grey",
               "images": [
-                "/api/content/images/shop/vase-wave-dark-grey.svg?v=ddf0883e"
+                "/api/content/images/shop/vase-wave-dark-grey.svg?v=ddf0883e",
+                "/api/content/images/shop/vase-wave-dark-grey-back.svg?v=4f7ce239",
+                "/api/content/images/shop/vase-wave-dark-grey-detail.svg?v=36c6ea59"
               ]
             }
           ]
@@ -1906,7 +2374,9 @@
       },
       "price": 360,
       "images": [
-        "/api/content/images/shop/candles-three-light-warning.svg?v=aa029e92"
+        "/api/content/images/shop/candles-three-light-warning.svg?v=aa029e92",
+        "/api/content/images/shop/candles-three-light-warning-back.svg?v=0e0ba32a",
+        "/api/content/images/shop/candles-three-light-warning-detail.svg?v=667cade4"
       ],
       "options": [
         {
@@ -1926,7 +2396,9 @@
               },
               "swatch": "light-warning",
               "images": [
-                "/api/content/images/shop/candles-three-light-warning.svg?v=aa029e92"
+                "/api/content/images/shop/candles-three-light-warning.svg?v=aa029e92",
+                "/api/content/images/shop/candles-three-light-warning-back.svg?v=0e0ba32a",
+                "/api/content/images/shop/candles-three-light-warning-detail.svg?v=667cade4"
               ]
             },
             {
@@ -1938,7 +2410,9 @@
               },
               "swatch": "bright-grey",
               "images": [
-                "/api/content/images/shop/candles-three-bright-grey.svg?v=008fe054"
+                "/api/content/images/shop/candles-three-bright-grey.svg?v=008fe054",
+                "/api/content/images/shop/candles-three-bright-grey-back.svg?v=ee5b0793",
+                "/api/content/images/shop/candles-three-bright-grey-detail.svg?v=947a015f"
               ]
             }
           ]
@@ -1981,7 +2455,37 @@
       "badges": [
         "hit"
       ],
-      "rank": 82
+      "rank": 82,
+      "specs": [
+        {
+          "name": {
+            "uk": "Матеріал",
+            "en": "Material",
+            "de": "Material"
+          },
+          "value": {
+            "uk": "Соєвий віск",
+            "en": "Soy wax",
+            "de": "Sojawachs"
+          }
+        },
+        {
+          "name": {
+            "uk": "Горять",
+            "en": "Burning time",
+            "de": "Brenndauer"
+          },
+          "value": {
+            "uk": "До 30 годин",
+            "en": "Up to 30 hours",
+            "de": "Bis zu 30 Stunden"
+          }
+        }
+      ],
+      "related": [
+        "vase-wave",
+        "set-evening"
+      ]
     },
     {
       "id": "frame-photo",
@@ -1999,7 +2503,9 @@
       },
       "price": 160,
       "images": [
-        "/api/content/images/shop/frame-photo-warning.svg?v=0a81f0e1"
+        "/api/content/images/shop/frame-photo-warning.svg?v=0a81f0e1",
+        "/api/content/images/shop/frame-photo-warning-back.svg?v=74b41590",
+        "/api/content/images/shop/frame-photo-warning-detail.svg?v=30a13902"
       ],
       "options": [
         {
@@ -2019,7 +2525,9 @@
               },
               "swatch": "warning",
               "images": [
-                "/api/content/images/shop/frame-photo-warning.svg?v=0a81f0e1"
+                "/api/content/images/shop/frame-photo-warning.svg?v=0a81f0e1",
+                "/api/content/images/shop/frame-photo-warning-back.svg?v=74b41590",
+                "/api/content/images/shop/frame-photo-warning-detail.svg?v=30a13902"
               ]
             },
             {
@@ -2031,7 +2539,9 @@
               },
               "swatch": "dark-grey",
               "images": [
-                "/api/content/images/shop/frame-photo-dark-grey.svg?v=cbe965df"
+                "/api/content/images/shop/frame-photo-dark-grey.svg?v=cbe965df",
+                "/api/content/images/shop/frame-photo-dark-grey-back.svg?v=b3ab92a6",
+                "/api/content/images/shop/frame-photo-dark-grey-detail.svg?v=2b4d4805"
               ]
             },
             {
@@ -2043,7 +2553,9 @@
               },
               "swatch": "white",
               "images": [
-                "/api/content/images/shop/frame-photo-white.svg?v=a47e4c3a"
+                "/api/content/images/shop/frame-photo-white.svg?v=a47e4c3a",
+                "/api/content/images/shop/frame-photo-white-back.svg?v=6b1c035d",
+                "/api/content/images/shop/frame-photo-white-detail.svg?v=d531fedb"
               ]
             }
           ]
@@ -2104,7 +2616,9 @@
       },
       "price": 520,
       "images": [
-        "/api/content/images/shop/bear-quiet-warning.svg?v=2cead5ba"
+        "/api/content/images/shop/bear-quiet-warning.svg?v=2cead5ba",
+        "/api/content/images/shop/bear-quiet-warning-back.svg?v=f5854897",
+        "/api/content/images/shop/bear-quiet-warning-detail.svg?v=6a37373d"
       ],
       "options": [
         {
@@ -2124,7 +2638,9 @@
               },
               "swatch": "warning",
               "images": [
-                "/api/content/images/shop/bear-quiet-warning.svg?v=2cead5ba"
+                "/api/content/images/shop/bear-quiet-warning.svg?v=2cead5ba",
+                "/api/content/images/shop/bear-quiet-warning-back.svg?v=f5854897",
+                "/api/content/images/shop/bear-quiet-warning-detail.svg?v=6a37373d"
               ]
             },
             {
@@ -2136,7 +2652,9 @@
               },
               "swatch": "bright-grey",
               "images": [
-                "/api/content/images/shop/bear-quiet-bright-grey.svg?v=bc783194"
+                "/api/content/images/shop/bear-quiet-bright-grey.svg?v=bc783194",
+                "/api/content/images/shop/bear-quiet-bright-grey-back.svg?v=b985905b",
+                "/api/content/images/shop/bear-quiet-bright-grey-detail.svg?v=6fa1add6"
               ]
             },
             {
@@ -2148,7 +2666,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/bear-quiet-blue.svg?v=ed30ec76"
+                "/api/content/images/shop/bear-quiet-blue.svg?v=ed30ec76",
+                "/api/content/images/shop/bear-quiet-blue-back.svg?v=6da7662b",
+                "/api/content/images/shop/bear-quiet-blue-detail.svg?v=9c4497ab"
               ]
             }
           ]
@@ -2157,7 +2677,49 @@
       "badges": [
         "hit"
       ],
-      "rank": 78
+      "rank": 78,
+      "specs": [
+        {
+          "name": {
+            "uk": "Розміри",
+            "en": "Dimensions",
+            "de": "Maße"
+          },
+          "value": {
+            "uk": "30 см",
+            "en": "30 cm",
+            "de": "30 cm"
+          }
+        },
+        {
+          "name": {
+            "uk": "Вік",
+            "en": "Age",
+            "de": "Alter"
+          },
+          "value": {
+            "uk": "Від народження",
+            "en": "From birth",
+            "de": "Ab Geburt"
+          }
+        },
+        {
+          "name": {
+            "uk": "Догляд",
+            "en": "Care",
+            "de": "Pflege"
+          },
+          "value": {
+            "uk": "Прання при 30°",
+            "en": "Wash at 30°",
+            "de": "Wäsche bei 30°"
+          }
+        }
+      ],
+      "related": [
+        "hood-bear",
+        "book-home"
+      ]
     },
     {
       "id": "blocks-abc",
@@ -2175,7 +2737,9 @@
       },
       "price": 380,
       "images": [
-        "/api/content/images/shop/blocks-abc-error.svg?v=33d3159e"
+        "/api/content/images/shop/blocks-abc-error.svg?v=33d3159e",
+        "/api/content/images/shop/blocks-abc-error-back.svg?v=8ebf35a7",
+        "/api/content/images/shop/blocks-abc-error-detail.svg?v=1ff78e78"
       ],
       "options": [
         {
@@ -2195,7 +2759,9 @@
               },
               "swatch": "error",
               "images": [
-                "/api/content/images/shop/blocks-abc-error.svg?v=33d3159e"
+                "/api/content/images/shop/blocks-abc-error.svg?v=33d3159e",
+                "/api/content/images/shop/blocks-abc-error-back.svg?v=8ebf35a7",
+                "/api/content/images/shop/blocks-abc-error-detail.svg?v=1ff78e78"
               ]
             },
             {
@@ -2207,7 +2773,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/blocks-abc-blue.svg?v=4cbd7e7b"
+                "/api/content/images/shop/blocks-abc-blue.svg?v=4cbd7e7b",
+                "/api/content/images/shop/blocks-abc-blue-back.svg?v=0d62e3ec",
+                "/api/content/images/shop/blocks-abc-blue-detail.svg?v=4cd2d86e"
               ]
             }
           ]
@@ -2234,7 +2802,9 @@
       },
       "price": 260,
       "images": [
-        "/api/content/images/shop/book-home-secondary.svg?v=04c639bd"
+        "/api/content/images/shop/book-home-secondary.svg?v=04c639bd",
+        "/api/content/images/shop/book-home-secondary-back.svg?v=f904b8eb",
+        "/api/content/images/shop/book-home-secondary-detail.svg?v=24f4dfba"
       ],
       "stock": 4,
       "rank": 44
@@ -2255,7 +2825,9 @@
       },
       "price": 120,
       "images": [
-        "/api/content/images/shop/ornament-ball-error.svg?v=8b18d26a"
+        "/api/content/images/shop/ornament-ball-error.svg?v=8b18d26a",
+        "/api/content/images/shop/ornament-ball-error-back.svg?v=6b726966",
+        "/api/content/images/shop/ornament-ball-error-detail.svg?v=0c4c805d"
       ],
       "options": [
         {
@@ -2275,7 +2847,9 @@
               },
               "swatch": "error",
               "images": [
-                "/api/content/images/shop/ornament-ball-error.svg?v=8b18d26a"
+                "/api/content/images/shop/ornament-ball-error.svg?v=8b18d26a",
+                "/api/content/images/shop/ornament-ball-error-back.svg?v=6b726966",
+                "/api/content/images/shop/ornament-ball-error-detail.svg?v=0c4c805d"
               ]
             },
             {
@@ -2287,7 +2861,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/ornament-ball-blue.svg?v=699162a2"
+                "/api/content/images/shop/ornament-ball-blue.svg?v=699162a2",
+                "/api/content/images/shop/ornament-ball-blue-back.svg?v=77a18e19",
+                "/api/content/images/shop/ornament-ball-blue-detail.svg?v=d7853138"
               ]
             },
             {
@@ -2299,7 +2875,9 @@
               },
               "swatch": "yellow",
               "images": [
-                "/api/content/images/shop/ornament-ball-yellow.svg?v=db17e0bc"
+                "/api/content/images/shop/ornament-ball-yellow.svg?v=db17e0bc",
+                "/api/content/images/shop/ornament-ball-yellow-back.svg?v=11877746",
+                "/api/content/images/shop/ornament-ball-yellow-detail.svg?v=d59e02d0"
               ]
             },
             {
@@ -2311,7 +2889,9 @@
               },
               "swatch": "green",
               "images": [
-                "/api/content/images/shop/ornament-ball-green.svg?v=824414af"
+                "/api/content/images/shop/ornament-ball-green.svg?v=824414af",
+                "/api/content/images/shop/ornament-ball-green-back.svg?v=d6ee4179",
+                "/api/content/images/shop/ornament-ball-green-detail.svg?v=8344b059"
               ]
             }
           ]
@@ -2338,7 +2918,9 @@
       },
       "price": 690,
       "images": [
-        "/api/content/images/shop/wreath-christmas-green.svg?v=652a111c"
+        "/api/content/images/shop/wreath-christmas-green.svg?v=652a111c",
+        "/api/content/images/shop/wreath-christmas-green-back.svg?v=e783352e",
+        "/api/content/images/shop/wreath-christmas-green-detail.svg?v=eb2224fa"
       ],
       "rank": 46
     },
@@ -2359,7 +2941,9 @@
       "price": 980,
       "oldPrice": 1290,
       "images": [
-        "/api/content/images/shop/basket-picnic-warning.svg?v=8c0b8a4b"
+        "/api/content/images/shop/basket-picnic-warning.svg?v=8c0b8a4b",
+        "/api/content/images/shop/basket-picnic-warning-back.svg?v=8b92dda2",
+        "/api/content/images/shop/basket-picnic-warning-detail.svg?v=a07e6611"
       ],
       "badges": [
         "sale"
@@ -2382,7 +2966,9 @@
       },
       "price": 150,
       "images": [
-        "/api/content/images/shop/box-bow-error.svg?v=5847d1eb"
+        "/api/content/images/shop/box-bow-error.svg?v=5847d1eb",
+        "/api/content/images/shop/box-bow-error-back.svg?v=4e2edde1",
+        "/api/content/images/shop/box-bow-error-detail.svg?v=58d62b93"
       ],
       "options": [
         {
@@ -2402,7 +2988,9 @@
               },
               "swatch": "error",
               "images": [
-                "/api/content/images/shop/box-bow-error.svg?v=5847d1eb"
+                "/api/content/images/shop/box-bow-error.svg?v=5847d1eb",
+                "/api/content/images/shop/box-bow-error-back.svg?v=4e2edde1",
+                "/api/content/images/shop/box-bow-error-detail.svg?v=58d62b93"
               ]
             },
             {
@@ -2414,7 +3002,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/box-bow-blue.svg?v=19562203"
+                "/api/content/images/shop/box-bow-blue.svg?v=19562203",
+                "/api/content/images/shop/box-bow-blue-back.svg?v=b29ced45",
+                "/api/content/images/shop/box-bow-blue-detail.svg?v=4f4abe99"
               ]
             },
             {
@@ -2426,7 +3016,9 @@
               },
               "swatch": "green",
               "images": [
-                "/api/content/images/shop/box-bow-green.svg?v=c75573b9"
+                "/api/content/images/shop/box-bow-green.svg?v=c75573b9",
+                "/api/content/images/shop/box-bow-green-back.svg?v=9deae6a2",
+                "/api/content/images/shop/box-bow-green-detail.svg?v=a56d6b65"
               ]
             },
             {
@@ -2438,7 +3030,9 @@
               },
               "swatch": "special",
               "images": [
-                "/api/content/images/shop/box-bow-special.svg?v=52f6fd36"
+                "/api/content/images/shop/box-bow-special.svg?v=52f6fd36",
+                "/api/content/images/shop/box-bow-special-back.svg?v=3b2cd33d",
+                "/api/content/images/shop/box-bow-special-detail.svg?v=826db79f"
               ]
             }
           ]
@@ -2462,7 +3056,9 @@
       },
       "price": 1190,
       "images": [
-        "/api/content/images/shop/set-evening-secondary.svg?v=98fc41a5"
+        "/api/content/images/shop/set-evening-secondary.svg?v=98fc41a5",
+        "/api/content/images/shop/set-evening-secondary-back.svg?v=61b0ec85",
+        "/api/content/images/shop/set-evening-secondary-detail.svg?v=bb7445d1"
       ],
       "badges": [
         "hit"
@@ -2485,7 +3081,9 @@
       },
       "price": 500,
       "images": [
-        "/api/content/images/shop/card-gift-primary.svg?v=50b22a6d"
+        "/api/content/images/shop/card-gift-primary.svg?v=50b22a6d",
+        "/api/content/images/shop/card-gift-primary-back.svg?v=8b5ab902",
+        "/api/content/images/shop/card-gift-primary-detail.svg?v=e68d9341"
       ],
       "options": [
         {
@@ -2544,7 +3142,9 @@
       },
       "price": 540,
       "images": [
-        "/api/content/images/shop/boxes-three-bright-grey.svg?v=264dccf1"
+        "/api/content/images/shop/boxes-three-bright-grey.svg?v=264dccf1",
+        "/api/content/images/shop/boxes-three-bright-grey-back.svg?v=d2350e12",
+        "/api/content/images/shop/boxes-three-bright-grey-detail.svg?v=5f9997fc"
       ],
       "options": [
         {
@@ -2564,7 +3164,9 @@
               },
               "swatch": "bright-grey",
               "images": [
-                "/api/content/images/shop/boxes-three-bright-grey.svg?v=264dccf1"
+                "/api/content/images/shop/boxes-three-bright-grey.svg?v=264dccf1",
+                "/api/content/images/shop/boxes-three-bright-grey-back.svg?v=d2350e12",
+                "/api/content/images/shop/boxes-three-bright-grey-detail.svg?v=5f9997fc"
               ]
             },
             {
@@ -2576,7 +3178,9 @@
               },
               "swatch": "light-warning",
               "images": [
-                "/api/content/images/shop/boxes-three-light-warning.svg?v=fbe316fe"
+                "/api/content/images/shop/boxes-three-light-warning.svg?v=fbe316fe",
+                "/api/content/images/shop/boxes-three-light-warning-back.svg?v=de4ead97",
+                "/api/content/images/shop/boxes-three-light-warning-detail.svg?v=7e27a921"
               ]
             },
             {
@@ -2588,7 +3192,9 @@
               },
               "swatch": "blue",
               "images": [
-                "/api/content/images/shop/boxes-three-blue.svg?v=3638a62e"
+                "/api/content/images/shop/boxes-three-blue.svg?v=3638a62e",
+                "/api/content/images/shop/boxes-three-blue-back.svg?v=ed0edaa4",
+                "/api/content/images/shop/boxes-three-blue-detail.svg?v=4ad21f8d"
               ]
             }
           ]
@@ -2612,7 +3218,9 @@
       },
       "price": 610,
       "images": [
-        "/api/content/images/shop/basket-woven-warning.svg?v=e1c548a1"
+        "/api/content/images/shop/basket-woven-warning.svg?v=e1c548a1",
+        "/api/content/images/shop/basket-woven-warning-back.svg?v=8a801f6b",
+        "/api/content/images/shop/basket-woven-warning-detail.svg?v=ec85551d"
       ],
       "options": [
         {
@@ -2632,7 +3240,9 @@
               },
               "swatch": "warning",
               "images": [
-                "/api/content/images/shop/basket-woven-warning.svg?v=e1c548a1"
+                "/api/content/images/shop/basket-woven-warning.svg?v=e1c548a1",
+                "/api/content/images/shop/basket-woven-warning-back.svg?v=8a801f6b",
+                "/api/content/images/shop/basket-woven-warning-detail.svg?v=ec85551d"
               ]
             },
             {
@@ -2644,7 +3254,9 @@
               },
               "swatch": "light-warning",
               "images": [
-                "/api/content/images/shop/basket-woven-light-warning.svg?v=870d2e96"
+                "/api/content/images/shop/basket-woven-light-warning.svg?v=870d2e96",
+                "/api/content/images/shop/basket-woven-light-warning-back.svg?v=047ea620",
+                "/api/content/images/shop/basket-woven-light-warning-detail.svg?v=2b7b5168"
               ]
             },
             {
@@ -2656,7 +3268,9 @@
               },
               "swatch": "dark-grey",
               "images": [
-                "/api/content/images/shop/basket-woven-dark-grey.svg?v=fcdabb7d"
+                "/api/content/images/shop/basket-woven-dark-grey.svg?v=fcdabb7d",
+                "/api/content/images/shop/basket-woven-dark-grey-back.svg?v=f4ca1861",
+                "/api/content/images/shop/basket-woven-dark-grey-detail.svg?v=072d5ecd"
               ]
             }
           ]
@@ -2683,7 +3297,9 @@
       },
       "price": 330,
       "images": [
-        "/api/content/images/shop/hangers-wood-warning.svg?v=60915a61"
+        "/api/content/images/shop/hangers-wood-warning.svg?v=60915a61",
+        "/api/content/images/shop/hangers-wood-warning-back.svg?v=ab0c3392",
+        "/api/content/images/shop/hangers-wood-warning-detail.svg?v=18538dd6"
       ],
       "options": [
         {
@@ -2703,7 +3319,9 @@
               },
               "swatch": "warning",
               "images": [
-                "/api/content/images/shop/hangers-wood-warning.svg?v=60915a61"
+                "/api/content/images/shop/hangers-wood-warning.svg?v=60915a61",
+                "/api/content/images/shop/hangers-wood-warning-back.svg?v=ab0c3392",
+                "/api/content/images/shop/hangers-wood-warning-detail.svg?v=18538dd6"
               ]
             },
             {
@@ -2715,7 +3333,9 @@
               },
               "swatch": "black",
               "images": [
-                "/api/content/images/shop/hangers-wood-black.svg?v=580cde64"
+                "/api/content/images/shop/hangers-wood-black.svg?v=580cde64",
+                "/api/content/images/shop/hangers-wood-black-back.svg?v=bd4064c6",
+                "/api/content/images/shop/hangers-wood-black-detail.svg?v=c6890092"
               ]
             }
           ]

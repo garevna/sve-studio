@@ -1,14 +1,19 @@
 <script lang="ts" setup>
-  import type { Banner, GlobalSettingsModel } from '@/types/GlobalSettingsModel'
+  import type { SphereColors, SpherePanel } from '@/components/verf-entry/sphere-scene'
+  import type { Banner, GlobalSettingsModel, SiteRequisites } from '@/types/GlobalSettingsModel'
   import { computed, onMounted, ref, watch } from 'vue'
+  import { useRoute, useRouter } from 'vue-router'
   import ImageEditor from '@/components/editors/ImageEditor.vue'
   import BannerTextsEditor from '@/components/special/BannerTextsEditor.vue'
   import ContactsSettings from '@/components/special/ContactsSettings.vue'
   import EditorPageHeader from '@/components/special/EditorPageHeader.vue'
   import EditorSaveBar from '@/components/special/EditorSaveBar.vue'
-  import FontSpecField from '@/components/special/FontSpecField.vue'
+  import FontPicker from '@/components/special/FontPicker.vue'
+  import VerfSphere from '@/components/verf-entry/VerfSphere.vue'
   import { provideEditorMode } from '@/composables/useEditorMode'
   import { setSiteContacts } from '@/composables/useSiteContacts'
+  import { NEON_PALETTE } from '@/configs/neon-palette'
+  import { CONTACT_ICONS } from '@/configs/site-contacts'
   import { SOCIAL_NETWORK_LABELS, SOCIAL_NETWORKS } from '@/configs/social-networks'
   import { t } from '@/i18n'
   import { useAjaxStore } from '@/stores/ajax'
@@ -17,7 +22,7 @@
   import { BANNER_MAX_WIDTH, fitImage } from '@/utils/fit-image'
   import { defaultSiteLocale, isLocaleCode, localeDisplayName, setSiteLocales, siteLocales } from '@/utils/locale-text'
   import { readImageFile } from '@/utils/read-image-file'
-  import { accentFontsOf, applyThemeFonts } from '@/utils/theme-fonts'
+  import { accentFontsOf, applyThemeFonts, parseFontSpec } from '@/utils/theme-fonts'
   import { uploadImage } from '@/utils/upload-image'
 
   const ajaxStore = useAjaxStore()
@@ -102,15 +107,10 @@
     settings.value.accentFonts = list
     delete settings.value.accentFont
   }
-  function setAccentFont (index: number, value: string) {
-    setAccentFonts(accentFonts.value.map((font, at) => at === index ? value : font))
-  }
-  function removeAccentFont (index: number) {
-    setAccentFonts(accentFonts.value.filter((_, at) => at !== index))
-  }
-  function addAccentFont () {
-    setAccentFonts([...accentFonts.value, ''])
-  }
+  const accentFontsModel = computed({
+    get: () => accentFonts.value,
+    set: setAccentFonts,
+  })
 
   watch(() => [settings.value?.font, settings.value?.accentFont, settings.value?.accentFonts], () => {
     if (fontTimer) clearTimeout(fontTimer)
@@ -214,6 +214,102 @@
     settings.value.banerSlides = settings.value.banerSlides.filter((_, i) => i !== index)
   }
 
+  // ---- the sphere of panels: one for every part of global.json ----
+  // The page opens on the sphere (VerfSphere); a panel opens its room
+  // (?room=fonts) - the part's own fields, nothing else. Back from a room,
+  // the sphere faces the same panel (?front=).
+  const route = useRoute()
+  const router = useRouter()
+  type Room = 'company' | 'requisites' | 'fonts' | 'languages' | 'logo' | 'contacts' | 'social' | 'banner'
+  const ROOMS: { id: Room, icon: string, color: string }[] = [
+    { id: 'company', icon: 'mdi-domain', color: 'blue' },
+    { id: 'requisites', icon: 'mdi-file-certificate-outline', color: 'light-green' },
+    { id: 'fonts', icon: 'mdi-format-font', color: 'primary' },
+    { id: 'languages', icon: 'mdi-translate', color: 'yellow' },
+    { id: 'logo', icon: 'mdi-image-outline', color: 'special' },
+    { id: 'contacts', icon: 'mdi-card-account-phone-outline', color: 'blue' },
+    { id: 'social', icon: 'mdi-share-variant-outline', color: 'light-green' },
+    { id: 'banner', icon: 'mdi-view-carousel-outline', color: 'dark-grey' },
+  ]
+  // the fonts are not the content manager's (see advancedFields)
+  const rooms = computed(() => ROOMS.filter(item => item.id !== 'fonts' || advancedFields.value))
+  const room = computed<Room | null>(() => rooms.value.find(item => item.id === route.query.room)?.id ?? null)
+  const front = ref<string | null>(typeof route.query.front === 'string' ? route.query.front : null)
+  function openRoom (id: string) {
+    void router.push({ query: { room: id } })
+  }
+  const roomTitle = computed(() => (room.value ? t(`generalSettings.panels.${room.value}.title`) : t('common.generalSettings')))
+
+  // the sphere's own lights: the «Неон» palette, whatever the site wears
+  const light = (key: string) => NEON_PALETTE[key] ?? NEON_PALETTE.blue!
+  const sphereColors: SphereColors = { line: light('primary'), belt: light('blue') }
+  const sceneStyle = {
+    '--entry-deep': light('homefone'),
+    '--entry-bg': light('main-background'),
+    '--entry-ink': light('black'),
+    '--entry-muted': light('dark-grey'),
+    '--entry-line': light('grey'),
+    '--entry-glass': light('secondary'),
+  }
+
+  // ---- the owner's details (global.json requisites) ----
+  const REQUISITES: { key: keyof SiteRequisites, hint?: string }[] = [
+    { key: 'taxId' },
+    { key: 'iban', hint: 'UA00 0000 0000 0000 0000 0000 000' },
+    { key: 'bank' },
+    { key: 'address' },
+    { key: 'taxStatus', hint: 'requisites.taxStatusHint' },
+    { key: 'signatory', hint: 'requisites.signatoryHint' },
+  ]
+  const requisitesFilled = computed(() => REQUISITES.filter(item => settings.value?.requisites?.[item.key]?.trim()).length)
+  function setRequisite (key: keyof SiteRequisites, value: string) {
+    if (settings.value) settings.value.requisites = { ...settings.value.requisites, [key]: value }
+  }
+
+  // what each panel shows of its part, at a glance
+  const fontFamilies = computed(() => [settings.value?.font, ...accentFonts.value].map(spec => parseFontSpec(spec)?.name).filter((name): name is string => !!name))
+  const socialSet = computed(() => SOCIAL_NETWORKS.filter(name => settings.value?.links?.[name]?.trim()))
+  const SOCIAL_ICONS: Record<string, string> = {
+    facebook: 'mdi-facebook',
+    instagram: 'mdi-instagram',
+    tiktok: 'mdi-music-note',
+    linkedin: 'mdi-linkedin',
+    github: 'mdi-github',
+    whatsApp: 'mdi-whatsapp',
+    viber: 'mdi-phone-in-talk-outline',
+    telegram: 'mdi-send',
+  }
+  const panels = computed<SpherePanel[]>(() => {
+    const value = settings.value
+    const state: Record<Room, { text: string, icon: string, badge?: string }> = {
+      company: { text: value?.provider || t('generalSettings.state.noName'), icon: value?.provider ? 'mdi-check-circle-outline' : 'mdi-alert-circle-outline' },
+      requisites: requisitesFilled.value > 0
+        ? { text: t('generalSettings.state.filled', { n: requisitesFilled.value, total: REQUISITES.length }), icon: 'mdi-file-document-check-outline' }
+        : { text: t('generalSettings.state.empty'), icon: 'mdi-alert-circle-outline', badge: t('generalSettings.state.new') },
+      fonts: { text: fontFamilies.value.join(' · '), icon: 'mdi-format-letter-case' },
+      languages: { text: siteLocalesModel.value.join(' · '), icon: 'mdi-earth' },
+      logo: value?.logo?.src
+        ? { text: t('generalSettings.state.logoSet'), icon: 'mdi-check-circle-outline' }
+        : { text: t('generalSettings.state.logoEmpty'), icon: 'mdi-alert-circle-outline' },
+      contacts: { text: t('generalSettings.state.contacts', { n: contactsModel.value.length }), icon: 'mdi-phone-outline' },
+      social: { text: t('generalSettings.state.social', { n: socialSet.value.length }), icon: 'mdi-link-variant' },
+      banner: {
+        text: value?.banerSlides?.length ? t('generalSettings.state.slides', { n: value.banerSlides.length }) : t('generalSettings.state.oneBanner'),
+        icon: 'mdi-image-multiple-outline',
+      },
+    }
+    return rooms.value.map(item => ({
+      id: item.id,
+      icon: item.icon,
+      color: item.color,
+      title: t(`generalSettings.panels.${item.id}.title`),
+      about: t(`generalSettings.panels.${item.id}.about`),
+      state: state[item.id].text,
+      stateIcon: state[item.id].icon,
+      badge: state[item.id].badge,
+    }))
+  })
+
   async function save () {
     if (!settings.value) return
     saving.value = true
@@ -248,201 +344,263 @@
 
 <template>
   <v-app>
-    <v-main class="editor-page">
-      <EditorPageHeader back-to="/" detail="global.json" :title="t('common.generalSettings')" />
+    <v-main :class="room ? 'editor-page' : 'settings-scene-main'">
+      <EditorPageHeader
+        :back-to="room ? `/general-settings?front=${room}` : '/'"
+        detail="global.json"
+        :standalone="!room"
+        :title="roomTitle"
+      >
+        <template v-if="!room && dirty" #actions>
+          <v-btn
+            color="primary"
+            :loading="saving"
+            prepend-icon="mdi-content-save"
+            variant="elevated"
+            @click="save"
+          >
+            {{ t('common.save') }}
+          </v-btn>
+        </template>
+      </EditorPageHeader>
 
       <v-progress-linear v-if="loading" color="primary" indeterminate />
 
       <template v-else-if="settings">
-        <v-row>
-          <v-col cols="12">
-            <v-text-field
-              v-model="settings.provider"
-              :label="t('common.companyName')"
-              variant="outlined"
-            />
-          </v-col>
-        </v-row>
-        <p class="editor-section-hint">{{ t('generalSettings.legalNameHint') }}</p>
-        <v-row>
-          <v-col v-for="locale of siteLocalesModel" :key="locale" cols="12" md="4">
-            <v-text-field
-              :label="`${t('generalSettings.legalName')} · ${locale.toUpperCase()}`"
-              :model-value="settings.legalName?.[locale] ?? ''"
-              variant="outlined"
-              @update:model-value="setLegalName(locale, $event)"
-            />
-          </v-col>
-        </v-row>
+        <!-- The sphere: a panel for every part, its state on it. -->
+        <div v-if="!room" class="sve-ui settings-scene" :style="sceneStyle">
+          <VerfSphere
+            v-model:front="front"
+            class="settings-scene__sphere"
+            :colors="sphereColors"
+            :label="t('generalSettings.sphereLabel')"
+            :light="light"
+            :panels="panels"
+            @open="openRoom"
+          >
+            <template #preview="{ panel }">
+              <span v-if="panel.id === 'company'" class="pv-name">
+                <b>{{ settings.provider || '—' }}</b>
+                <span>{{ t('generalSettings.state.legalNames', { n: Object.values(settings.legalName ?? {}).filter(Boolean).length }) }}</span>
+              </span>
+              <span v-else-if="panel.id === 'requisites'" class="pv-name">
+                <span class="pv-fill"><i v-for="n in REQUISITES.length" :key="n" :class="{ on: n <= requisitesFilled }" /></span>
+              </span>
+              <template v-else-if="panel.id === 'fonts'">
+                <span v-for="family in fontFamilies.slice(0, 3)" :key="family" class="pv-aa" :style="{ fontFamily: `'${family}', sans-serif` }">Аа<small>{{ family }}</small></span>
+              </template>
+              <template v-else-if="panel.id === 'languages'">
+                <span v-for="code in siteLocalesModel" :key="code" :class="['pv-chip', { 'pv-chip--main': code === defaultLocaleModel }]">
+                  {{ code }}<template v-if="code === defaultLocaleModel"> · {{ t('generalSettings.state.main') }}</template>
+                </span>
+              </template>
+              <span v-else-if="panel.id === 'logo'" class="pv-logo">
+                <img v-if="settings.logo?.src" alt="" :src="ajaxStore.getImageURL(settings.logo.src)">
+                <v-icon v-else icon="mdi-image-off-outline" />
+              </span>
+              <template v-else-if="panel.id === 'contacts'">
+                <span v-for="contact in contactsModel.slice(0, 5)" :key="contact.id" class="pv-orb"><v-icon :icon="CONTACT_ICONS[contact.kind]" /></span>
+              </template>
+              <template v-else-if="panel.id === 'social'">
+                <span v-for="name in socialSet.slice(0, 5)" :key="name" class="pv-orb" :title="SOCIAL_NETWORK_LABELS[name]"><v-icon :icon="SOCIAL_ICONS[name]" /></span>
+              </template>
+              <span v-else-if="panel.id === 'banner'" class="pv-slides">
+                <i v-for="n in Math.min(3, 1 + (settings.banerSlides?.length ?? 0))" :key="n" />
+              </span>
+            </template>
+          </VerfSphere>
+        </div>
 
-        <template v-if="advancedFields">
-          <h2 class="editor-section-title">{{ t('fonts.title') }}</h2>
-          <p class="editor-section-hint">{{ t('fonts.hint') }}</p>
+        <!-- A panel's room: the part's own fields. -->
+        <template v-else-if="room === 'company'">
           <v-row>
-            <v-col cols="12" md="6">
-              <FontSpecField v-model="settings.font" :label="t('fonts.main')" />
-            </v-col>
-            <v-col v-for="(font, index) of accentFonts" :key="index" cols="12" md="6">
-              <FontSpecField
-                :label="t('fonts.extra', { n: index + 1 })"
-                :model-value="font"
-                removable
-                @remove="removeAccentFont(index)"
-                @update:model-value="(value: string) => setAccentFont(index, value)"
+            <v-col cols="12">
+              <v-text-field
+                v-model="settings.provider"
+                :label="t('common.companyName')"
+                variant="outlined"
               />
             </v-col>
-            <v-col class="d-flex align-start" cols="12" md="6">
-              <v-btn prepend-icon="mdi-plus" variant="outlined" @click="addAccentFont">{{ t('fonts.add') }}</v-btn>
+          </v-row>
+          <p class="editor-section-hint">{{ t('generalSettings.legalNameHint') }}</p>
+          <v-row>
+            <v-col v-for="locale of siteLocalesModel" :key="locale" cols="12" md="4">
+              <v-text-field
+                :label="`${t('generalSettings.legalName')} · ${locale.toUpperCase()}`"
+                :model-value="settings.legalName?.[locale] ?? ''"
+                variant="outlined"
+                @update:model-value="setLegalName(locale, $event)"
+              />
             </v-col>
           </v-row>
         </template>
 
-        <h2 class="editor-section-title">{{ t('siteSettings.languages') }}</h2>
-        <v-row>
-          <v-col cols="12" md="8">
-            <v-autocomplete
-              v-model="siteLocalesModel"
-              chips
-              closable-chips
-              :hint="t('siteSettings.languagesHint')"
-              :items="localeItems"
-              :label="t('siteSettings.languages')"
-              multiple
-              persistent-hint
-              variant="outlined"
-            />
-          </v-col>
-          <v-col cols="12" md="4">
-            <v-select
-              v-model="defaultLocaleModel"
-              :hint="t('siteSettings.defaultLanguageHint')"
-              :items="siteLocalesModel.map(code => ({ value: code, title: localeDisplayName(code) }))"
-              :label="t('siteSettings.defaultLanguage')"
-              persistent-hint
-              variant="outlined"
-            />
-          </v-col>
-          <v-col class="pt-0" cols="12">
-            <p class="text-caption text-medium-emphasis">{{ t('siteSettings.removedLanguageKept') }}</p>
-          </v-col>
-        </v-row>
+        <template v-else-if="room === 'requisites'">
+          <p class="editor-section-hint">{{ t('generalSettings.requisites.hint') }}</p>
+          <v-row>
+            <v-col v-for="item in REQUISITES" :key="item.key" cols="12" md="6">
+              <v-text-field
+                :label="t(`generalSettings.requisites.${item.key}`)"
+                :model-value="settings.requisites?.[item.key] ?? ''"
+                :placeholder="item.hint?.startsWith('requisites.') ? t(`generalSettings.${item.hint}`) : item.hint"
+                variant="outlined"
+                @update:model-value="setRequisite(item.key, $event)"
+              />
+            </v-col>
+          </v-row>
+        </template>
 
-        <h2 class="editor-section-title">{{ t('common.logo') }}</h2>
-        <v-row align="center">
-          <v-col cols="12" md="auto">
-            <div class="settings-logo">
-              <ImageEditor v-model:height="logoBox" v-model:src="settings.logo.src" fit="contain" :read="readLogo" />
+        <FontPicker v-else-if="room === 'fonts'" v-model:extras="accentFontsModel" v-model:main="settings.font" />
+
+        <template v-else-if="room === 'languages'">
+          <v-row>
+            <v-col cols="12" md="8">
+              <v-autocomplete
+                v-model="siteLocalesModel"
+                chips
+                closable-chips
+                :hint="t('siteSettings.languagesHint')"
+                :items="localeItems"
+                :label="t('siteSettings.languages')"
+                multiple
+                persistent-hint
+                variant="outlined"
+              />
+            </v-col>
+            <v-col cols="12" md="4">
+              <v-select
+                v-model="defaultLocaleModel"
+                :hint="t('siteSettings.defaultLanguageHint')"
+                :items="siteLocalesModel.map(code => ({ value: code, title: localeDisplayName(code) }))"
+                :label="t('siteSettings.defaultLanguage')"
+                persistent-hint
+                variant="outlined"
+              />
+            </v-col>
+            <v-col class="pt-0" cols="12">
+              <p class="text-caption text-medium-emphasis">{{ t('siteSettings.removedLanguageKept') }}</p>
+            </v-col>
+          </v-row>
+        </template>
+
+        <template v-else-if="room === 'logo'">
+          <v-row align="center">
+            <v-col cols="12" md="auto">
+              <div class="settings-logo">
+                <ImageEditor v-model:height="logoBox" v-model:src="settings.logo.src" fit="contain" :read="readLogo" />
+              </div>
+            </v-col>
+            <v-col v-if="settings.logo.src" class="d-flex flex-wrap align-center ga-4" cols="12" md="auto">
+              <v-text-field
+                v-model.number="settings.logo.width"
+                density="compact"
+                hide-details
+                :label="t('generalSettings.width')"
+                style="max-width: 140px;"
+                type="number"
+                variant="outlined"
+              />
+              <v-text-field
+                v-model.number="settings.logo.height"
+                density="compact"
+                hide-details
+                :label="t('generalSettings.height')"
+                style="max-width: 140px;"
+                type="number"
+                variant="outlined"
+              />
+            </v-col>
+          </v-row>
+        </template>
+
+        <template v-else-if="room === 'contacts'">
+          <p class="editor-section-hint">{{ t('contacts.hint') }}</p>
+          <ContactsSettings v-model="contactsModel" class="mb-4" />
+        </template>
+
+        <template v-else-if="room === 'social'">
+          <p class="editor-section-hint">
+            {{ t('generalSettings.socialHint2') }}
+            {{ t('generalSettings.socialEmptyHidden') }}
+          </p>
+          <v-row>
+            <v-col v-for="name in SOCIAL_NETWORKS" :key="name" cols="12" md="4">
+              <v-text-field
+                v-model="settings.links[name]"
+                density="compact"
+                hide-details
+                :label="SOCIAL_NETWORK_LABELS[name]"
+                placeholder="https://..."
+                variant="outlined"
+              />
+            </v-col>
+          </v-row>
+        </template>
+
+        <template v-else-if="room === 'banner'">
+          <v-row>
+            <v-col cols="12" md="6">
+              <p class="settings-image-label">{{ t('generalSettings.bannerDesktop') }}</p>
+              <ImageEditor v-model:height="bannerBox" v-model:src="settings.baner.desktop" :read="readBanner" />
+            </v-col>
+            <v-col cols="12" md="6">
+              <p class="settings-image-label">{{ t('generalSettings.bannerMobile') }}</p>
+              <ImageEditor v-model:height="bannerBox" v-model:src="settings.baner.mobile" :read="file => readBanner(file, 'mobile')" />
+            </v-col>
+          </v-row>
+          <v-btn class="mt-2" prepend-icon="mdi-format-text" variant="tonal" @click="textsOf = settings.baner">
+            {{ t('generalSettings.bannerTexts', { n: settings.baner.texts?.length ?? 0 }) }}
+          </v-btn>
+
+          <h3 class="banner-slides-title">{{ t('generalSettings.slides') }}</h3>
+          <p class="text-body-2 text-medium-emphasis mb-3">{{ t('generalSettings.slidesHint') }}</p>
+          <div class="banner-slides">
+            <div v-for="(slide, index) of settings.banerSlides ?? []" :key="index" class="banner-slide">
+              <div class="banner-slide-pictures">
+                <label class="banner-slide-picture">
+                  <img v-if="slide.desktop" alt="" :src="ajaxStore.getImageURL(slide.desktop)">
+                  <span class="banner-slide-caption"><v-icon size="16">mdi-monitor</v-icon> {{ t('common.desktop') }}</span>
+                  <input accept="image/*" hidden type="file" @change="replaceSlide(index, 'desktop', $event)">
+                </label>
+                <label class="banner-slide-picture banner-slide-picture--phone">
+                  <img v-if="slide.mobile" alt="" :src="ajaxStore.getImageURL(slide.mobile)">
+                  <span class="banner-slide-caption"><v-icon size="16">mdi-cellphone</v-icon> {{ slide.mobile ? t('generalSettings.slidePhone') : t('generalSettings.slidePhoneAdd') }}</span>
+                  <input accept="image/*" hidden type="file" @change="replaceSlide(index, 'mobile', $event)">
+                </label>
+              </div>
+              <v-btn
+                :aria-label="t('generalSettings.bannerTexts', { n: slide.texts?.length ?? 0 })"
+                icon="mdi-format-text"
+                size="small"
+                variant="text"
+                @click="textsOf = slide"
+              />
+              <v-btn
+                :aria-label="t('generalSettings.slideRemove')"
+                color="error"
+                icon="mdi-delete-outline"
+                size="small"
+                variant="text"
+                @click="removeSlide(index)"
+              />
             </div>
-          </v-col>
-          <v-col v-if="settings.logo.src" class="d-flex flex-wrap align-center ga-4" cols="12" md="auto">
-            <v-text-field
-              v-model.number="settings.logo.width"
-              density="compact"
-              hide-details
-              :label="t('generalSettings.width')"
-              style="max-width: 140px;"
-              type="number"
-              variant="outlined"
-            />
-            <v-text-field
-              v-model.number="settings.logo.height"
-              density="compact"
-              hide-details
-              :label="t('generalSettings.height')"
-              style="max-width: 140px;"
-              type="number"
-              variant="outlined"
-            />
-          </v-col>
-        </v-row>
-
-        <h2 class="editor-section-title">{{ t('common.contacts') }}</h2>
-        <p class="editor-section-hint">{{ t('contacts.hint') }}</p>
-        <ContactsSettings v-model="contactsModel" class="mb-4" />
-
-        <h2 class="editor-section-title">{{ t('generalSettings.social') }}</h2>
-        <!-- <p class="editor-section-hint">
-          {{ t('generalSettings.socialHint') }}
-        </p> -->
-        <p class="editor-section-hint">
-          {{ t('generalSettings.socialHint2') }}
-          {{ t('generalSettings.socialEmptyHidden') }}
-        </p>
-        <v-row>
-          <v-col v-for="name in SOCIAL_NETWORKS" :key="name" cols="12" md="4">
-            <v-text-field
-              v-model="settings.links[name]"
-              density="compact"
-              hide-details
-              :label="SOCIAL_NETWORK_LABELS[name]"
-              placeholder="https://..."
-              variant="outlined"
-            />
-          </v-col>
-        </v-row>
-
-        <h2 class="editor-section-title">{{ t('generalSettings.heroBanner') }}</h2>
-        <v-row>
-          <v-col cols="12" md="6">
-            <p class="settings-image-label">{{ t('generalSettings.bannerDesktop') }}</p>
-            <ImageEditor v-model:height="bannerBox" v-model:src="settings.baner.desktop" :read="readBanner" />
-          </v-col>
-          <v-col cols="12" md="6">
-            <p class="settings-image-label">{{ t('generalSettings.bannerMobile') }}</p>
-            <ImageEditor v-model:height="bannerBox" v-model:src="settings.baner.mobile" :read="file => readBanner(file, 'mobile')" />
-          </v-col>
-        </v-row>
-        <v-btn class="mt-2" prepend-icon="mdi-format-text" variant="tonal" @click="textsOf = settings.baner">
-          {{ t('generalSettings.bannerTexts', { n: settings.baner.texts?.length ?? 0 }) }}
-        </v-btn>
-
-        <h3 class="banner-slides-title">{{ t('generalSettings.slides') }}</h3>
-        <p class="text-body-2 text-medium-emphasis mb-3">{{ t('generalSettings.slidesHint') }}</p>
-        <div class="banner-slides">
-          <div v-for="(slide, index) of settings.banerSlides ?? []" :key="index" class="banner-slide">
-            <div class="banner-slide-pictures">
-              <label class="banner-slide-picture">
-                <img v-if="slide.desktop" alt="" :src="ajaxStore.getImageURL(slide.desktop)">
-                <span class="banner-slide-caption"><v-icon size="16">mdi-monitor</v-icon> {{ t('common.desktop') }}</span>
-                <input accept="image/*" hidden type="file" @change="replaceSlide(index, 'desktop', $event)">
-              </label>
-              <label class="banner-slide-picture banner-slide-picture--phone">
-                <img v-if="slide.mobile" alt="" :src="ajaxStore.getImageURL(slide.mobile)">
-                <span class="banner-slide-caption"><v-icon size="16">mdi-cellphone</v-icon> {{ slide.mobile ? t('generalSettings.slidePhone') : t('generalSettings.slidePhoneAdd') }}</span>
-                <input accept="image/*" hidden type="file" @change="replaceSlide(index, 'mobile', $event)">
-              </label>
+            <div>
+              <v-btn prepend-icon="mdi-plus" variant="outlined" @click="slideInput?.click()">{{ t('generalSettings.slideAdd') }}</v-btn>
+              <input
+                ref="slideInput"
+                accept="image/*"
+                hidden
+                type="file"
+                @change="addSlide"
+              >
             </div>
-            <v-btn
-              :aria-label="t('generalSettings.bannerTexts', { n: slide.texts?.length ?? 0 })"
-              icon="mdi-format-text"
-              size="small"
-              variant="text"
-              @click="textsOf = slide"
-            />
-            <v-btn
-              :aria-label="t('generalSettings.slideRemove')"
-              color="error"
-              icon="mdi-delete-outline"
-              size="small"
-              variant="text"
-              @click="removeSlide(index)"
-            />
           </div>
-          <div>
-            <v-btn prepend-icon="mdi-plus" variant="outlined" @click="slideInput?.click()">{{ t('generalSettings.slideAdd') }}</v-btn>
-            <input
-              ref="slideInput"
-              accept="image/*"
-              hidden
-              type="file"
-              @change="addSlide"
-            >
-          </div>
-        </div>
 
-        <BannerTextsEditor v-if="textsOf" v-model="textsOpen" v-model:texts="textsOf.texts" :banner="textsOf" />
+          <BannerTextsEditor v-if="textsOf" v-model="textsOpen" v-model:texts="textsOf.texts" :banner="textsOf" />
+        </template>
 
         <EditorSaveBar
+          v-if="room"
           :dirty="dirty"
           :loading="saving"
           :undoing="undoing"
@@ -451,11 +609,78 @@
         />
       </template>
     </v-main>
-
   </v-app>
 </template>
 
 <style scoped>
+  /* the sphere: the night all round, under the top bar */
+  .settings-scene-main { overflow: hidden; }
+  .settings-scene {
+    position: relative;
+    height: calc(100dvh - var(--sve-topbar-height, 56px));
+    background: radial-gradient(120% 90% at 50% 40%, var(--entry-bg) 0%, var(--entry-deep) 70%);
+    color: var(--entry-ink);
+  }
+  .settings-scene__sphere { position: absolute; inset: 0; }
+  /* the panels' glimpses of their parts */
+  .pv-name { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .pv-name b {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 28px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    text-shadow: 0 0 18px color-mix(in srgb, var(--edge) 60%, transparent);
+    white-space: nowrap;
+  }
+  .pv-name span { color: var(--entry-muted); font-size: 13px; }
+  .pv-fill { display: flex; gap: 6px; }
+  .pv-fill i { width: 26px; height: 8px; border: solid 1px color-mix(in srgb, var(--edge) 60%, transparent); border-radius: 4px; }
+  .pv-fill i.on { background: var(--edge); box-shadow: 0 0 8px var(--edge); }
+  .pv-aa { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 30%; font-size: 40px; line-height: 1; }
+  .pv-aa small { max-width: 100%; overflow: hidden; color: var(--entry-muted); font-family: var(--sve-font); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+  .pv-chip {
+    padding: 6px 14px;
+    border: solid 1px color-mix(in srgb, var(--edge) 70%, transparent);
+    border-radius: 999px;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--edge) 30%, transparent);
+    font-size: 15px;
+  }
+  .pv-chip--main { background: color-mix(in srgb, var(--edge) 28%, transparent); }
+  .pv-orb {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: solid 1px color-mix(in srgb, var(--edge) 60%, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--edge) 35%, transparent);
+    color: var(--edge);
+  }
+  .pv-logo {
+    display: grid;
+    place-items: center;
+    width: 110px;
+    height: 110px;
+    border: dashed 1px color-mix(in srgb, var(--edge) 60%, transparent);
+    border-radius: 26px;
+    color: var(--edge);
+    font-size: 44px;
+  }
+  .pv-logo img { max-width: 86%; max-height: 86%; object-fit: contain; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--edge) 50%, transparent)); }
+  .pv-slides { position: relative; width: 170px; height: 96px; }
+  .pv-slides i {
+    position: absolute;
+    width: 140px;
+    height: 78px;
+    border: solid 1px color-mix(in srgb, var(--edge) 70%, transparent);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--edge) 10%, var(--entry-bg));
+    box-shadow: 0 0 12px color-mix(in srgb, var(--edge) 30%, transparent);
+  }
+  .pv-slides i:nth-last-child(1) { top: 0; left: 30px; }
+  .pv-slides i:nth-last-child(2) { top: 9px; left: 15px; opacity: 0.75; }
+  .pv-slides i:nth-last-child(3) { top: 18px; left: 0; opacity: 0.5; }
   .editor-section-title {
     font-size: 1.05rem;
     font-weight: 600;

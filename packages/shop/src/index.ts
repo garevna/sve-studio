@@ -5,8 +5,10 @@
 // for the site and the Verf - components/ are their shared blocks.
 export * from './basket'
 export * from './catalog'
+export * from './drag-scroll'
 export * from './focus'
 export * from './layout'
 export * from './scene'
 export * from './types'
+export * from './view'
 export * from './words'

@@ -582,6 +582,7 @@ BUTTON_CATALOG.push(
     sample: 'google',
     look: SIGN_IN,
     own: SIGN_IN_OWN,
+
   },
   {
     id: 'sign-in-github',

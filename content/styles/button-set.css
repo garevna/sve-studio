@@ -716,6 +716,17 @@
   opacity: 0.5 !important;
 }
 
+.site-style-neon .button-kind-sign-in-google {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--black) 10%, transparent), transparent 55%),
+    color-mix(in srgb, var(--neon-night, var(--homefone)) 70%, transparent) !important;
+  border: solid 1px color-mix(in srgb, var(--black) 35%, transparent) !important;
+}
+
+.site-style-neon .button-kind-sign-in-google:is(:hover, :focus-visible) {
+  box-shadow: 0 0 4px color-mix(in srgb, var(--neon-glow, var(--warning)) 60%, transparent), 0 0 14px color-mix(in srgb, var(--neon-glow, var(--warning)) 28%, transparent) !important;
+}
+
 .button-kind-sign-in-github {
   font-family: var(--main-font) !important;
   font-size: 16px !important;
@@ -755,6 +766,17 @@
   font-size: 24px;
   line-height: 1;
   color: currentColor;
+}
+
+.site-style-neon .button-kind-sign-in-github {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--black) 10%, transparent), transparent 55%),
+    color-mix(in srgb, var(--neon-night, var(--homefone)) 70%, transparent) !important;
+  border: solid 1px color-mix(in srgb, var(--black) 35%, transparent) !important;
+}
+
+.site-style-neon .button-kind-sign-in-github:is(:hover, :focus-visible) {
+  box-shadow: 0 0 4px color-mix(in srgb, var(--neon-glow, var(--warning)) 60%, transparent), 0 0 14px color-mix(in srgb, var(--neon-glow, var(--warning)) 28%, transparent) !important;
 }
 
 .button-kind-icon-button {

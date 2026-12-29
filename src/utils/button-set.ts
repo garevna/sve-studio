@@ -87,6 +87,38 @@ function commonRule (button: SetButton): string {
   return `.${button.className} {\n${declarations.map(item => `  ${item};`).join('\n')}\n}`
 }
 
+// Keys that stay light on the night of a «Неон» site: configs/neon-palette.ts
+// turns «black» into the light text and the greys into shades of the
+// night; «white» stays white.
+const NEON_LIGHT_FILLS = new Set(['white'])
+const NEON_LOST_LINES = new Set(['light-grey-1', 'light-grey-2', 'soft-grey', 'bright-grey', 'white'])
+
+// On a «Неон» site no button is filled white, whatever kind the client took
+// and whatever colours they gave it: the fill turns into glass on the
+// night, like «Неон»'s own buttons; a border that would be lost on the
+// night (or none), into a faint light line; on hover, the site's glow.
+function neonGlassRule (className: string, entry: ButtonEntry): string {
+  if (!NEON_LIGHT_FILLS.has(entry.base.background ?? '')) {
+    return ''
+  }
+  const line = entry.base.border?.color
+  const border = !line || NEON_LOST_LINES.has(line)
+    ? '\n  border: solid 1px color-mix(in srgb, var(--black) 35%, transparent) !important;'
+    : ''
+  const hover = NEON_LIGHT_FILLS.has(entry.hover.background ?? '')
+    ? '\n  background: color-mix(in srgb, var(--neon-glow, var(--warning)) 18%, transparent) !important;'
+    : ''
+  return `.site-style-neon .${className} {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--black) 10%, transparent), transparent 55%),
+    color-mix(in srgb, var(--neon-night, var(--homefone)) 70%, transparent) !important;${border}
+}
+
+.site-style-neon .${className}:is(:hover, :focus-visible) {${hover}
+  box-shadow: 0 0 4px color-mix(in srgb, var(--neon-glow, var(--warning)) 60%, transparent), 0 0 14px color-mix(in srgb, var(--neon-glow, var(--warning)) 28%, transparent) !important;
+}`
+}
+
 export function buttonCss (button: SetButton): string {
   const template = templateOf(button.template)
   const written = template.written ? template.written(button) : button
@@ -94,6 +126,7 @@ export function buttonCss (button: SetButton): string {
     commonRule(button),
     serializeButtonEntries([written], []),
     template.extra?.(button.className, button) ?? '',
+    neonGlassRule(button.className, written),
   ].filter(Boolean).join('\n\n')
 }
 

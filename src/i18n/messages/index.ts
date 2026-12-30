@@ -39,6 +39,7 @@ import images from './images.json'
 import inbox from './inbox.json'
 import kit from './kit.json'
 import linkTarget from './linkTarget.json'
+import menuGame from './menuGame.json'
 import menuSettings from './menuSettings.json'
 import menuStyle from './menuStyle.json'
 import pagePopups from './pagePopups.json'
@@ -100,6 +101,7 @@ export const MESSAGES = {
   inbox,
   kit,
   linkTarget,
+  menuGame,
   menuSettings,
   menuStyle,
   clientApi,

@@ -1,11 +1,14 @@
 <script lang="ts" setup>
   import type { MenuItemModel, SubmenuItemModel } from '@/types/MenuItemModel'
-  import { onMounted, ref, watch } from 'vue'
+  import type { DynamicPageListItem } from '@/types/TemplateBlockModel'
+  import { useLook } from '@sve/editor-ui'
+  import { computed, onMounted, ref, watch } from 'vue'
   import IconPicker from '@/components/editors/icon/IconPicker.vue'
   import LocaleSwitcher from '@/components/editors/small/LocaleSwitcher.vue'
   import ToolbarIconButton from '@/components/editors/ToolbarIconButton.vue'
   import EditorPageHeader from '@/components/special/EditorPageHeader.vue'
   import EditorSaveBar from '@/components/special/EditorSaveBar.vue'
+  import MenuGame from '@/components/special/menu-game/MenuGame.vue'
   import MenuLinkDialog from '@/components/special/MenuLinkDialog.vue'
   import { t } from '@/i18n'
   import { useAjaxStore } from '@/stores/ajax'
@@ -43,10 +46,17 @@
   // Every page's name, by id: an item that leads to a page shows it, unless
   // the item has a text of its own (an exception) - see utils/page-title.ts.
   const pageTitles = ref<Record<string, PageTitle>>({})
+  const pagesList = ref<DynamicPageListItem[]>([])
+
+  // The client sets the menu up as a game (components/special/menu-game);
+  // the Дев and Дизайнер looks keep this plain form - quicker for pros.
+  const { look } = useLook()
+  const asGame = computed(() => look.value.id === 'client')
 
   onMounted(async () => {
     const [loaded, pages] = await Promise.all([ajaxStore.getMenuContent(), ajaxStore.listDynamicPages()])
     pageTitles.value = Object.fromEntries(pages.map(page => [page.pageId, page.title]))
+    pagesList.value = pages
     skipNextAutoSave = true
     // A text that only repeats the page's name is dropped, so the item
     // follows the page from now on. Not an edit: saved with the next one.
@@ -159,6 +169,18 @@
       <EditorPageHeader back-to="/" detail="menu-content.json" :title="t('common.menu')" />
 
       <v-progress-linear v-if="loading" color="primary" indeterminate />
+
+      <template v-else-if="asGame">
+        <MenuGame v-model="items" :locale="commonStore.locale" :page-titles="pageTitles" :pages="pagesList" />
+
+        <EditorSaveBar
+          :dirty="dirty"
+          :loading="saving"
+          :undoing="undoing"
+          @click="save"
+          @undo="undo"
+        />
+      </template>
 
       <template v-else>
         <div class="mb-4">
